@@ -5,8 +5,9 @@ studio. No build step, no framework, no database.
 
 - **Custom request page** (`request.html`) — the main action: a friendly form that
   composes an email to you.
-- **Itinerary guides** — four full demo guides (Japan, Portugal, Kerala, Bali) plus
-  coming-soon cards.
+- **Eleven itinerary guides** — the seven trips you asked for (Paris/Switzerland/
+  Ireland, London, Vancouver, Cabo cruise, Italy, California + Vegas, and the US
+  East Coast) plus four extra routes (Japan, Portugal, Kerala, Bali).
 - **Pay what you wish** (`support.html`) — UPI and PayPal, with preset amounts.
 - **About, FAQ, privacy, 404, sitemap, robots, favicon.**
 
@@ -47,6 +48,36 @@ The included `netlify.toml` adds sensible security and cache headers.
 
 ### Vercel
 Import the folder as a project, framework preset **Other**, no build command.
+
+
+---
+
+## 2b. Put it on GitHub
+
+This folder is already a Git repository with an initial commit. The GitHub account
+is **abhatta3**, but there is no website repository there yet, so create one first:
+
+1. Go to <https://github.com/new>.
+2. Name it **slow-compass** (or your business name), keep it **Public**, and do
+   **not** add a README, licence or .gitignore.
+3. Then, from this folder:
+
+```bash
+git remote add origin git@github.com:abhatta3/slow-compass.git
+git push -u origin main
+```
+
+To publish it on GitHub Pages for free:
+- Repository **Settings → Pages → Build and deployment → Deploy from a branch**.
+- Branch **main**, folder **/ (root)**, save.
+- The site appears at `https://abhatta3.github.io/slow-compass/` within a minute or two.
+
+When the business repo is ready, either rename this repo or add the new remote and
+push again. All links inside the site are relative, so it works from a subfolder.
+
+If you would rather use `abhatta3.github.io` as the address, name the repository
+exactly that. It will serve at `https://abhatta3.github.io/` and is a good temporary
+home until the business domain is bought.
 
 ---
 
@@ -130,8 +161,10 @@ Also update the copy near the submit button, which currently says the form opens
 your email app.
 
 ### Real trips and photos
-The four guides are **demo content** written to show the format. Replace them with
-your own trips — especially your family trips from California.
+The seven new guides follow the trip list you gave us, but the photos are still
+stock and a few details are placeholders. The four older guides are sample
+content. Replace the photos and check every day against your own notes — especially
+the California / US trips.
 
 1. Put photos in `assets/img/photos/<trip-name>/` (see the README there).
 2. Send me the trip details using `CONTENT.md` as the template.
@@ -161,10 +194,17 @@ slow-compass/
 ├── index.html            Home
 ├── request.html          Custom itinerary request / contact  ← main action
 ├── itineraries.html      All guides + filters
-├── japan.html            Demo guide
-├── portugal.html         Demo guide
-├── kerala.html           Demo guide
-├── bali.html             Demo guide
+├── paris-switzerland-ireland.html
+├── london.html
+├── vancouver.html
+├── cabo-cruise.html
+├── italy-florence-pisa-venice.html
+├── california-las-vegas.html
+├── east-coast-dc-philly-nyc-boston-niagara.html
+├── japan.html            Extra guide
+├── portugal.html         Extra guide
+├── kerala.html           Extra guide
+├── bali.html             Extra guide
 ├── support.html          Pay what you wish
 ├── about.html            Story + FAQ
 ├── privacy.html          Plain-English privacy note
@@ -174,6 +214,8 @@ slow-compass/
 ├── sitemap.xml
 ├── netlify.toml          Hosting headers
 ├── CONTENT.md            Template for your real trip details
+├── tools/
+│   └── build_trips.py    Regenerates the 7 new trip pages + itineraries.html
 ├── assets/
 │   ├── css/style.css     All styles
 │   ├── js/site.js        Nav, filters, reveal, copy, email form
