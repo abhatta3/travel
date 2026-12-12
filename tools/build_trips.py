@@ -490,7 +490,7 @@ FOOTER = f'''<footer class="site-footer">
           <address>
             <a href="mailto:{EMAIL}">{EMAIL}</a><br>
             Replies within two working days.<br>
-            Home-based in Ladera Ranch, California.
+            Home-based in Ladera Ranch, Orange County, California.
           </address>
         </div>
       </div>

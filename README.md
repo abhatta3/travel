@@ -111,7 +111,7 @@ A short, honest checklist.
       Also update `CONTACT.email` at the top of `assets/js/site.js`.
 - [ ] **Owner name.** the owner appears in `about.html`, `privacy.html`
       and the JSON-LD in `index.html`.
-- [ ] **Location.** Currently “Ladera Ranch, California” (city only) in every footer.
+- [ ] **Location.** Currently “Ladera Ranch, Orange County, California” (community only, no street address) in every footer.
 - [ ] **Domain.** Buy one (Namecheap, Cloudflare, Porkbun) and connect it in your
       host. Add it to the `canonical`, Open Graph and `sitemap.xml` URLs.
 
@@ -120,7 +120,7 @@ A short, honest checklist.
 spam, drop-ins and safety issues, and it isn't required on a website.
 
 Recommended:
-- Show **“Ladera Ranch, California”** (already done) and “service worldwide”.
+- Show **“Ladera Ranch, Orange County, California”** (already done) and “service worldwide”.
 - If you need a real street address for trust or legal filings, use a **virtual
   office / mailbox** (UPS Store, iPostal1, Earth Class Mail) — roughly $10–$40 a
   month. That address can be published; your house stays private.
