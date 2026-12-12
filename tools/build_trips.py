@@ -31,7 +31,7 @@ TRIPS = [
         "tag": "Europe",
         "region": "europe",
         "title": "Paris, Switzerland &amp; Ireland",
-        "meta_title": "Paris, Switzerland & Ireland — a 12-day itinerary — Slow Compass",
+        "meta_title": "Paris, Switzerland & Ireland — a 12-day itinerary — Bhattacharya – Custom Travel Itineraries",
         "meta_desc": "A 12-day Europe itinerary: Paris, the Swiss Alps and Ireland's west coast. Trains, ferries and the honest bits, from our family trip.",
         "h1": "Three countries, one long exhale.",
         "kicker": ["France · Switzerland · Ireland", "12 days", "Paris to Galway"],
@@ -86,7 +86,7 @@ TRIPS = [
         "tag": "England",
         "region": "europe",
         "title": "London",
-        "meta_title": "London in 6 days — a slow city itinerary — Slow Compass",
+        "meta_title": "London in 6 days — a slow city itinerary — Bhattacharya – Custom Travel Itineraries",
         "meta_desc": "A 6-day London itinerary that skips the checklist: Westminster, the Tower, museums, markets and one good Sunday roast. Written from our own trip.",
         "h1": "London, without the checklist.",
         "kicker": ["England", "6 days", "London"],
@@ -134,7 +134,7 @@ TRIPS = [
         "tag": "Canada",
         "region": "north-america",
         "title": "Vancouver",
-        "meta_title": "Vancouver in 7 days — city, coast and mountains — Slow Compass",
+        "meta_title": "Vancouver in 7 days — city, coast and mountains — Bhattacharya – Custom Travel Itineraries",
         "meta_desc": "A 7-day Vancouver itinerary: Stanley Park, Granville Island, Capilano, Whistler and Victoria. Written from our own trip, with budgets and tips.",
         "h1": "Vancouver, where the city ends in forest.",
         "kicker": ["Canada", "7 days", "Vancouver &amp; beyond"],
@@ -183,7 +183,7 @@ TRIPS = [
         "tag": "Mexico",
         "region": "cruise",
         "title": "Cabo &amp; the Mexican Riviera cruise",
-        "meta_title": "Cabo & Mexican Riviera cruise — a 7-night guide — Slow Compass",
+        "meta_title": "Cabo & Mexican Riviera cruise — a 7-night guide — Bhattacharya – Custom Travel Itineraries",
         "meta_desc": "A 7-night Mexican Riviera cruise from California: Cabo San Lucas, Mazatlán and Puerto Vallarta, with port tips, budgets and what to skip on board.",
         "h1": "Cabo, from the water.",
         "kicker": ["Mexico · Cruise", "8 days", "Round-trip from California"],
@@ -232,7 +232,7 @@ TRIPS = [
         "tag": "Italy",
         "region": "europe",
         "title": "Italy: Florence, Pisa &amp; Venice",
-        "meta_title": "Florence, Pisa & Venice — an 8-day Italy itinerary — Slow Compass",
+        "meta_title": "Florence, Pisa & Venice — an 8-day Italy itinerary — Bhattacharya – Custom Travel Itineraries",
         "meta_desc": "An 8-day Italy itinerary by train: Venice, Florence and a day in Pisa. Art, markets, cicchetti and the honest bits, from our own trip.",
         "h1": "Italy, by train and appetite.",
         "kicker": ["Italy", "8 days", "Venice to Florence"],
@@ -281,7 +281,7 @@ TRIPS = [
         "tag": "USA",
         "region": "north-america",
         "title": "California &amp; Las Vegas",
-        "meta_title": "California coast & Las Vegas — a 10-day road trip — Slow Compass",
+        "meta_title": "California coast & Las Vegas — a 10-day road trip — Bhattacharya – Custom Travel Itineraries",
         "meta_desc": "A 10-day California and Las Vegas itinerary: San Francisco, Monterey, Big Sur, Santa Barbara, Los Angeles and Vegas. Road-trip notes and budgets.",
         "h1": "Coast road, desert lights.",
         "kicker": ["USA", "10 days", "San Francisco to Las Vegas"],
@@ -335,7 +335,7 @@ TRIPS = [
         "tag": "USA",
         "region": "north-america",
         "title": "US East Coast: DC, Philly, NYC, Boston &amp; Niagara",
-        "meta_title": "DC, Philadelphia, NYC, Boston & Niagara — a 12-day itinerary — Slow Compass",
+        "meta_title": "DC, Philadelphia, NYC, Boston & Niagara — a 12-day itinerary — Bhattacharya – Custom Travel Itineraries",
         "meta_desc": "A 12-day US East Coast itinerary by train: Washington DC, Philadelphia, New York, Boston and Niagara Falls. History, food, theatre and the falls.",
         "h1": "Five stops, one very American train ride.",
         "kicker": ["USA", "12 days", "Washington to Niagara"],
@@ -442,13 +442,13 @@ def header(active="itineraries", depth=""):
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="Slow Compass home">
+      <a class="brand" href="index.html" aria-label="Bhattacharya – Custom Travel Itineraries home">
         <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.2"/>
           <path d="M20 8.5 23.2 17 32 20l-8.8 3L20 31.5 16.8 23 8 20l8.8-3L20 8.5Z" fill="currentColor"/>
           <circle cx="20" cy="20" r="1.9" fill="#f6f1e7"/>
         </svg>
-        <span>Slow <em>Compass</em></span>
+        <span class="brand-text">Bhattacharya<em>Custom Travel Itineraries</em></span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
         Menu
@@ -468,13 +468,13 @@ FOOTER = f'''<footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="index.html" aria-label="Slow Compass home">
+          <a class="brand" href="index.html" aria-label="Bhattacharya – Custom Travel Itineraries home">
             <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.2"/>
               <path d="M20 8.5 23.2 17 32 20l-8.8 3L20 31.5 16.8 23 8 20l8.8-3L20 8.5Z" fill="currentColor"/>
               <circle cx="20" cy="20" r="1.9" fill="#20291f"/>
             </svg>
-            <span>Slow <em>Compass</em></span>
+            <span class="brand-text">Bhattacharya<em>Custom Travel Itineraries</em></span>
           </a>
           <p>Custom travel itineraries written by hand, from trips we&rsquo;ve actually taken. Home-based, independent, and happily un-corporate.</p>
         </div>
@@ -505,7 +505,7 @@ FOOTER = f'''<footer class="site-footer">
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; <span data-year>2026</span> Slow Compass. All itineraries are personal recommendations, not bookings.</span>
+        <span>&copy; <span data-year>2026</span> Bhattacharya – Custom Travel Itineraries. All itineraries are personal recommendations, not bookings.</span>
         <span>Made slowly, with <span class="heart" aria-hidden="true">&#9829;</span> and too much chai.</span>
       </div>
     </div>
@@ -522,9 +522,9 @@ def head_html(t):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t["meta_title"]}</title>
   <meta name="description" content="{t["meta_desc"]}">
-  <link rel="canonical" href="https://slowcompass.travel/{t["slug"]}.html">
+  <link rel="canonical" href="https://bhattacharyatravel.com/{t["slug"]}.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="{t["title"]} — Slow Compass">
+  <meta property="og:title" content="{t["title"]} — Bhattacharya – Custom Travel Itineraries">
   <meta property="og:description" content="{t["meta_desc"]}">
   <meta property="og:image" content="{img(t["img"], 1200)}">
   <meta name="theme-color" content="#f6f1e7">
@@ -535,7 +535,7 @@ def head_html(t):
   <link rel="stylesheet" href="{CSS}">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
-  {json.dumps({"@context": "https://schema.org", "@type": "TouristTrip", "name": t["title"].replace("&amp;", "&"), "description": t["meta_desc"], "url": f"https://slowcompass.travel/{t['slug']}.html", "image": img(t["img"], 1200)})}
+  {json.dumps({"@context": "https://schema.org", "@type": "TouristTrip", "name": t["title"].replace("&amp;", "&"), "description": t["meta_desc"], "url": f"https://bhattacharyatravel.com/{t['slug']}.html", "image": img(t["img"], 1200)})}
   </script>
 </head>
 <body>'''
@@ -704,11 +704,11 @@ def itineraries_page():
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Itineraries — Slow Compass</title>
+  <title>Itineraries — Bhattacharya – Custom Travel Itineraries</title>
   <meta name="description" content="Hand-written travel itineraries from trips we've actually taken: Europe, the USA, Mexico, Canada, Japan, India and Bali. Read every day for free.">
-  <link rel="canonical" href="https://slowcompass.travel/itineraries.html">
+  <link rel="canonical" href="https://bhattacharyatravel.com/itineraries.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Itineraries — Slow Compass">
+  <meta property="og:title" content="Itineraries — Bhattacharya – Custom Travel Itineraries">
   <meta property="og:description" content="Routes we know house by house. Read the full day-by-day, free.">
   <meta property="og:image" content="{img("1488646953014-85cb44e25828", 1200)}">
   <meta name="theme-color" content="#f6f1e7">

@@ -45,7 +45,7 @@ glance, 10 day-by-day entries, where we'd stay, budget table, good to know.
 
 ## Also worth personalising
 
-- Brand name (currently **Slow Compass**) — across all pages, header/footer
+- Brand name (currently **Bhattacharya – Custom Travel Itineraries**) — across all pages, header/footer
 - Email (`mmt.trvl@gmail.com`) — all pages + `assets/js/site.js` (`CONTACT`)
 - UPI ID and PayPal link — `support.html`
 - The "about" story — `about.html`

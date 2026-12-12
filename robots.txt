@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://slowcompass.travel/sitemap.xml
+Sitemap: https://bhattacharyatravel.com/sitemap.xml

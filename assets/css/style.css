@@ -1,5 +1,5 @@
 /* =========================================================
-   Slow Compass — site styles
+   Bhattacharya – Custom Travel Itineraries — site styles
    A warm, editorial design system. No build step required.
    ========================================================= */
 
@@ -272,6 +272,24 @@ p {
 .brand em {
   font-style: italic;
   color: var(--terracotta);
+}
+.brand-text {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.02;
+}
+.brand-text em {
+  margin-top: 0.18rem;
+  font-family: var(--font-body);
+  font-size: 0.54em;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.footer-brand .brand-text em {
+  color: var(--terracotta-soft);
 }
 
 .site-nav {

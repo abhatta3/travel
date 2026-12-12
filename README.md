@@ -1,4 +1,4 @@
-# Slow Compass — travel itinerary website
+# Bhattacharya – Custom Travel Itineraries — travel itinerary website
 
 A complete, static, multi-page website for a home-based custom travel itinerary
 studio. No build step, no framework, no database.
@@ -8,8 +8,21 @@ studio. No build step, no framework, no database.
 - **Eleven itinerary guides** — the seven trips you asked for (Paris/Switzerland/
   Ireland, London, Vancouver, Cabo cruise, Italy, California + Vegas, and the US
   East Coast) plus four extra routes (Japan, Portugal, Kerala, Bali).
-- **Pay what you wish** (`support.html`) — UPI and PayPal, with preset amounts.
+- **Pay what you wish** (`support.html`) — PayPal to `mmt.trvl@gmail.com`, with
+  preset amounts and an email fallback for other methods.
 - **About, FAQ, privacy, 404, sitemap, robots, favicon.**
+
+---
+
+## Before launch: two placeholders to replace
+
+1. **Domain** — the canonical links, Open Graph URLs, `sitemap.xml`, `robots.txt`
+   and the JSON-LD currently use `https://bhattacharyatravel.com`. That domain is
+   a placeholder. Replace it everywhere once you have bought the real one.
+2. **Payment** — `support.html` now sends people to PayPal at
+   `mmt.trvl@gmail.com`. If you would rather use a PayPal.me handle, Zelle, Venmo
+   or a bank transfer, edit that page. Never publish a payment handle you have
+   not tested.
 
 ---
 
@@ -86,8 +99,8 @@ home until the business domain is bought.
 A short, honest checklist.
 
 ### Brand and contact
-- [ ] **Brand name.** Currently **Slow Compass**. To change it, search and replace
-      `Slow Compass` / `Slow <em>Compass</em>` in all `.html` files, plus
+- [ ] **Brand name.** Currently **Bhattacharya – Custom Travel Itineraries**. To change it, search and replace
+      `Bhattacharya – Custom Travel Itineraries` / `Slow <em>Compass</em>` in all `.html` files, plus
       `favicon.svg`, `site.js` (`CONTACT.name`) and the JSON-LD in `index.html`.
 - [ ] **Email.** Currently `mmt.trvl@gmail.com` (a placeholder). Replace it
       everywhere:
@@ -128,8 +141,8 @@ For a phone number:
 
 ### Payments
 The support page currently uses placeholders:
-- UPI: `slowcompass@upi` (in `support.html`)
-- PayPal: `https://paypal.me/slowcompass`
+- UPI: `` (in `support.html`)
+- PayPal: `https://paypal.me/bhattacharyatravel`
 
 Replace both with your real details **before publishing**. If most clients are in
 the US, consider PayPal + Venmo/Zelle as the primary options and keep UPI for

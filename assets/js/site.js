@@ -1,5 +1,5 @@
 /* =========================================================
-   Slow Compass — small, dependency-free site script
+   Bhattacharya – Custom Travel Itineraries — small, dependency-free site script
    ---------------------------------------------------------
    IMPORTANT: update CONTACT below to change the booking email.
    ========================================================= */
@@ -9,7 +9,7 @@
 
   var CONTACT = {
     email: "mmt.trvl@gmail.com",
-    name: "Slow Compass"
+    name: "Bhattacharya – Custom Travel Itineraries"
   };
 
   var docEl = document.documentElement;
@@ -181,7 +181,7 @@
         "A little more:",
         get("notes") || "—",
         "",
-        "Sent from the Slow Compass website."
+        "Sent from the Bhattacharya – Custom Travel Itineraries website."
       ];
 
       var body = lines.join("\r\n");
