@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a custom itinerary — Slow Compass</title>
+  <meta name="description" content="Tell us where you're going and how you like to travel. We'll write a custom day-by-day itinerary by hand and reply within two working days. Free to request, pay only if it helps.">
+  <link rel="canonical" href="https://slowcompass.travel/request.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Request a custom itinerary — Slow Compass">
+  <meta property="og:description" content="A real person, a real reply, a plan built around your people. Free to request while we grow.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Slow Compass home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M20 8.5 23.2 17 32 20l-8.8 3L20 31.5 16.8 23 8 20l8.8-3L20 8.5Z" fill="currentColor"/>
+          <circle cx="20" cy="20" r="1.9" fill="#f6f1e7"/>
+        </svg>
+        <span>Slow <em>Compass</em></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        Menu
+        <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="itineraries.html">Itineraries</a>
+        <a href="about.html">About</a>
+        <a href="support.html">Pay what you wish</a>
+        <a class="btn btn-small" href="request.html" aria-current="page">Plan my trip</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span><span>Plan my trip</span>
+        </nav>
+        <span class="eyebrow">Custom itinerary request</span>
+        <h1>Tell us where you&rsquo;re going. <em>We&rsquo;ll take it from there.</em></h1>
+        <p class="lede">
+          A few details are enough to start. No account, no payment, no fifty-field
+          booking form. Just a short note about your trip &mdash; and a real reply from us.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap form-layout">
+        <div class="form-card reveal">
+          <span class="eyebrow">Step one of one</span>
+          <h2 style="font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0.6rem 0 0.4rem;">Your trip, roughly</h2>
+          <p class="form-note" style="margin-bottom: 1.8rem;">
+            A real reply within two working days. No newsletter, no follow-up sequence.
+          </p>
+
+          <form data-request-form action="mailto:hello@slowcompass.travel" method="post" enctype="text/plain">
+            <div class="form-section">
+              <h3>The basics</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" autocomplete="name" placeholder="First name is fine" required>
+                </div>
+                <div class="field">
+                  <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+                </div>
+                <div class="field full">
+                  <label for="destination">Where do you want to go? <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="destination" name="destination" placeholder="e.g. Japan in autumn, or “somewhere warm with trains”" required>
+                </div>
+                <div class="field">
+                  <label for="dates">Dates or rough season</label>
+                  <input type="text" id="dates" name="dates" placeholder="e.g. 12–22 March, flexible">
+                </div>
+                <div class="field">
+                  <label for="travellers">Who&rsquo;s coming?</label>
+                  <select id="travellers" name="travellers">
+                    <option value="Just me">Just me</option>
+                    <option value="Two of us" selected>Two of us</option>
+                    <option value="3–4 people">3&ndash;4 people</option>
+                    <option value="5+ people">5 or more</option>
+                    <option value="With young kids">With young kids</option>
+                    <option value="With older parents">With older parents</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>The shape of it</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="pace">Preferred pace</label>
+                  <select id="pace" name="pace">
+                    <option value="Slow — long stays, few moves" selected>Slow &mdash; long stays, few moves</option>
+                    <option value="Balanced — a mix of busy and blank days">Balanced &mdash; busy and blank days</option>
+                    <option value="Packed — see as much as possible">Packed &mdash; see as much as possible</option>
+                    <option value="Not sure — help us find it">Not sure &mdash; help us find it</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="budget">Rough budget (per person)</label>
+                  <select id="budget" name="budget">
+                    <option value="Not sure yet">Not sure yet</option>
+                    <option value="Under ₹50k / $600">Under &#8377;50k / $600</option>
+                    <option value="₹50k–1L / $600–1,200">&#8377;50k&ndash;1L / $600&ndash;1,200</option>
+                    <option value="₹1L–2L / $1,200–2,400">&#8377;1L&ndash;2L / $1,200&ndash;2,400</option>
+                    <option value="₹2L+ / $2,400+">&#8377;2L+ / $2,400+</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <span class="label-like">Things you love</span>
+                  <div class="checkbox-grid">
+                    <label class="checkbox"><input type="checkbox" name="interests" value="Food and markets"> Food &amp; markets</label>
+                    <label class="checkbox"><input type="checkbox" name="interests" value="Art and design"> Art &amp; design</label>
+                    <label class="checkbox"><input type="checkbox" name="interests" value="Nature and walks"> Nature &amp; walks</label>
+                    <label class="checkbox"><input type="checkbox" name="interests" value="History and temples"> History &amp; temples</label>
+                    <label class="checkbox"><input type="checkbox" name="interests" value="Beaches and water"> Beaches &amp; water</label>
+                    <label class="checkbox"><input type="checkbox" name="interests" value="Trains and road trips"> Trains &amp; road trips</label>
+                    <label class="checkbox"><input type="checkbox" name="interests" value="Slow days and cafes"> Slow days &amp; cafés</label>
+                    <label class="checkbox"><input type="checkbox" name="interests" value="Travelling with kids"> Travelling with kids</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Anything else</h3>
+              <div class="field">
+                <label for="notes">The details that matter</label>
+                <textarea id="notes" name="notes" placeholder="Dietary needs, mobility, a place you've always wanted to see, a hotel you loved, the thing you'd rather avoid…"></textarea>
+                <span class="hint">Even a rambling paragraph helps. We read all of it.</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn" type="submit">Send my request <span class="arrow" aria-hidden="true">&rarr;</span></button>
+              <a class="btn btn-ghost" href="mailto:hello@slowcompass.travel?subject=Custom%20itinerary%20request">Email us directly</a>
+            </div>
+
+            <p class="form-note" style="margin-top: 1rem;">
+              This form opens your email app with everything filled in &mdash; nothing is sent
+              until you press send there. By writing to us you agree to our
+              <a href="privacy.html">privacy note</a>.
+            </p>
+
+            <div class="form-status" role="status" aria-live="polite"></div>
+
+            <noscript>
+              <div class="support-note" style="margin-top: 1.2rem; text-align: left;">
+                JavaScript is off, so the form can&rsquo;t compose an email. Please write to
+                <a href="mailto:hello@slowcompass.travel">hello@slowcompass.travel</a> with your destination,
+                dates and a line about how you like to travel.
+              </div>
+            </noscript>
+          </form>
+        </div>
+
+        <aside class="form-side">
+          <div class="side-card reveal">
+            <h2>What happens next</h2>
+            <ol class="side-steps">
+              <li><strong>We read it properly</strong>Usually within two working days. Sometimes sooner, if the chai is strong.</li>
+              <li><strong>A short email chat</strong>A couple of questions, no calls unless you want one. No pressure to book anything.</li>
+              <li><strong>Your first draft</strong>Day-by-day, by email, in 3&ndash;5 days. Stays, food, trains, a rainy-day plan B.</li>
+              <li><strong>One free round of tweaks</strong>Dates moved? Want fewer temples, more bakeries? We&rsquo;ll adjust it once, free.</li>
+            </ol>
+          </div>
+
+          <div class="side-card reveal reveal-delay-1">
+            <h2>Good to know</h2>
+            <ul class="plain-list">
+              <li>Custom plans are <strong>free to request</strong> while we grow.</li>
+              <li>Afterwards, pay what it was worth to you &mdash; <a href="support.html">even nothing</a>.</li>
+              <li>We don&rsquo;t book flights or hotels, and we take no commissions.</li>
+              <li>We&rsquo;ll tell you honestly if we haven&rsquo;t been somewhere.</li>
+            </ul>
+          </div>
+
+          <div class="side-card reveal reveal-delay-2">
+            <h2>Prefer plain email?</h2>
+            <p style="font-size: 0.9rem; color: var(--ink-soft);">
+              Copy this little template, fill it in, and send it to
+              <a href="mailto:hello@slowcompass.travel">hello@slowcompass.travel</a>.
+            </p>
+            <pre class="email-template" id="email-template">Destination:
+Dates:
+Travellers:
+Budget (rough):
+What we love:</pre>
+            <button class="copy-btn" type="button" data-copy="Destination:&#10;Dates:&#10;Travellers:&#10;Budget (rough):&#10;What we love:">Copy template</button>
+            <p class="method-note">No email app? Write to us on paper and carrier pigeon. We&rsquo;ll reply to the pigeon.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="section-head reveal" style="margin-bottom: 1.6rem;">
+          <div>
+            <span class="eyebrow">Before you write</span>
+            <h2 class="section-title" style="font-size: clamp(1.8rem, 3.4vw, 2.6rem);">A few honest answers.</h2>
+          </div>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>Is it really free?</summary>
+            <p>Yes, to ask and to receive a first draft. We&rsquo;re building this studio slowly and would rather earn trust than charge upfront. If the plan is useful, you can <a href="support.html">send what it was worth</a>. If it isn&rsquo;t, keep your money.</p>
+          </details>
+          <details>
+            <summary>Do you book flights, trains or hotels?</summary>
+            <p>No. We plan, you book &mdash; which keeps us free of commissions and free to recommend the small place we actually liked. We&rsquo;ll send links to the exact stays and trains we mean.</p>
+          </details>
+          <details>
+            <summary>How detailed is the itinerary?</summary>
+            <p>A typical plan includes a day-by-day route, travel times, where to stay (and where not to), food stops worth planning around, ticket or reservation notes, and a rainy-day alternative. Usually six to twelve pages, depending on the trip.</p>
+          </details>
+          <details>
+            <summary>What if you haven&rsquo;t been to my destination?</summary>
+            <p>We&rsquo;ll say so. For places outside our own travels we either decline kindly or suggest a trustworthy planner. We&rsquo;d rather be useful than pretend.</p>
+          </details>
+          <details>
+            <summary>Can you plan for a family with kids or older parents?</summary>
+            <p>Absolutely. Mention ages and any mobility needs in the notes. We&rsquo;ll adjust walking distances, hotel locations and the number of moves between places.</p>
+          </details>
+          <details>
+            <summary>What do you do with my details?</summary>
+            <p>We use them to reply to you and plan your trip. No selling, no sharing, no mailing list. See the <a href="privacy.html">privacy note</a> for the plain-English version.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Slow Compass home">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M20 8.5 23.2 17 32 20l-8.8 3L20 31.5 16.8 23 8 20l8.8-3L20 8.5Z" fill="currentColor"/>
+              <circle cx="20" cy="20" r="1.9" fill="#20291f"/>
+            </svg>
+            <span>Slow <em>Compass</em></span>
+          </a>
+          <p>Custom travel itineraries written by hand, from trips we&rsquo;ve actually taken. Home-based, independent, and happily un-corporate.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="itineraries.html">All itineraries</a></li>
+            <li><a href="request.html">Custom planning</a></li>
+            <li><a href="support.html">Pay what you wish</a></li>
+            <li><a href="index.html#how-it-works">How it works</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Studio</h2>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html#faq">FAQ</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Say hello</h2>
+          <address>
+            <a href="mailto:hello@slowcompass.travel">hello@slowcompass.travel</a><br>
+            Replies within two working days.<br>
+            Home-based in Ladera Ranch, California.
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> Slow Compass. All itineraries are personal recommendations, not bookings.</span>
+        <span>Made slowly, with <span class="heart" aria-hidden="true">&#9829;</span> and too much chai.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
