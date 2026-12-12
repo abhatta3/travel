@@ -99,11 +99,11 @@ home until the business domain is bought.
 A short, honest checklist.
 
 ### Brand and contact
-- [ ] **Brand name.** Currently **Bhattacharya – Custom Travel Itineraries**. To change it, search and replace
-      `Bhattacharya – Custom Travel Itineraries` / `Slow <em>Compass</em>` in all `.html` files, plus
+- [ ] **Brand name.** Currently **Bhattacharya – Custom Travel Itineraries**, shown as a
+      two-line text wordmark (no compass icon). To change it, search and replace
+      `Bhattacharya – Custom Travel Itineraries` in all `.html` files, plus
       `favicon.svg`, `site.js` (`CONTACT.name`) and the JSON-LD in `index.html`.
-- [ ] **Email.** Currently `mmt.trvl@gmail.com` (a placeholder). Replace it
-      everywhere:
+- [ ] **Email.** Currently `mmt.trvl@gmail.com`. Replace it everywhere if it changes:
       ```bash
       grep -rl "mmt.trvl@gmail.com" . --include="*.html" --include="*.js" \
         | xargs sed -i '' 's/mmt.trvl@gmail.com/your@email.com/g'
@@ -140,13 +140,13 @@ For a phone number:
   separate from your personal WhatsApp.
 
 ### Payments
-The support page currently uses placeholders:
-- UPI: `` (in `support.html`)
-- PayPal: `https://paypal.me/bhattacharyatravel`
+The support page sends PayPal payments to `mmt.trvl@gmail.com` and offers an email
+fallback for Zelle, Venmo or a bank transfer. It does not publish a UPI ID or a
+PayPal.me handle, because neither has been verified yet.
 
-Replace both with your real details **before publishing**. If most clients are in
-the US, consider PayPal + Venmo/Zelle as the primary options and keep UPI for
-Indian clients. Adjust the currency labels and preset amounts to match.
+If most clients are in the US, consider adding Venmo/Zelle as named options. If you
+serve Indian clients too, add your own UPI ID only after testing it. Adjust the
+currency labels and preset amounts to match.
 
 ### The request form
 It uses a **mailto** flow: the visitor fills the form, presses send, their email app

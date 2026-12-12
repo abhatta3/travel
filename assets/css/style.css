@@ -259,16 +259,6 @@ p {
   text-decoration: none;
   white-space: nowrap;
 }
-.brand .brand-mark {
-  width: 34px;
-  height: 34px;
-  color: var(--terracotta);
-  flex: none;
-  transition: transform 0.6s ease;
-}
-.brand:hover .brand-mark {
-  transform: rotate(60deg);
-}
 .brand em {
   font-style: italic;
   color: var(--terracotta);
@@ -1844,12 +1834,6 @@ textarea {
   padding: 4rem 0;
   text-align: center;
 }
-.notfound .compass {
-  width: 74px;
-  height: 74px;
-  margin: 0 auto 1.5rem;
-  color: var(--terracotta);
-}
 .notfound h1 {
   font-size: clamp(2.4rem, 5vw, 4rem);
 }
@@ -1876,9 +1860,6 @@ textarea {
 .footer-brand .brand {
   font-size: 1.65rem;
   color: var(--paper);
-}
-.footer-brand .brand .brand-mark {
-  color: var(--terracotta-soft);
 }
 .footer-brand .brand em {
   color: var(--terracotta-soft);
@@ -2206,10 +2187,6 @@ textarea {
   .brand {
     gap: 0.45rem;
     font-size: 1.18rem;
-  }
-  .brand .brand-mark {
-    width: 28px;
-    height: 28px;
   }
   .brand-text em {
     font-size: 0.5em;
