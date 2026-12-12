@@ -8,21 +8,21 @@ studio. No build step, no framework, no database.
 - **Eleven itinerary guides** — the seven trips you asked for (Paris/Switzerland/
   Ireland, London, Vancouver, Cabo cruise, Italy, California + Vegas, and the US
   East Coast) plus four extra routes (Japan, Portugal, Kerala, Bali).
-- **Pay what you wish** (`support.html`) — USD presets ($10 / $25 / $50) paid by
-  PayPal to `mmt.trvl@gmail.com`, with an email fallback for other methods.
+- **Pay what you wish** (`support.html`) — built and kept in the repo, but
+  **excluded from the live deployment** until the payment flow is tested.
 - **About, FAQ, privacy, 404, sitemap, robots, favicon.**
 
 ---
 
-## Before launch: two placeholders to replace
+## Before launch: domain and payment
 
 1. **Domain** — the canonical links, Open Graph URLs, `sitemap.xml`, `robots.txt`
-   and the JSON-LD currently use `https://abhatta3.github.io/travel`. That domain is
-   a placeholder. Replace it everywhere once you have bought the real one.
-2. **Payment** — `support.html` now sends people to PayPal at
-   `mmt.trvl@gmail.com`. If you would rather use a PayPal.me handle, Zelle, Venmo
-   or a bank transfer, edit that page. Never publish a payment handle you have
-   not tested.
+   and JSON-LD use `https://abhatta3.github.io/travel`. When you buy a custom
+   domain, replace that string everywhere and add a `CNAME` file.
+2. **Payment** — `support.html` is excluded from the Pages build on purpose. To
+   enable it later: remove the `support.html` exclusion from
+   `.github/workflows/pages.yml`, add the navigation links back, test a real
+   PayPal payment, then push.
 
 ---
 
@@ -67,11 +67,18 @@ The included `netlify.toml` adds sensible security and cache headers.
 2. **Workers & Pages → Create → Pages → Upload assets**.
 3. Upload the folder. Add the custom domain under **Custom domains**.
 
-### GitHub Pages
-1. Create a repository and upload the contents of this folder.
-2. **Settings → Pages → Deploy from a branch → main / root**.
-3. The site appears at `https://username.github.io/repo/`. (GitHub Pages does not
-   use `netlify.toml`; that file can be deleted for this option.)
+### GitHub Pages — current setup
+The site is pushed to **`abhatta3/travel`** and deploys through
+`.github/workflows/pages.yml`.
+
+1. In the repository: **Settings → Pages → Build and deployment**.
+2. Set **Source** to **GitHub Actions** (not “Deploy from a branch”).
+3. Re-run the latest workflow under **Actions** (or push a new commit).
+4. Live URL: **https://abhatta3.github.io/travel/**
+
+The workflow builds a clean `_site/` folder and deliberately leaves
+`support.html` out of the public deployment. The file stays in the repository so
+we can publish it later.
 
 ### Vercel
 Import the folder as a project, framework preset **Other**, no build command.
@@ -79,32 +86,25 @@ Import the folder as a project, framework preset **Other**, no build command.
 
 ---
 
-## 2b. Put it on GitHub
+## 2b. Git remote
 
-This folder is already a Git repository with an initial commit. The GitHub account
-is **abhatta3**, but there is no website repository there yet, so create one first:
-
-1. Go to <https://github.com/new>.
-2. Name it **slow-compass** (or your business name), keep it **Public**, and do
-   **not** add a README, licence or .gitignore.
-3. Then, from this folder:
+The remote is already configured:
 
 ```bash
-git remote add origin git@github.com:abhatta3/slow-compass.git
-git push -u origin main
+git remote -v
+# origin  git@github.com:abhatta3/travel.git (fetch)
+# origin  git@github.com:abhatta3/travel.git (push)
 ```
 
-To publish it on GitHub Pages for free:
-- Repository **Settings → Pages → Build and deployment → Deploy from a branch**.
-- Branch **main**, folder **/ (root)**, save.
-- The site appears at `https://abhatta3.github.io/slow-compass/` within a minute or two.
+Push changes with:
 
-When the business repo is ready, either rename this repo or add the new remote and
-push again. All links inside the site are relative, so it works from a subfolder.
+```bash
+git add -A
+git commit -m "Describe the change"
+git push
+```
 
-If you would rather use `abhatta3.github.io` as the address, name the repository
-exactly that. It will serve at `https://abhatta3.github.io/` and is a good temporary
-home until the business domain is bought.
+Each push to `main` triggers the Pages workflow.
 
 ---
 
