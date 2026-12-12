@@ -8,8 +8,8 @@ studio. No build step, no framework, no database.
 - **Eleven itinerary guides** — the seven trips you asked for (Paris/Switzerland/
   Ireland, London, Vancouver, Cabo cruise, Italy, California + Vegas, and the US
   East Coast) plus four extra routes (Japan, Portugal, Kerala, Bali).
-- **Pay what you wish** (`support.html`) — PayPal to `mmt.trvl@gmail.com`, with
-  preset amounts and an email fallback for other methods.
+- **Pay what you wish** (`support.html`) — USD presets ($10 / $25 / $50) paid by
+  PayPal to `mmt.trvl@gmail.com`, with an email fallback for other methods.
 - **About, FAQ, privacy, 404, sitemap, robots, favicon.**
 
 ---
@@ -39,6 +39,20 @@ local server is closer to real hosting.)
 ---
 
 ## 2. Publish it (free options)
+
+**Lowest cost:** free hosting + the Gmail address you already have = **$0**. A
+custom domain is the only real cost, roughly **$10–15 a year**. Start on a free
+`*.github.io` or `*.pages.dev` address and add the domain later.
+
+- **GitHub Pages** — free, reliable, no card required. Public repo. Easiest if you
+  are already using GitHub.
+- **Cloudflare Pages** — free, fast, generous limits; drag-and-drop upload works
+  without Git. Requires a free Cloudflare account.
+- **Netlify** — free tier is fine for this site; drag-and-drop is the simplest.
+- **Vercel** — free hobby tier; more than this site needs.
+
+Do not pay for website builders, databases or “unlimited” hosting. A static site
+this size does not need any of it.
 
 ### Netlify — easiest
 1. Go to [app.netlify.com/drop](https://app.netlify.com/drop).
@@ -141,12 +155,17 @@ For a phone number:
 
 ### Payments
 The support page sends PayPal payments to `mmt.trvl@gmail.com` and offers an email
-fallback for Zelle, Venmo or a bank transfer. It does not publish a UPI ID or a
-PayPal.me handle, because neither has been verified yet.
+fallback for Zelle, Venmo or a bank transfer. Amounts are shown in USD; PayPal
+converts other currencies automatically.
 
-If most clients are in the US, consider adding Venmo/Zelle as named options. If you
-serve Indian clients too, add your own UPI ID only after testing it. Adjust the
-currency labels and preset amounts to match.
+**An email address alone cannot receive money.** Before publishing, create a free
+PayPal Business account using `mmt.trvl@gmail.com`, confirm the email, add your
+name and business details, link a bank account or debit card for withdrawals, and
+send yourself a small test payment. A PayPal.Me link or invoice is more reliable
+for international cards than asking people to use “Send money”.
+
+If most clients are in the US, you can add Venmo/Zelle later. If you serve Indian
+clients too, add a UPI ID only after testing it on your own account.
 
 ### The request form
 It uses a **mailto** flow: the visitor fills the form, presses send, their email app
