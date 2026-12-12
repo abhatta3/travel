@@ -452,7 +452,6 @@ def header(active="itineraries", depth=""):
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="itineraries.html"{' aria-current="page"' if active == 'itineraries' else ''}>Itineraries</a>
         <a href="about.html">About</a>
-        <a href="support.html">Pay what you wish</a>
         <a class="btn btn-small" href="request.html">Plan my trip</a>
       </nav>
     </div>
@@ -473,7 +472,6 @@ FOOTER = f'''<footer class="site-footer">
           <ul>
             <li><a href="itineraries.html">All itineraries</a></li>
             <li><a href="request.html">Custom planning</a></li>
-            <li><a href="support.html">Pay what you wish</a></li>
             <li><a href="index.html#how-it-works">How it works</a></li>
           </ul>
         </div>
@@ -641,7 +639,6 @@ def trip_page(t):
             <div><dt>Skip if</dt><dd>{t["skip"]}</dd></div>
           </dl>
           <a class="btn" href="request.html">Make it yours <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-ghost" href="support.html">Pay what you wish</a>
         </div>
         <div class="aside-card">
           <h3>Written from</h3>

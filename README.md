@@ -17,7 +17,7 @@ studio. No build step, no framework, no database.
 ## Before launch: two placeholders to replace
 
 1. **Domain** — the canonical links, Open Graph URLs, `sitemap.xml`, `robots.txt`
-   and the JSON-LD currently use `https://bhattacharyatravel.com`. That domain is
+   and the JSON-LD currently use `https://abhatta3.github.io/travel`. That domain is
    a placeholder. Replace it everywhere once you have bought the real one.
 2. **Payment** — `support.html` now sends people to PayPal at
    `mmt.trvl@gmail.com`. If you would rather use a PayPal.me handle, Zelle, Venmo
