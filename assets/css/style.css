@@ -2203,6 +2203,18 @@ textarea {
 }
 
 @media (max-width: 480px) {
+  .brand {
+    gap: 0.45rem;
+    font-size: 1.18rem;
+  }
+  .brand .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .brand-text em {
+    font-size: 0.5em;
+    letter-spacing: 0.08em;
+  }
   .hero h1 {
     font-size: clamp(2.4rem, 11vw, 3.1rem);
   }
