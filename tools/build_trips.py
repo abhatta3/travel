@@ -434,7 +434,7 @@ EXTRAS = [
 
 CSS = "assets/css/style.css"
 JS = "assets/js/site.js"
-EMAIL = "hello@slowcompass.travel"
+EMAIL = "mmt.trvl@gmail.com"
 
 
 def header(active="itineraries", depth=""):

@@ -89,11 +89,11 @@ A short, honest checklist.
 - [ ] **Brand name.** Currently **Slow Compass**. To change it, search and replace
       `Slow Compass` / `Slow <em>Compass</em>` in all `.html` files, plus
       `favicon.svg`, `site.js` (`CONTACT.name`) and the JSON-LD in `index.html`.
-- [ ] **Email.** Currently `hello@slowcompass.travel` (a placeholder). Replace it
+- [ ] **Email.** Currently `mmt.trvl@gmail.com` (a placeholder). Replace it
       everywhere:
       ```bash
-      grep -rl "hello@slowcompass.travel" . --include="*.html" --include="*.js" \
-        | xargs sed -i '' 's/hello@slowcompass.travel/your@email.com/g'
+      grep -rl "mmt.trvl@gmail.com" . --include="*.html" --include="*.js" \
+        | xargs sed -i '' 's/mmt.trvl@gmail.com/your@email.com/g'
       ```
       Also update `CONTACT.email` at the top of `assets/js/site.js`.
 - [ ] **Owner name.** the owner appears in `about.html`, `privacy.html`

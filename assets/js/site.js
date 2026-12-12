@@ -8,7 +8,7 @@
   "use strict";
 
   var CONTACT = {
-    email: "hello@slowcompass.travel",
+    email: "mmt.trvl@gmail.com",
     name: "Slow Compass"
   };
 

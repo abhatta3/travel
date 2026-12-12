@@ -46,7 +46,7 @@ glance, 10 day-by-day entries, where we'd stay, budget table, good to know.
 ## Also worth personalising
 
 - Brand name (currently **Slow Compass**) — across all pages, header/footer
-- Email (`hello@slowcompass.travel`) — all pages + `assets/js/site.js` (`CONTACT`)
+- Email (`mmt.trvl@gmail.com`) — all pages + `assets/js/site.js` (`CONTACT`)
 - UPI ID and PayPal link — `support.html`
 - The "about" story — `about.html`
 - Photos — see the photos folder README
