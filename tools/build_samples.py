@@ -258,8 +258,8 @@ NYC = {
     ],
     "booking": {
         "hotels": [
-            ("Expedia — New York hotels (Dec 15–20, 4 guests)",
-             "https://www.expedia.com/Hotel-Search?destination=New%20York%2C%20NY&startDate=2026-12-15&endDate=2026-12-20&guests=4"),
+            ("Google Hotels — New York (Dec 15–20, 4 guests)",
+             "https://www.google.com/travel/search?q=New+York+hotels+Dec+15-20+4+guests"),
         ],
         "flights": [
             ("Google Flights — LAX ↔ NYC (Dec 15–20, price-sorted)",
@@ -543,12 +543,12 @@ EUROPE = {
     ],
     "booking": {
         "hotels": [
-            ("Expedia — Paris hotels (3 nights)",
-             "https://www.expedia.com/Hotel-Search?destination=Paris%2C%20France&startDate=2026-07-10&endDate=2026-07-13&guests=4"),
-            ("Expedia — Zurich hotels (4 nights)",
-             "https://www.expedia.com/Hotel-Search?destination=Zurich%2C%20Switzerland&startDate=2026-07-13&endDate=2026-07-17&guests=4"),
-            ("Expedia — Dublin hotels (2 nights)",
-             "https://www.expedia.com/Hotel-Search?destination=Dublin%2C%20Ireland&startDate=2026-07-17&endDate=2026-07-19&guests=4"),
+            ("Google Hotels — Paris (3 nights)",
+             "https://www.google.com/travel/search?q=Paris+hotels+July+10-13+4+guests"),
+            ("Google Hotels — Zurich (4 nights)",
+             "https://www.google.com/travel/search?q=Zurich+hotels+July+13-17+4+guests"),
+            ("Google Hotels — Dublin (2 nights)",
+             "https://www.google.com/travel/search?q=Dublin+hotels+July+17-19+4+guests"),
         ],
         "flights": [
             ("Google Flights — LAX → CDG → ZRH → DUB → LAX (price-sorted, stops filtered)",
