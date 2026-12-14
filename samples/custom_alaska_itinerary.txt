@@ -30,4 +30,4 @@
 - Provide recommendations for kid-friendly restaurants and attractions
 - Ensure all activities are safe and suitable for children of all ages
 
-**Payment:** $49 tip via Stripe/Zelle for itinerary customization
+**Payment:** $49 tip via Zelle for itinerary customization
