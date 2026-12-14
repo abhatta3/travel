@@ -215,6 +215,42 @@
       });
     }
 
+    var gmailButton = form.querySelector("[data-gmail]");
+    if (gmailButton) {
+      gmailButton.addEventListener("click", function () {
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        var request = buildRequest();
+        var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+          navigator.userAgent
+        );
+
+        if (isMobile) {
+          // Mobile: open pre-filled Gmail compose in the browser (works without the Gmail app)
+          var gmailWeb =
+            "https://mail.google.com/mail/?view=compose&to=" +
+            encodeURIComponent(CONTACT.email) +
+            "&su=" +
+            encodeURIComponent(request.subject) +
+            "&body=" +
+            encodeURIComponent(request.body);
+          window.location.href = gmailWeb;
+        } else {
+          // Desktop: open Gmail compose in a new tab
+          var gmailDesktop =
+            "https://mail.google.com/mail/?view=compose&to=" +
+            encodeURIComponent(CONTACT.email) +
+            "&su=" +
+            encodeURIComponent(request.subject) +
+            "&body=" +
+            encodeURIComponent(request.body);
+          window.open(gmailDesktop, "_blank");
+        }
+      });
+    }
+
     var travellersSelect = form.querySelector("#travellers");
     var familyAges = form.querySelector(".family-ages");
     function toggleFamilyAges() {
