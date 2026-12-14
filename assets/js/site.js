@@ -146,10 +146,13 @@
       "Name: " + get("name"),
       "Email: " + get("email"),
       "Destination(s): " + get("destination"),
+      "Departing from: " + (get("departure") || "—"),
       "Travel dates: " + get("dates"),
       "Travellers: " + get("travellers"),
+      "Children's ages: " + (get("child_ages") || "—"),
       "Pace: " + get("pace"),
       "Budget (USD): " + get("budget"),
+      "Room &amp; sleeping: " + (get("sleeping") || "—"),
       "Interests: " + (interests || "—"),
       "",
       "A little more:",
@@ -210,6 +213,24 @@
         var request = buildRequest();
         copyText("Subject: " + request.subject + "\n\n" + request.body, copyRequest, "Copied request");
       });
+    }
+
+    var travellersSelect = form.querySelector("#travellers");
+    var familyAges = form.querySelector(".family-ages");
+    function toggleFamilyAges() {
+      if (familyAges && travellersSelect) {
+        var val = travellersSelect.value;
+        familyAges.style.display =
+          val === "Family with young children" ||
+          val === "Family with teenagers" ||
+          val === "Multigenerational group"
+            ? "block"
+            : "none";
+      }
+    }
+    if (travellersSelect) {
+      travellersSelect.addEventListener("change", toggleFamilyAges);
+      toggleFamilyAges();
     }
   }
 })();

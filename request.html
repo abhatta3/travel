@@ -85,6 +85,10 @@
                   <input type="text" id="dates" name="dates" placeholder="e.g. 12–22 July, or “peak summer, flexible by two days”">
                 </div>
                 <div class="field">
+                  <label for="departure">Departing from (city / airport)</label>
+                  <input type="text" id="departure" name="departure" placeholder="e.g. Los Angeles (LAX)">
+                </div>
+                <div class="field">
                   <label for="travellers">Who is coming?</label>
                   <select id="travellers" name="travellers">
                     <option value="Just me">Just me</option>
@@ -95,6 +99,11 @@
                     <option value="5 or more people">5 or more people</option>
                     <option value="Multigenerational group">Multigenerational group</option>
                   </select>
+                </div>
+                <div class="field full family-ages" style="display:none;">
+                  <label for="child-ages">Children's ages</label>
+                  <input type="text" id="child-ages" name="child_ages" placeholder="e.g. 4 and 16">
+                  <span class="hint">Helpful for pacing, rooms, and activities.</span>
                 </div>
               </div>
             </div>
@@ -143,6 +152,22 @@
             </div>
 
             <div class="form-section">
+              <h3>Where you'll sleep</h3>
+              <div class="field">
+                <label for="sleeping">Room &amp; sleeping configuration</label>
+                <select id="sleeping" name="sleeping">
+                  <option value="Not decided yet" selected>Not decided yet</option>
+                  <option value="One room with kitchenette">One room with kitchenette</option>
+                  <option value="Two connecting rooms">Two connecting rooms</option>
+                  <option value="One large suite sleeping four">One large suite sleeping four</option>
+                  <option value="Two rooms that each sleep four">Two rooms that each sleep four</option>
+                  <option value="Flexible — advise us">Flexible — advise us</option>
+                </select>
+                <span class="hint">We prioritise kitchen access and A/C for summer stays.</span>
+              </div>
+            </div>
+
+            <div class="form-section">
               <h3>Anything else</h3>
               <div class="field">
                 <label for="notes">The details that matter</label>
@@ -152,8 +177,8 @@
             </div>
 
             <div class="form-actions">
+              <button class="btn btn-light" type="button" data-copy-request>Copy request text <span class="arrow" aria-hidden="true">&rarr;</span></button>
               <button class="btn" type="submit">Prepare my email <span class="arrow" aria-hidden="true">&rarr;</span></button>
-              <button class="btn btn-ghost" type="button" data-copy-request>Copy request text</button>
             </div>
 
             <p class="form-note" style="margin-top: 1rem;">
@@ -205,13 +230,16 @@
               <a href="mailto:mmt.trvl@gmail.com">mmt.trvl@gmail.com</a>.
             </p>
             <pre class="email-template" id="email-template">Destination:
-Dates:
-Travellers (ages):
+Departing from:
+Travel dates:
+Travellers:
+Children's ages:
 Budget (USD):
 Pace:
+Room &amp; sleeping:
 What we love:
 Anything essential:</pre>
-            <button class="copy-btn" type="button" data-copy="Destination:&#10;Dates:&#10;Travellers (ages):&#10;Budget (USD):&#10;Pace:&#10;What we love:&#10;Anything essential:">Copy template</button>
+            <button class="copy-btn" type="button" data-copy="Destination:&#10;Departing from:&#10;Travel dates:&#10;Travellers:&#10;Children's ages:&#10;Budget (USD):&#10;Pace:&#10;Room &amp; sleeping:&#10;What we love:&#10;Anything essential:">Copy template</button>
             <p class="method-note">Sent from the request page at abhatta3.github.io/travel.</p>
           </div>
         </aside>
