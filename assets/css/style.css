@@ -440,82 +440,7 @@ p {
   flex: none;
 }
 
-/* Postcard stack */
-.postcards {
-  position: relative;
-  min-height: 540px;
-}
-.postcard {
-  position: absolute;
-  margin: 0;
-  padding: 10px 10px 0;
-  background: var(--white);
-  border-radius: 4px;
-  box-shadow: 0 24px 50px -26px rgba(32, 41, 31, 0.55);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.postcard img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  background: var(--paper-deep);
-}
-.postcard figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.6rem 0.25rem;
-  color: var(--ink-soft);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.01em;
-}
-.postcard-1 {
-  top: 0;
-  left: 0;
-  width: 58%;
-  transform: rotate(-7deg);
-  z-index: 1;
-}
-.postcard-2 {
-  top: 13%;
-  right: 0;
-  width: 54%;
-  transform: rotate(5deg);
-  z-index: 2;
-}
-.postcard-3 {
-  bottom: 0;
-  left: 18%;
-  width: 50%;
-  transform: rotate(-2.5deg);
-  z-index: 3;
-}
-.postcard:hover {
-  transform: rotate(0) translateY(-4px);
-  z-index: 5;
-}
-.postcard-note {
-  position: absolute;
-  right: 0;
-  bottom: 2.4rem;
-  max-width: 9.5rem;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.95rem;
-  line-height: 1.3;
-  color: var(--ink-soft);
-  text-align: right;
-  transform: rotate(-4deg);
-  z-index: 4;
-}
-.postcard-note svg {
-  display: block;
-  width: 46px;
-  margin-left: auto;
-  margin-bottom: 0.3rem;
-  color: var(--terracotta);
-}
+/* ---------- Buttons & links ---------- */
 
 /* ---------- Trust strip ---------- */
 
@@ -1958,9 +1883,6 @@ textarea {
     grid-template-columns: 1fr 0.9fr;
     gap: 2rem;
   }
-  .postcards {
-    min-height: 480px;
-  }
   .footer-grid {
     grid-template-columns: 1.6fr 1fr 1.2fr;
   }
@@ -2018,11 +1940,6 @@ textarea {
   }
   .hero {
     padding-top: 2.5rem;
-  }
-  .postcards {
-    width: min(440px, 100%);
-    min-height: 460px;
-    margin: 0.5rem auto 0;
   }
   .hero-lede {
     max-width: 38rem;
@@ -2174,13 +2091,6 @@ textarea {
     flex-direction: column;
     gap: 0.5rem;
   }
-
-  .postcards {
-    min-height: 420px;
-  }
-  .postcard-note {
-    display: none;
-  }
 }
 
 @media (max-width: 480px) {
@@ -2197,13 +2107,6 @@ textarea {
   }
   .hero-cta .btn {
     width: 100%;
-  }
-  .postcards {
-    min-height: 360px;
-  }
-  .postcard figcaption {
-    font-size: 0.64rem;
-    padding: 0.45rem 0.15rem;
   }
   .section {
     padding-block: 3.2rem;
