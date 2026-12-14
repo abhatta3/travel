@@ -266,6 +266,27 @@ NYC = {
              "https://www.google.com/flights?hl=en#flt=LAX.NYC.2026-12-15*NYC.LAX.2026-12-20;c:USD;e:1;sd:1;stops:0,1"),
         ],
     },
+    "transport": {
+        "metro": [
+            ("MTA Subway & Bus — New York City transit",
+             "https://new.mta.info/"),
+        ],
+        "trains": [
+            ("Amtrak — Regional rail to/from NYC",
+             "https://www.amtrak.com/"),
+        ],
+    },
+    "transport": {
+        "metro": [
+            ("MTA Subway & Bus — New York City transit",
+             "https://new.mta.info/"),
+        ],
+        "trains": [
+            ("Amtrak — Regional rail to/from NYC",
+             "https://www.amtrak.com/"),
+        ],
+    },
+
     "cover": "nyc-cover.jpg",
 }
 
@@ -555,6 +576,23 @@ EUROPE = {
              "https://www.google.com/flights?hl=en#flt=LAX.CDG.2026-07-10*CDG.ZRH.2026-07-13*ZRH.DUB.2026-07-17*DUB.LAX.2026-07-19;c:USD;e:1;sd:1;stops:0,1"),
         ],
     },
+    "transport": {
+        "metro": [
+            ("RATP — Paris Metro & buses",
+             "https://www.ratp.fr/en"),
+            ("Luas — Dublin tram",
+             "https://www.luas.ie/"),
+        ],
+        "trains": [
+            ("SNCF Connect — France trains",
+             "https://www.sncf-connect.com/"),
+            ("SBB — Swiss trains & mountain railways",
+             "https://www.sbb.ch/en/"),
+            ("Irish Rail — Ireland trains",
+             "https://www.irishrail.ie/"),
+        ],
+    },
+
     "cover": "alps-cover.jpg",
 }
 
@@ -950,6 +988,22 @@ def build_pdf(data):
                     f'<a href="{url}" color="#20291f">{label}</a>',
                     styles["bullet"], bulletText="•"
                 ))
+        if booking.get("transport"):
+            transport = booking["transport"]
+            if transport.get("metro"):
+                story.append(Paragraph("Metro & buses", styles["h3"]))
+                for label, url in transport["metro"]:
+                    story.append(Paragraph(
+                        f'<a href="{url}" color="#20291f">{label}</a>',
+                        styles["bullet"], bulletText="•"
+                    ))
+            if transport.get("trains"):
+                story.append(Paragraph("Trains", styles["h3"]))
+                for label, url in transport["trains"]:
+                    story.append(Paragraph(
+                        f'<a href="{url}" color="#20291f">{label}</a>',
+                        styles["bullet"], bulletText="•"
+                    ))
 
     story.append(Paragraph("Good to know", styles["h2"]))
     for item in data["notes"]:
@@ -1305,6 +1359,16 @@ def build_docx(data):
             docx_heading(doc, "Flights", 3)
             for label, url in booking["flights"]:
                 docx_body(doc, f"{label}: {url}", size=9, after=3)
+        if booking.get("transport"):
+            transport = booking["transport"]
+            if transport.get("metro"):
+                docx_heading(doc, "Metro & buses", 3)
+                for label, url in transport["metro"]:
+                    docx_body(doc, f"{label}: {url}", size=9, after=3)
+            if transport.get("trains"):
+                docx_heading(doc, "Trains", 3)
+                for label, url in transport["trains"]:
+                    docx_body(doc, f"{label}: {url}", size=9, after=3)
 
     docx_heading(doc, "Good to know", 2)
     for item in data["notes"]:
