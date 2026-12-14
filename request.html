@@ -177,26 +177,119 @@
             </div>
 
             <div class="form-actions">
-              <button class="btn btn-light" type="button" data-copy-request>Copy request text <span class="arrow" aria-hidden="true">&rarr;</span></button>
-              <button class="btn btn-light" type="button" data-gmail>Open in Gmail <span class="arrow" aria-hidden="true">&rarr;</span></button>
-              <button class="btn" type="submit">Prepare my email <span class="arrow" aria-hidden="true">&rarr;</span></button>
+              <h3>Preview your email</h3>
+              <textarea id="email-draft" rows="6" style="width:100%;padding:0.75rem;border:1px solid var(--line-strong);border-radius:10px;margin:0.5rem 0;font:inherit;font-size:0.92rem;color:var(--ink);background:var(--paper);" readonly>
+Destination: 
+
+Departing from: 
+
+Travel dates: 
+
+Travellers: 
+
+Children's ages: 
+
+Budget (USD): 
+
+Pace: 
+
+Room & sleeping: 
+
+What we love: 
+
+Anything essential:
+              </textarea>
+
+              <button class="btn btn-terracotta" style="width:100%;margin:0.5rem 0;" id="edit-draft">Edit Draft</button>
+              <button class="btn" style="width:100%;margin:0.5rem 0;" id="send-email">Send Email to mmt.trvl@gmail.com</button>
+
+              <p class="form-note" style="margin-top:1rem;font-size:0.85rem;color:var(--ink-soft);">
+                The draft below includes your trip details. Review and edit the text, then click <strong>Send Email</strong> to open your mail client with the message ready to send to <a href="mailto:mmt.trvl@gmail.com" style="color:var(--terracotta);">mmt.trvl@gmail.com</a>. 
+                No server processes your data — your email client sends it directly. 
+                <a href="mailto:mmt.trvl@gmail.com" style="color:var(--ink-soft);">(Click here to open a blank message)</a> if you prefer.
+              </p>
             </div>
 
-            <p class="form-note" style="margin-top: 1rem;">
-              This form does not send anything by itself. It opens a pre-filled email
-              to <a href="mailto:mmt.trvl@gmail.com">mmt.trvl@gmail.com</a>; you press
-              send there. If you use Gmail in a browser, choose &ldquo;Copy request
-              text&rdquo; and paste it into a new message instead. By writing to us you
-              agree to our <a href="privacy.html">privacy note</a>.
-            </p>
+            <script>
+              // Email draft functionality
+              (function() {
+                const draftTextarea = document.getElementById('email-draft');
+                const editBtn = document.getElementById('edit-draft');
+                const sendBtn = document.getElementById('send-email');
+                const formStatus = document.querySelector('.form-status');
 
-            <div class="form-status" role="status" aria-live="polite"></div>
+                // Set initial draft from form data
+                function populateDraft() {
+                  const destination = document.querySelector('input[name="destination"]')?.value || '';
+                  const dates = document.querySelector('input[name="dates"]')?.value || '';
+                  const travellers = document.querySelector('select[name="travellers"]')?.value || '';
+                  const budget = document.querySelector('select[name="budget"]')?.value || '';
+                  const pace = document.querySelector('select[name="pace"]')?.value || '';
+                  const sleeping = document.querySelector('select[name="sleeping"]')?.value || '';
+                  const notes = document.getElementById('notes')?.value || '';
+
+                  const template = `Destination: ${destination}
+Departing from: ${dates ? 'Departing from: ' + dates : ''}
+Travel dates: ${dates}
+Travellers: ${travellers}
+Children's ages: 
+Budget (USD): ${budget}
+Pace: ${pace}
+Room & sleeping: ${sleeping}
+What we love: 
+Anything essential: ${notes.trim() ? notes : 'Not specified'}`;
+
+                  draftTextarea.value = template;
+                  draftTextarea.dataset.initial = template;
+                }
+
+                // Make textarea editable
+                function toggleEdit(editable) {
+                  draftTextarea.readOnly = !editable;
+                  editBtn.textContent = editable ? 'Edit Draft' : 'Save Draft';
+                  editBtn.style.background = editable ? 'var(--ink)' : 'var(--terracotta)';
+                  editBtn.style.color = editable ? 'var(--paper)' : 'var(--white)';
+                  sendBtn.disabled = !editable;
+                }
+
+                // Send email with current draft content
+                function sendEmail() {
+                  const content = draftTextarea.value;
+                  // Strip whitespace and create mailto link
+                  const subject = 'Custom Itinerary Request';
+                  const body = encodeURIComponent(content.replace(/\s+/g, ' ').trim());
+                  const mailtoLink = `mailto:mmt.trvl@gmail.com?subject=${subject}&body=${body}`;
+                  window.open(mailtoLink, '_blank');
+                  formStatus.textContent = 'Opening your email client...';
+                  formStatus.style.color = 'var(--terracotta)';
+                  setTimeout(() => { formStatus.textContent = ''; }, 3000);
+                }
+
+                // Initial population
+                populateDraft();
+
+                // Edit/Save toggle
+                editBtn.addEventListener('click', function() {
+                  const isEditable = draftTextarea.readOnly;
+      toggleEdit(!isEditable);
+                });
+
+                // Send email
+                sendBtn.addEventListener('click', function() {
+                  sendEmail();
+                });
+
+                // When form fields change, update draft
+                const formInputs = document.querySelectorAll('#request-form input, #request-form select');
+                formInputs.forEach(input => {
+                  input.addEventListener('change', populateDraft);
+                });
+              })();
+            </script>
 
             <noscript>
-              <div class="support-note" style="margin-top: 1.2rem; text-align: left;">
-                JavaScript is off, so the form cannot compose an email. Please write to
-                <a href="mailto:mmt.trvl@gmail.com">mmt.trvl@gmail.com</a> with your
-                destination, dates, group, budget and a line about how you like to travel.
+              <div class="support-note" style="margin-top:1.2rem;text-align:left;">
+                JavaScript is off, so the form cannot compose an email. Please write to <a href="mailto:mmt.trvl@gmail.com">mmt.trvl@gmail.com</a> with your destination, dates, group, budget and a line about how you like to travel.
               </div>
             </noscript>
           </form>
