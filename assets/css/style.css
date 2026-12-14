@@ -2218,3 +2218,257 @@ textarea {
     font-size: 0.8rem;
   }
 }
+
+/* =========================================================
+   Sample deliverables, office, review and email workflow
+   ========================================================= */
+
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.sample-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px -42px rgba(32, 41, 31, 0.45);
+}
+
+.sample-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.sample-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.sample-card:hover .sample-media img {
+  transform: scale(1.035);
+}
+
+.format-pill {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 1;
+  padding: 0.35rem 0.7rem;
+  background: rgba(255, 253, 247, 0.92);
+  color: var(--ink);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sample-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.sample-body h3 {
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+}
+
+.sample-body p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+
+.sample-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.review-grid .section-title em {
+  color: var(--terracotta);
+  font-style: italic;
+}
+
+.review-lede {
+  margin-top: 1.1rem;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+.review-card {
+  padding: 1.8rem 1.7rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.review-card h3 {
+  margin-bottom: 1.2rem;
+  font-size: 1.35rem;
+}
+
+.review-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: review;
+}
+
+.review-list li {
+  position: relative;
+  padding: 0 0 0 2.2rem;
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  counter-increment: review;
+}
+
+.review-list li:last-child {
+  margin-bottom: 0;
+}
+
+.review-list li::before {
+  content: counter(review, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  color: var(--terracotta);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.review-list strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.office-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.office-card {
+  position: relative;
+  padding: 1.6rem 1.5rem 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.office-num {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  color: var(--terracotta);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.office-card h3 {
+  margin-bottom: 0.55rem;
+  font-size: 1.16rem;
+}
+
+.office-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.workflow-step {
+  padding: 1.4rem 1.2rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.workflow-num {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.22rem 0.5rem;
+  background: var(--paper-deep);
+  color: var(--terracotta);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.workflow-step h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.workflow-step p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.workflow-step a {
+  color: var(--terracotta);
+}
+
+@media (max-width: 1024px) {
+  .office-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workflow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .sample-grid,
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+  .review-grid {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .office-grid,
+  .workflow {
+    grid-template-columns: 1fr;
+  }
+}
