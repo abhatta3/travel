@@ -256,6 +256,16 @@ NYC = {
         "Accessibility: major sights have step-free routes; verify elevator status at subway stations on the MTA app.",
         "Pace: this plan uses two big anchors most days, not five. That is deliberate.",
     ],
+    "booking": {
+        "hotels": [
+            ("Expedia — New York hotels (Dec 15–20, 4 guests)",
+             "https://www.expedia.com/Hotel-Search?destination=New%20York%2C%20NY&startDate=2026-12-15&endDate=2026-12-20&guests=4"),
+        ],
+        "flights": [
+            ("Google Flights — LAX ↔ NYC (Dec 15–20, price-sorted)",
+             "https://www.google.com/flights?hl=en#flt=LAX.NYC.2026-12-15*NYC.LAX.2026-12-20;c:USD;e:1;sd:1;stops:0,1"),
+        ],
+    },
     "cover": "nyc-cover.jpg",
 }
 
@@ -531,6 +541,20 @@ EUROPE = {
         "Food budget: breakfast at the apartment, a picnic lunch and one restaurant meal a day is realistic at this budget.",
         "Pacing: three full-day excursions in four Zurich nights is the maximum we would recommend for a family. If the weather turns, swap the order rather than cramming.",
     ],
+    "booking": {
+        "hotels": [
+            ("Expedia — Paris hotels (3 nights)",
+             "https://www.expedia.com/Hotel-Search?destination=Paris%2C%20France&startDate=2026-07-10&endDate=2026-07-13&guests=4"),
+            ("Expedia — Zurich hotels (4 nights)",
+             "https://www.expedia.com/Hotel-Search?destination=Zurich%2C%20Switzerland&startDate=2026-07-13&endDate=2026-07-17&guests=4"),
+            ("Expedia — Dublin hotels (2 nights)",
+             "https://www.expedia.com/Hotel-Search?destination=Dublin%2C%20Ireland&startDate=2026-07-17&endDate=2026-07-19&guests=4"),
+        ],
+        "flights": [
+            ("Google Flights — LAX → CDG → ZRH → DUB → LAX (price-sorted, stops filtered)",
+             "https://www.google.com/flights?hl=en#flt=LAX.CDG.2026-07-10*CDG.ZRH.2026-07-13*ZRH.DUB.2026-07-17*DUB.LAX.2026-07-19;c:USD;e:1;sd:1;stops:0,1"),
+        ],
+    },
     "cover": "alps-cover.jpg",
 }
 
@@ -908,6 +932,25 @@ def build_pdf(data):
     for item in data["book"]:
         add_pdf_paragraph(story, item, styles["bullet"], bullet=True)
 
+    # How to book travel
+    booking = data.get("booking")
+    if booking:
+        story.append(Paragraph("How to book travel", styles["h2"]))
+        if booking.get("hotels"):
+            story.append(Paragraph("Hotels", styles["h3"]))
+            for label, url in booking["hotels"]:
+                story.append(Paragraph(
+                    f'<a href="{url}" color="#20291f">{label}</a>',
+                    styles["bullet"], bulletText="•"
+                ))
+        if booking.get("flights"):
+            story.append(Paragraph("Flights", styles["h3"]))
+            for label, url in booking["flights"]:
+                story.append(Paragraph(
+                    f'<a href="{url}" color="#20291f">{label}</a>',
+                    styles["bullet"], bulletText="•"
+                ))
+
     story.append(Paragraph("Good to know", styles["h2"]))
     for item in data["notes"]:
         add_pdf_paragraph(story, item, styles["bullet"], bullet=True)
@@ -1249,6 +1292,19 @@ def build_docx(data):
     docx_heading(doc, "Book first", 2)
     for item in data["book"]:
         docx_bullet(doc, item)
+
+    # How to book travel
+    booking = data.get("booking")
+    if booking:
+        docx_heading(doc, "How to book travel", 2)
+        if booking.get("hotels"):
+            docx_heading(doc, "Hotels", 3)
+            for label, url in booking["hotels"]:
+                docx_body(doc, f"{label}: {url}", size=9, after=3)
+        if booking.get("flights"):
+            docx_heading(doc, "Flights", 3)
+            for label, url in booking["flights"]:
+                docx_body(doc, f"{label}: {url}", size=9, after=3)
 
     docx_heading(doc, "Good to know", 2)
     for item in data["notes"]:
