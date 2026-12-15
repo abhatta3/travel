@@ -38,7 +38,6 @@ The public site is intentionally lightweight, static, and dependency-free:
   - `paris-swiss-alps-dublin-9-nights.pdf` (multi-city international family example)
 - `assets/` — CSS and vanilla JavaScript.
 - `tools/` — Python scripts to generate sample documents.
-- `support.html` — Hidden support page kept in repository but excluded from GitHub Pages deployment.
 
 ---
 

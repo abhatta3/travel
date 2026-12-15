@@ -35,7 +35,6 @@ jobs:
             --exclude='.github' \
             --exclude='_site' \
             --exclude='tools' \
-            --exclude='support.html' \
             --exclude='README.md' \
             --exclude='CONTENT.md' \
             --exclude='netlify.toml' \

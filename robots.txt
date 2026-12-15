@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://abhatta3.github.io/travel/sitemap.xml
-Disallow: /support.html
