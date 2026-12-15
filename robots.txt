@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abhatta3.github.io/travel/sitemap.xml
+Sitemap: https://bhattacharyatravel.com/sitemap.xml

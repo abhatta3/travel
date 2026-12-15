@@ -157,7 +157,7 @@
       "A little more:",
       get("notes") || "—",
       "",
-      "Sent from the request form at https://abhatta3.github.io/travel/request.html"
+      "Sent from the request form at https://bhattacharyatravel.com/request.html"
     ];
 
     var body = lines.join("\r\n");
