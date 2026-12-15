@@ -15,7 +15,8 @@
   // Hosted Google Form for the trip brief (see README "Website Request Form").
   // Paste the form's viewform URL here to replace the email-app form on
   // request.html with the embedded Google Form. Empty = email form stays live.
-  var GOOGLE_FORM_URL = "";
+  var GOOGLE_FORM_URL =
+    "https://docs.google.com/forms/d/e/1FAIpQLSeGki3MIYa_uh8tp62xJ1DcrgXooLu58Qbbz-a0QjN-M18lZA/viewform";
 
   var header = document.querySelector(".site-header");
   var navToggle = document.querySelector(".nav-toggle");
