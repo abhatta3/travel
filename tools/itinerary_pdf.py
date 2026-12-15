@@ -193,7 +193,7 @@ def draw_cover(canvas, doc, data, images_dir: Path, sample: bool):
     canvas.setFillColor(INK_FAINT)
     canvas.setFont("Helvetica", 7.8)
     canvas.drawString(54, 66, "Prepared with AI assistance  ·  Reviewed by a human travel planner")
-    canvas.drawRightString(width - 54, 82, data.get("email", "mmt.trvl@gmail.com"))
+    canvas.drawRightString(width - 54, 82, data.get("email", "mmt@bhattacharyatravel.com"))
     canvas.drawRightString(width - 54, 66, right_note)
     canvas.restoreState()
 
@@ -216,7 +216,7 @@ def draw_body(canvas, doc, data, sample: bool):
 
     canvas.setFillColor(INK_FAINT)
     canvas.setFont("Helvetica", 7.6)
-    canvas.drawString(54, 29, data.get("email", "mmt.trvl@gmail.com"))
+    canvas.drawString(54, 29, data.get("email", "mmt@bhattacharyatravel.com"))
     canvas.drawCentredString(width / 2, 29, "AI-assisted draft  ·  human-reviewed")
     canvas.drawRightString(width - 54, 29, f"Page {doc.page}")
     canvas.restoreState()

@@ -14,7 +14,7 @@ Live website: **<https://bhattacharyatravel.com/>**
 ## What We Do
 
 1. **Brief** — The client submits a trip request via the website form or plain
-   email to `mmt.trvl@gmail.com`.
+   email to `mmt@bhattacharyatravel.com`.
 2. **AI Drafting** — Research, routing, scheduling, and USD budget modeling are
    assembled into a structured first draft.
 3. **Human Review** — Every day is reviewed line by line by an experienced
@@ -216,10 +216,11 @@ then hides the email form and shows the embedded Google Form (with an
 “How the email submission works” steps on `request.html` to describe the
 Google Form instead of email-app wording.
 
-Note: a future move from `mmt.trvl@gmail.com` to a business-domain email
-(e.g. `@bhattacharyatravel.com`) only changes where response notifications
-are sent — recreate/transfer the form under that account if needed. The
-website switch is the same one-line URL change.
+Note: the website now uses the business-domain address
+`mmt@bhattacharyatravel.com` (forwards into the `mmt.trvl@gmail.com`
+inbox — see next section). The Google Form stays owned by the
+`mmt.trvl@gmail.com` Google account; its notifications land in that same
+inbox, so no form change is needed.
 
 ### Business-domain email via Cloudflare forwarding (free)
 
@@ -244,17 +245,17 @@ unaffected — email uses separate MX/TXT records.
    `mmt.trvl@gmail.com`. The Google Form does **not** need to change: keep
    it owned by the `mmt.trvl@gmail.com` Google account and its notifications
    keep arriving in the same inbox.
-6. Website switch (when ready): replace `mmt.trvl@gmail.com` with the
-   domain address across `index.html`, `request.html`, `privacy.html`,
-   `tips.html`, `assets/js/site.js`, and the PDF generator defaults
-   (`tools/itinerary_pdf.py`, `tools/build_itinerary.py`). Form-response
-   notifications are unaffected (they go to the form owner’s inbox, which
-   the domain address forwards into).
+6. Website switch (**done Dec 2026**): `mmt.trvl@gmail.com` was replaced
+   with `mmt@bhattacharyatravel.com` across `index.html`, `request.html`,
+   `privacy.html`, `tips.html`, `assets/js/site.js`, and the PDF generator
+   defaults (`tools/itinerary_pdf.py`, `tools/build_itinerary.py`).
+   Form-response notifications are unaffected (they go to the form owner’s
+   inbox, which the domain address forwards into).
 
 ---
 
 ## Contact & Studio Location
 
-- **Email:** `mmt.trvl@gmail.com`
+- **Email:** `mmt@bhattacharyatravel.com` (forwards to the studio Gmail inbox)
 - **Location:** Ladera Ranch, California, USA
 - **Currencies:** US Dollars ($)

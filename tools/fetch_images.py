@@ -29,7 +29,7 @@ import urllib.request
 from pathlib import Path
 
 API = "https://commons.wikimedia.org/w/api.php"
-UA = "BhattacharyaTravelItinerary/1.0 (mmt.trvl@gmail.com)"
+UA = "BhattacharyaTravelItinerary/1.0 (mmt@bhattacharyatravel.com)"
 
 ALLOWED_LICENSES = (
     "cc0", "public domain", "pd-", "cc by 2", "cc by 3", "cc by 4",

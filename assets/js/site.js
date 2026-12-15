@@ -8,7 +8,7 @@
   "use strict";
 
   var CONTACT = {
-    email: "mmt.trvl@gmail.com",
+    email: "mmt@bhattacharyatravel.com",
     name: "Bhattacharya – Custom Travel Itineraries"
   };
 

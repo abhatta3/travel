@@ -117,7 +117,7 @@ SCHEMA_EXAMPLE = {
     "title": "<Destination> in N Days",
     "subtitle": "One-line promise of the trip",
     "prepared_for": "<client full name>",
-    "email": "mmt.trvl@gmail.com",
+    "email": "mmt@bhattacharyatravel.com",
     "cover_note": "PREPARED  ·  <MONTH YEAR>",
     "facts": [
         ["Route", "<destination, country>"],
@@ -353,7 +353,7 @@ def generate_itinerary(fields: dict, slug: str, folder: Path, model: str) -> dic
     data["slug"] = slug
     if not data.get("cover") and data.get("images"):
         data["cover"] = data["images"][0][0]
-    data.setdefault("email", "mmt.trvl@gmail.com")
+    data.setdefault("email", "mmt@bhattacharyatravel.com")
     if not data.get("image_credits"):
         data["image_credits"] = []
     out = folder / "itinerary.json"
@@ -421,7 +421,7 @@ One revision round is included — just reply with anything you would like chang
 
 Safe travels,
 Bhattacharya – Custom Travel Itineraries
-mmt.trvl@gmail.com
+mmt@bhattacharyatravel.com
 """
     path = folder / "reply.txt"
     path.write_text(body)
