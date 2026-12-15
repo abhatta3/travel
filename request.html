@@ -48,9 +48,9 @@
         <span class="eyebrow">Custom itinerary request</span>
         <h1>Tell us the trip. <em>We will send the document.</em></h1>
         <p class="lede">
-          A short brief is enough to start. This form prepares an email to our studio
-          inbox &mdash; you review it and press send in your own email app. No account,
-          no payment, no fifty-field booking form.
+          A short brief is enough to start. Send it through the form below &mdash; no account,
+          no payment, no fifty-field booking form. We reply within two to seven business
+          days with your trip plan.
         </p>
       </div>
     </section>
@@ -61,9 +61,22 @@
           <span class="eyebrow">The brief</span>
           <h2 style="font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0.6rem 0 0.4rem;">Your trip, roughly</h2>
           <p class="form-note" style="margin-bottom: 1.8rem;">
-            We reply within two business days to confirm the brief and the timeline.
-            The finished documents usually follow in three to five business days.
+            We reply within two to seven business days with your trip plan.
           </p>
+
+          <!-- Google Form panel: shown automatically once GOOGLE_FORM_URL is set in
+               assets/js/site.js. Until then the email form below stays live. -->
+          <div id="google-form-panel" hidden>
+            <p class="form-note" style="margin-bottom: 1rem;">
+              The brief opens in a short Google Form. Your answers are emailed straight
+              to our inbox, and we reply within two to seven business days with your trip plan.
+            </p>
+            <a class="btn btn-terracotta" id="google-form-open" href="#" target="_blank" rel="noopener" style="width:100%;">Open the trip brief form</a>
+            <iframe id="google-form-embed" title="Trip brief form" loading="lazy" style="width:100%;border:0;margin-top:1.2rem;min-height:1150px;"></iframe>
+            <p class="form-note" style="margin-top:0.8rem;">
+              Prefer plain email? Write to <a href="mailto:mmt.trvl@gmail.com">mmt.trvl@gmail.com</a> any time.
+            </p>
+          </div>
 
           <form data-request-form action="mailto:mmt.trvl@gmail.com" method="post" enctype="text/plain">
             <div class="form-section">
@@ -182,7 +195,7 @@
             </div>
 
             <p class="form-note" style="margin-top:1rem;font-size:0.85rem;color:var(--ink-soft);">
-              We will review your request and reply within two business days. 
+              We will review your request and reply within two to seven business days with your trip plan. 
               No reply is required if you do not wish to proceed.
               <a href="mailto:mmt.trvl@gmail.com" style="color:var(--terracotta);">Contact us directly</a> with any questions.
             </p>
@@ -219,7 +232,7 @@
       <div class="side-card reveal">
         <h2>What happens next</h2>
         <ol class="side-steps">
-          <li><strong>We read the brief</strong>Within two business days, usually sooner. We confirm the scope, the timeline and anything unclear.</li>
+          <li><strong>We read the brief</strong>Within two to seven business days you receive your trip plan PDF. We confirm the scope, timeline and anything unclear along the way.</li>
           <li><strong>AI builds the first draft</strong>We turn your constraints into a structured plan: route, days, stays, transit, tickets and a USD budget.</li>
           <li><strong>A traveler reviews it</strong>Every day is checked against firsthand travel experience, current schedules and the reality of travelling with your group.</li>
           <li><strong>You receive a PDF</strong>One format arrives by email, with one revision round included.</li>
@@ -406,7 +419,7 @@ Anything essential:</pre>
           <h2>Say hello</h2>
           <address>
             <a href="mailto:mmt.trvl@gmail.com">mmt.trvl@gmail.com</a><br>
-            Replies within two business days.<br>
+            Trip plans within two to seven business days.<br>
             Ladera Ranch, California, USA
           </address>
         </div>

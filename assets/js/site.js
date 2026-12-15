@@ -12,6 +12,11 @@
     name: "Bhattacharya – Custom Travel Itineraries"
   };
 
+  // Hosted Google Form for the trip brief (see README "Website Request Form").
+  // Paste the form's viewform URL here to replace the email-app form on
+  // request.html with the embedded Google Form. Empty = email form stays live.
+  var GOOGLE_FORM_URL = "";
+
   var header = document.querySelector(".site-header");
   var navToggle = document.querySelector(".nav-toggle");
 
@@ -174,6 +179,21 @@
 
   if (form) {
     var status = form.querySelector(".form-status");
+
+    // Google Form mode: hide the email-app form, show the hosted form panel.
+    var googlePanel = document.getElementById("google-form-panel");
+    if (googlePanel && GOOGLE_FORM_URL) {
+      var openBtn = document.getElementById("google-form-open");
+      var embed = document.getElementById("google-form-embed");
+      if (openBtn) openBtn.href = GOOGLE_FORM_URL;
+      if (embed) {
+        embed.src = GOOGLE_FORM_URL.includes("embedded=true")
+          ? GOOGLE_FORM_URL
+          : GOOGLE_FORM_URL + (GOOGLE_FORM_URL.includes("?") ? "&embedded=true" : "?embedded=true");
+      }
+      googlePanel.hidden = false;
+      form.hidden = true;
+    }
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();

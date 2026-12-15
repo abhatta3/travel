@@ -170,6 +170,59 @@ draft, photos, PDF, and reply draft — produced by exactly this workflow.
 
 ---
 
+## Website Request Form (Google Form)
+
+The request page is wired for a hosted Google Form. The form must be created
+in the Google account that owns `mmt.trvl@gmail.com` (so response
+notifications land in that inbox). Until the form URL is activated (Step 4),
+the built-in email form on `request.html` remains live.
+
+### Step 1 — Create the form
+
+1. Go to [forms.google.com](https://forms.google.com) signed in as the
+   `mmt.trvl@gmail.com` Google account → Blank form.
+2. Title: `Trip brief — Bhattacharya Custom Travel Itineraries`
+3. Description: `Tell us the trip and we will reply within two to seven business days with your trip plan.`
+
+### Step 2 — Add these questions (same options as the website form)
+
+| # | Question | Type | Required | Options |
+|---|---|---|---|---|
+| 1 | Your name | Short answer | Yes | — |
+| 2 | Email | Short answer | Yes | — |
+| 3 | Where do you want to go? | Short answer | Yes | e.g. “New York in April, or Paris + the Swiss Alps + Dublin” |
+| 4 | Who is coming? | Dropdown | — | Just me · Two adults · Family with young children · Family with teenagers · 3–4 adults · 5 or more people · Multigenerational group |
+| 5 | Children's age range | Dropdown | — | Not specified · Under 5 years · 5–10 years · 11–15 years · 16–18 years · 19+ years · Mixed ages (various) |
+| 6 | Travel start date | Date | — | — |
+| 7 | Travel end date / return | Date | — | — |
+| 8 | Preferred pace | Dropdown | — | Slow — long stays, few moves · Balanced — busy and quiet days · Packed — see as much as possible · Not sure — help us find it |
+| 9 | Budget — price range for the group (USD) | Dropdown | — | Not sure yet · Under $3,000 · $3,000–$6,000 · $6,000–$10,000 · $10,000–$15,000 · $15,000+ |
+| 10 | Things you love | Checkboxes | — | Food & markets · Art & museums · History & architecture · Nature & hiking · Beaches & water · Trains & scenic rail · Road trips · Slow days & cafés · Theme parks · Sports & events · Shopping |
+| 11 | The details that matter | Paragraph | — | Dietary needs, mobility, anything essential |
+
+### Step 3 — Notifications to the inbox
+
+- Settings (gear) → **Collect email addresses** on; **Responses → “Get email
+  notifications for new responses”** on. Every submission then emails
+  `mmt.trvl@gmail.com` automatically.
+- Optional: link a Google Sheet (Responses tab) as the submission log.
+
+### Step 4 — Activate on the website
+
+Send the developer the form’s **viewform** URL (Send button → link icon).
+It is pasted into `GOOGLE_FORM_URL` in `assets/js/site.js`; the request page
+then hides the email form and shows the embedded Google Form (with an
+“open in a new tab” button as fallback). At the same time, update the
+“How the email submission works” steps on `request.html` to describe the
+Google Form instead of email-app wording.
+
+Note: a future move from `mmt.trvl@gmail.com` to a business-domain email
+(e.g. `@bhattacharyatravel.com`) only changes where response notifications
+are sent — recreate/transfer the form under that account if needed. The
+website switch is the same one-line URL change.
+
+---
+
 ## Contact & Studio Location
 
 - **Email:** `mmt.trvl@gmail.com`
