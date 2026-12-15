@@ -221,6 +221,36 @@ Note: a future move from `mmt.trvl@gmail.com` to a business-domain email
 are sent — recreate/transfer the form under that account if needed. The
 website switch is the same one-line URL change.
 
+### Business-domain email via Cloudflare forwarding (free)
+
+The domain (`bhattacharyatravel.com`) is already on Cloudflare DNS, so
+**Cloudflare Email Routing** can forward a custom address to
+`mmt.trvl@gmail.com` at no cost. GitHub Pages records (A/CNAME) are
+unaffected — email uses separate MX/TXT records.
+
+1. Cloudflare dashboard → `bhattacharyatravel.com` → **Email → Email
+   Routing** → enable it.
+2. **Custom addresses → Create**: `mmt@bhattacharyatravel.com`
+   (recommended; `hello@` also works) → destination `mmt.trvl@gmail.com`.
+3. Open the verification email Cloudflare sends to `mmt.trvl@gmail.com`
+   (check Spam) and click **Verify**.
+4. Accept Cloudflare’s one-click **automatic DNS records** (MX
+   `route1/2/3.mx.cloudflare.net` + SPF TXT). Wait a few minutes, then test
+   by sending mail to the new address from another account — it should
+   arrive in the Gmail inbox.
+5. Optional later: Gmail **Send mail as** for the domain address needs an
+   SMTP mailbox (Zoho free tier or Google Workspace) — forwarding alone
+   receives at the domain address but replies still show
+   `mmt.trvl@gmail.com`. The Google Form does **not** need to change: keep
+   it owned by the `mmt.trvl@gmail.com` Google account and its notifications
+   keep arriving in the same inbox.
+6. Website switch (when ready): replace `mmt.trvl@gmail.com` with the
+   domain address across `index.html`, `request.html`, `privacy.html`,
+   `tips.html`, `assets/js/site.js`, and the PDF generator defaults
+   (`tools/itinerary_pdf.py`, `tools/build_itinerary.py`). Form-response
+   notifications are unaffected (they go to the form owner’s inbox, which
+   the domain address forwards into).
+
 ---
 
 ## Contact & Studio Location
