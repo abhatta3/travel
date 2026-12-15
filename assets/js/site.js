@@ -224,30 +224,33 @@
           return;
         }
         var request = buildRequest();
-        var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-          navigator.userAgent
-        );
+        var gmailWeb =
+          "https://mail.google.com/mail/?view=compose&to=" +
+          encodeURIComponent(CONTACT.email) +
+          "&su=" +
+          encodeURIComponent(request.subject) +
+          "&body=" +
+          encodeURIComponent(request.body);
 
-        if (isMobile) {
-          // Mobile: open pre-filled Gmail compose in the browser (works without the Gmail app)
-          var gmailWeb =
-            "https://mail.google.com/mail/?view=compose&to=" +
-            encodeURIComponent(CONTACT.email) +
-            "&su=" +
-            encodeURIComponent(request.subject) +
-            "&body=" +
-            encodeURIComponent(request.body);
-          window.location.href = gmailWeb;
-        } else {
-          // Desktop: open Gmail compose in a new tab
-          var gmailDesktop =
-            "https://mail.google.com/mail/?view=compose&to=" +
-            encodeURIComponent(CONTACT.email) +
-            "&su=" +
-            encodeURIComponent(request.subject) +
-            "&body=" +
-            encodeURIComponent(request.body);
-          window.open(gmailDesktop, "_blank");
+        // Always open in a new tab, including on mobile. Navigating the whole
+        // page away loses the form when Gmail web asks for sign-in (common on
+        // phones) and drops the pre-filled text with it.
+        var win = window.open(gmailWeb, "_blank", "noopener");
+
+        if (status) {
+          status.innerHTML = win
+            ? "Opening Gmail in a new tab with your request filled in. " +
+              "If Gmail asks you to sign in and the text does not come with you, " +
+              "come back here and use <strong>Copy my request</strong> instead, " +
+              "then paste it into Gmail yourself. Nothing is sent until you press send in Gmail."
+            : "Your browser blocked the Gmail tab. Use <strong>Copy my request</strong> above " +
+              "and paste it into Gmail, or write directly to " +
+              "<a href=\"mailto:" +
+              CONTACT.email +
+              "\">" +
+              CONTACT.email +
+              "</a>.";
+          status.classList.add("is-visible");
         }
       });
     }
