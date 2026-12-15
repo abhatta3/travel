@@ -53,28 +53,96 @@ Requires `reportlab`.
 
 ---
 
-## Client Requests (private)
+## Client PDF Workflow (private)
 
-Real requests live in `requests/<slug>/` — gitignored and never published.
-Everything needed to reproduce a finished PDF stays in that folder:
-`request.txt`, parsed `request.json`, `itinerary.json`, `images/`, the PDF,
-and a drafted `reply.txt`.
+Real client requests are turned into PDFs by `tools/build_itinerary.py`.
+Everything for one trip lives in `requests/<slug>/` — gitignored, never
+published, and enough to reproduce that client's PDF exactly:
+
+| File | What it is |
+|---|---|
+| `request.txt` | The client's request email, saved verbatim (source of truth) |
+| `request.json` | The same request, parsed into fields |
+| `itinerary.json` | Structured itinerary content — AI-drafted, then hand-edited by you |
+| `images/` | Openly licensed photos fetched from Wikimedia Commons |
+| `<slug>.pdf` | The finished PDF to attach to the reply email |
+| `reply.txt` | Draft reply email — edit, then send yourself |
+
+### One-time setup
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install reportlab pillow
+cd Sites/slow-compass
+python3 -m venv .venv
+.venv/bin/pip install reportlab pillow
+```
 
-# Save or paste the client's request email as a .txt, then:
-.venv/bin/python tools/build_itinerary.py path/to/request.txt
+Also install [OpenCode](https://opencode.ai) (`opencode` on your PATH) for the
+AI drafting step, or connect any provider inside OpenCode. To skip AI entirely
+and hand-write `itinerary.json`, use `--no-ai` (see below).
 
-# Review/edit requests/<slug>/itinerary.json, then rebuild without re-drafting:
+### For each new request
+
+**Step 1 — Save the request email as a text file.**
+Copy the client's email into any `.txt` file, e.g. `~/Desktop/dubai-request.txt`.
+Or pipe your clipboard straight in (Step 2 works with `-`).
+
+**Step 2 — Run the pipeline.**
+
+```bash
+.venv/bin/python tools/build_itinerary.py ~/Desktop/dubai-request.txt
+# or: pbpaste | .venv/bin/python tools/build_itinerary.py -
+```
+
+This creates `requests/<slug>/` (slug = destination + travel-start date),
+parses the request fields, drafts `itinerary.json` with AI, fetches licensed
+photos for every `image_queries` entry, optimizes them, renders the PDF, and
+writes the `reply.txt` draft. If a photo or field is missing, it stops and
+lists exactly what needs fixing instead of producing a broken PDF.
+
+**Step 3 — Review `requests/<slug>/itinerary.json` (the human-review step).**
+Check: day count matches the travel dates, pace and interests are honoured,
+budget total sits inside the client's band, transit advice is realistic, and
+every photo query found the right place (fix the `query`/`title` or swap the
+`file` name if a miss is reported). Edit values directly in the JSON.
+
+**Step 4 — Rebuild the PDF after edits (no new AI draft).**
+
+```bash
 .venv/bin/python tools/build_itinerary.py requests/<slug>/request.txt --no-ai
 ```
 
-The pipeline parses the request fields, drafts `itinerary.json` with AI
-(`opencode run`, override with `--model`), fetches openly licensed photos
-from Wikimedia Commons, and renders the PDF with the same layout as the
-samples. Nothing is sent automatically — review the PDF, adjust `reply.txt`,
-attach the PDF, and send from Gmail.
+**Step 5 — Review the PDF and the reply.**
+Open `requests/<slug>/<slug>.pdf` and skim every page. Adjust wording in
+`reply.txt`.
+
+**Step 6 — Send it yourself.**
+Attach the PDF to `reply.txt` in Gmail and press send. Nothing is ever sent
+automatically by the script.
+
+### Useful options
+
+| Flag | Effect |
+|---|---|
+| `--model <provider/model>` | Choose the AI model (`opencode run` format). Default: `opencode/flint-v1.1-free` |
+| `--regenerate` | Throw away `itinerary.json` and draft again with AI |
+| `--no-ai` | Skip drafting; render the existing `itinerary.json` |
+| `--force-images` | Re-download photos instead of reusing `images/` |
+| `--skip-images` | Do not fetch photos (reuse whatever is in `images/`) |
+| `--slug <name>` | Override the derived folder slug |
+
+### If the AI step fails
+
+- **Quota/usage limit:** wait and rerun, pass a different `--model`, or
+  hand-write `itinerary.json` (copy the shape from `tools/build_samples.py`)
+  and rerun with `--no-ai`.
+- **Unparseable output:** the raw model reply is saved as
+  `itinerary.raw.txt` in the request folder — fix it into valid JSON, rename
+  to `itinerary.json`, rerun with `--no-ai`.
+
+### Worked example (built-in test)
+
+`requests/dubai-2026-12-15/` contains a complete finished example — request,
+draft, photos, PDF, and reply draft — produced by exactly this workflow.
 
 ---
 
