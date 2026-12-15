@@ -197,7 +197,7 @@ the built-in email form on `request.html` remains live.
 | 7 | Travel end date / return | Date | — | — |
 | 8 | Preferred pace | Dropdown | — | Slow — long stays, few moves · Balanced — busy and quiet days · Packed — see as much as possible · Not sure — help us find it |
 | 9 | Budget — price range for the group (USD) | Dropdown | — | Not sure yet · Under $3,000 · $3,000–$6,000 · $6,000–$10,000 · $10,000–$15,000 · $15,000+ |
-| 10 | Things you love | Checkboxes | — | Food & markets · Art & museums · History & architecture · Nature & hiking · Beaches & water · Trains & scenic rail · Road trips · Slow days & cafés · Theme parks · Sports & events · Shopping |
+| 10 | Interests | Checkboxes | — | Food & markets · Art & museums · History & architecture · Nature & hiking · Beaches & water · Trains & scenic rail · Road trips · Slow days & cafés · Theme parks · Sports & events · Shopping |
 | 11 | The details that matter | Paragraph | — | Dietary needs, mobility, anything essential |
 
 ### Step 3 — Notifications to the inbox
