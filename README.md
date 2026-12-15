@@ -20,10 +20,8 @@ Live website: **<https://abhatta3.github.io/travel/>**
 3. **Human Review** — Every day is reviewed line by line by an experienced
    traveler for pacing, realistic transit times, seasonal closures, and family
    suitability.
-4. **Delivery** — Two documents arrive by email:
-   - A designed **PDF** for reading, printing, or offline mobile use.
-   - An editable **DOCX** so the traveler can customize and add their own notes.
-   - One revision round is included.
+4. **Delivery** — A designed **PDF** arrives by email, with one revision round
+   included. It is built for reading, printing, or offline mobile use.
 
 ---
 
@@ -36,8 +34,8 @@ The public site is intentionally lightweight, static, and dependency-free:
 - `privacy.html` — Plain-English privacy policy covering brief handling, AI tool usage, and data deletion rights.
 - `404.html` — Custom error page matching the design language.
 - `samples/` — Publicly downloadable sample deliverables:
-  - `new-york-six-days.pdf` & `.docx` (US family week example)
-  - `paris-swiss-alps-dublin-9-nights.pdf` & `.docx` (multi-city international family example)
+  - `new-york-six-days.pdf` (US family week example)
+  - `paris-swiss-alps-dublin-9-nights.pdf` (multi-city international family example)
 - `assets/` — CSS and vanilla JavaScript.
 - `tools/` — Python scripts to generate sample documents.
 - `support.html` — Hidden support page kept in repository but excluded from GitHub Pages deployment.
@@ -46,13 +44,13 @@ The public site is intentionally lightweight, static, and dependency-free:
 
 ## Generating Sample Documents
 
-To rebuild the sample PDF and DOCX documents:
+To rebuild the sample PDF documents:
 
 ```bash
 python3 tools/build_samples.py
 ```
 
-Requires `reportlab` and `python-docx`.
+Requires `reportlab`.
 
 ---
 

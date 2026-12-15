@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the two public sample itineraries as PDF and DOCX.
+"""Build the two public sample itineraries as PDF.
 
 Run from the repository root with a Python environment that has reportlab
-and python-docx installed:
+installed:
 
     python3 tools/build_samples.py
 
@@ -36,14 +36,6 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
-
-from docx import Document
-from docx.enum.section import WD_SECTION
-from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
-from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGES = ROOT / "tools" / "sample-images"
@@ -739,7 +731,7 @@ def draw_cover(canvas, doc, data):
     canvas.setFont("Helvetica", 7.8)
     canvas.drawString(54, 66, "Prepared with AI assistance  ·  Reviewed by a human travel planner")
     canvas.drawRightString(width - 54, 82, "mmt.trvl@gmail.com")
-    canvas.drawRightString(width - 54, 66, "SAMPLE DOCUMENT  ·  PDF + DOCX")
+    canvas.drawRightString(width - 54, 66, "SAMPLE DOCUMENT  ·  PDF")
     canvas.restoreState()
 
 

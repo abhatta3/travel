@@ -2036,7 +2036,7 @@ textarea {
     grid-template-columns: 1fr;
   }
   .form-side {
-    order: -1;
+    order: 0;
   }
 
   .about-grid {

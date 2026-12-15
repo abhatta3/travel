@@ -146,13 +146,12 @@
       "Name: " + get("name"),
       "Email: " + get("email"),
       "Destination(s): " + get("destination"),
-      "Departing from: " + (get("departure") || "—"),
-      "Travel dates: " + get("dates"),
+      "Travel start: " + (get("travel_start") || "—"),
+      "Travel end: " + (get("travel_end") || "—"),
       "Travellers: " + get("travellers"),
-      "Children's ages: " + (get("child_ages") || "—"),
+      "Children's ages: " + (get("traveller_ages") || "—"),
       "Pace: " + get("pace"),
       "Budget (USD): " + get("budget"),
-      "Room &amp; sleeping: " + (get("sleeping") || "—"),
       "Interests: " + (interests || "—"),
       "",
       "A little more:",
@@ -189,9 +188,9 @@
       if (status) {
         status.innerHTML =
           "Opening your email app with the request filled in. Nothing has been sent yet — press send there.<br><br>" +
-          "If nothing opens, use <strong>Copy request text</strong> above, or <a href=\"" +
+          "If nothing opens, <a href=\"" +
           request.mailto +
-          "\">open the message directly</a>. You can also write to " +
+          "\">open the message directly</a>, or write to " +
           "<a href=\"mailto:" +
           CONTACT.email +
           "\">" +
@@ -249,24 +248,6 @@
           window.open(gmailDesktop, "_blank");
         }
       });
-    }
-
-    var travellersSelect = form.querySelector("#travellers");
-    var familyAges = form.querySelector(".family-ages");
-    function toggleFamilyAges() {
-      if (familyAges && travellersSelect) {
-        var val = travellersSelect.value;
-        familyAges.style.display =
-          val === "Family with young children" ||
-          val === "Family with teenagers" ||
-          val === "Multigenerational group"
-            ? "block"
-            : "none";
-      }
-    }
-    if (travellersSelect) {
-      travellersSelect.addEventListener("change", toggleFamilyAges);
-      toggleFamilyAges();
     }
   }
 })();
