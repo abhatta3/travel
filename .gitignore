@@ -3,3 +3,9 @@
 
 __pycache__/
 *.pyc
+
+# Local Python environment and private client work
+.venv/
+requests/
+out/
+*.bundle
