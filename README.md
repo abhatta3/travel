@@ -36,6 +36,7 @@ The public site is intentionally lightweight, static, and dependency-free:
 - `samples/` — Publicly downloadable sample deliverables:
   - `new-york-six-days.pdf` (US family week example)
   - `paris-swiss-alps-dublin-9-nights.pdf` (multi-city international family example)
+  - `dubai-six-days.pdf` (family with young child, public-transport-first example)
 - `assets/` — CSS and vanilla JavaScript.
 - `tools/` — Python scripts to generate sample documents and private client itineraries.
 

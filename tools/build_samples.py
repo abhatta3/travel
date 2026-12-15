@@ -206,6 +206,8 @@ NYC = {
         "Restaurant reservations for four (1–3 weeks ahead).",
     ],
     "notes": [
+        "Specialties to try: Katz's pastrami on rye and a New York slice (non-vegetarian), bagel with lox; vegetarian-friendly dosas in Murray Hill, falafel wraps in the East Village and a black-and-white cookie with coffee.",
+        "Museum days: the Met is closed on Wednesdays (the Natural History Museum is open daily) — if a Wednesday lands mid-trip, swap museum days rather than arriving at a closed door.",
         "Subway: tap a contactless card or phone per person; children under 44 inches ride free with an adult.",
         "Museums: the Met and Natural History offer pay-what-you-wish for New York residents; check current rules before relying on it.",
         "Rain plan: swap the High Line for the Museum of Modern Art or the Intrepid Museum.",
@@ -221,26 +223,30 @@ NYC = {
             ("Google Flights — LAX ↔ NYC (Dec 15–20, price-sorted)",
              "https://www.google.com/flights?hl=en#flt=LAX.NYC.2026-12-15*NYC.LAX.2026-12-20;c:USD;e:1;sd:1;stops:0,1"),
         ],
-    },
-    "transport": {
-        "metro": [
-            ("MTA Subway & Bus — New York City transit",
-             "https://new.mta.info/"),
+        "attractions": [
+            ("Statue of Liberty & Ellis Island — official tickets (NPS)",
+             "https://www.nps.gov/stli/"),
+            ("The Met — admission & visiting hours (closed Wednesdays)",
+             "https://www.metmuseum.org/visit"),
+            ("American Museum of Natural History — tickets & hours",
+             "https://www.amnh.org/plan-your-visit"),
+            ("Broadway — official tickets via Telecharge",
+             "https://www.telecharge.com/"),
         ],
-        "trains": [
-            ("Amtrak — Regional rail to/from NYC",
-             "https://www.amtrak.com/"),
-        ],
-    },
-    "transport": {
-        "metro": [
-            ("MTA Subway & Bus — New York City transit",
-             "https://new.mta.info/"),
-        ],
-        "trains": [
-            ("Amtrak — Regional rail to/from NYC",
-             "https://www.amtrak.com/"),
-        ],
+        "transport": {
+            "metro": [
+                ("MTA Subway & Bus — New York City transit",
+                 "https://new.mta.info/"),
+            ],
+            "trains": [
+                ("Amtrak — Regional rail to/from NYC",
+                 "https://www.amtrak.com/"),
+            ],
+            "passes": [
+                ("OMNY — tap-to-pay subway, bus & regional rail",
+                 "https://omny.info/"),
+            ],
+        },
     },
 
     "cover": "nyc-cover.jpg",
@@ -512,6 +518,8 @@ EUROPE = {
         "No city is visited twice. Every transfer moves the trip forward, and the final flight is the only long one.",
     ],
     "notes": [
+        "Specialties to try — Paris: croissants and crêpes (vegetarian), duck confit and steak frites (non-vegetarian). Switzerland: cheese fondue and rösti (vegetarian), bratwurst with rösti (non-vegetarian). Dublin: Irish stew and smoked salmon (non-vegetarian), vegetarian potato dishes and soda bread.",
+        "Museum days: the Louvre is closed on Tuesdays and Versailles is closed on Mondays — check the weekday of your own dates and swap sights rather than arriving at a closed door. The Eiffel Tower and the Book of Kells are open daily; Kilmainham Gaol sells timed slots weeks ahead at this budget.",
         "Luggage: one carry-on each plus one shared checked bag keeps the three-city move manageable.",
         "Heat: Paris and Zurich can both reach the 90s°F in summer. Book A/C explicitly; it is not universal in Europe.",
         "Swiss Family Pass: covers children under 16 travelling with parents on most trains, boats and mountain railways; check current inclusions.",
@@ -531,6 +539,18 @@ EUROPE = {
             ("Google Flights — LAX → CDG → ZRH → DUB → LAX (price-sorted, stops filtered)",
              "https://www.google.com/flights?hl=en#flt=LAX.CDG.2026-07-10*CDG.ZRH.2026-07-13*ZRH.DUB.2026-07-17*DUB.LAX.2026-07-19;c:USD;e:1;sd:1;stops:0,1"),
         ],
+        "attractions": [
+            ("Eiffel Tower — official tickets (open daily)",
+             "https://www.toureiffel.paris/en"),
+            ("Louvre — official tickets (closed Tuesdays)",
+             "https://www.louvre.fr/en"),
+            ("Versailles — official tickets (closed Mondays)",
+             "https://www.chateauversailles.fr/en"),
+            ("Book of Kells — Trinity College Dublin tickets",
+             "https://www.tcd.ie/visitors/book-of-kells/"),
+            ("Kilmainham Gaol — official tickets (book early)",
+             "https://kilmainhamgaolmuseum.ie/"),
+        ],
     },
     "transport": {
         "metro": [
@@ -547,12 +567,254 @@ EUROPE = {
             ("Irish Rail — Ireland trains",
              "https://www.irishrail.ie/"),
         ],
+        "passes": [
+            ("Swiss Travel Pass — unlimited Swiss trains, boats & mountain railways",
+             "https://www.swisstravelsystem.com/en"),
+            ("Leap Card — Dublin buses, Luas tram & DART",
+             "https://about.leapcard.ie/"),
+        ],
     },
 
     "cover": "alps-cover.jpg",
 }
 
-DOCS = [NYC, EUROPE]
+DUBAI = {'slug': 'dubai-six-days',
+ 'kicker': 'Sample itinerary  ·  Dubai',
+ 'title': 'Dubai in Six Days',
+ 'subtitle': 'Old markets, modern towers and a night under the desert sky',
+ 'prepared_for': 'The Sample Family (illustrative)',
+ 'facts': [['Route', 'Dubai, United Arab Emirates'],
+           ['Duration', '6 days / 5 nights'],
+           ['Season', 'December · 20–26°C'],
+           ['Party', '2 adults, 1 child under 5'],
+           ['Pace', 'Balanced'],
+           ['Budget', '$3,000–$6,000 on the ground']],
+ 'intro': 'This is a first visit built around the two things first-time visitors most often ask '
+          'for: seeing the city by public transport, and a proper desert evening with camels. The '
+          'plan keeps one base in Dubai Marina, uses the Metro, tram and abra wherever they are '
+          'genuinely easier than a car, and protects a nap window most afternoons. December is the '
+          'best month of the year for this trip: warm days, cool evenings and comfortable walking.',
+ 'assumptions': ['Five nights in a Dubai Marina or JBR family room or apartment, about $300 per '
+                 'night, with breakfast or a kitchenette.',
+                 'Arrival and departure at Dubai International (DXB); Metro Red Line, tram, abra '
+                 'and a handful of taxis for the desert and late evenings.',
+                 'Two proper meals a day plus coffee and snacks; one desert dinner and one beach '
+                 'lunch are included in the budget.',
+                 'A child under five sets the pace: one anchor in the morning, a quiet afternoon, '
+                 'and an optional light evening.',
+                 'Timed entries and the desert safari are booked two to four weeks ahead; Global '
+                 'Village dates are confirmed before travel.'],
+ 'days': [{'n': '01',
+           'title': 'Arrival and the Marina at eye level',
+           'base': 'Dubai Marina',
+           'body': 'Land at DXB, clear immigration and take the Metro Red Line directly towards '
+                   'the Marina. Buy Nol Silver cards at the station, check in, and keep the first '
+                   'afternoon deliberately small. A short walk along the Marina promenade and an '
+                   'early dinner at JBR is enough. The point is to arrive, not to sightsee.',
+           'plan': ['Metro: DXB Terminal 1 or 3 to DMCC or Sobha Realty, about 45–55 minutes; '
+                    'child under five travels free.',
+                    'Check in, buy water and breakfast supplies, and let the child nap.',
+                    'Sunset walk: Dubai Marina Walk to JBR beach promenade.',
+                    'Dinner: casual JBR spot; no reservation needed on arrival night.'],
+           'tip': 'Do not book a timed attraction for arrival day. Flight delays are common, and '
+                  'the Metro is easier with luggage before rush hour. A metered taxi is a sensible '
+                  'fallback after a long flight.'},
+          {'n': '02',
+           'title': 'Old Dubai: creek, abra and the souks',
+           'base': 'Dubai Marina',
+           'body': 'Go early to Al Fahidi, before the tour buses. Walk the shaded lanes of the '
+                   'historical neighbourhood, stop at the Coffee Museum and Arabian Tea House, '
+                   'then cross Dubai Creek by abra for the Spice and Gold Souks. It is the most '
+                   'atmospheric half-day in the city. Return for a nap, then head to Downtown for '
+                   'the Burj Khalifa at sunset.',
+           'plan': ['Metro: Red Line to BurJuman, change to Green Line for Al Fahidi.',
+                    'Walk Al Fahidi Historical Neighbourhood; Coffee Museum and XVA Gallery.',
+                    'Abra across the creek (AED 1), then Spice Souk and Gold Souk.',
+                    'Lunch at Arabian Tea House or Al Ustad Special Kabab; afternoon nap.',
+                    'Evening: Burj Khalifa At the Top (book 5:30–6pm) and the Dubai Fountain.'],
+           'tip': 'The abra is a one-dirham crossing, not a tour — have small change ready. Souk '
+                  'vendors are friendly but persistent; agree the price before anything is weighed '
+                  'or wrapped. A stroller works in Al Fahidi but is awkward in the narrow souk '
+                  'lanes.'},
+          {'n': '03',
+           'title': 'A gentle desert day with camels',
+           'base': 'Dubai Marina',
+           'body': 'Keep the morning slow: pool, beach and an early lunch, then a nap before '
+                   'pickup. In the afternoon head into the Dubai Desert Conservation Reserve or Al '
+                   'Marmoom for a family-oriented desert experience — camel ride, falconry, henna '
+                   'and a Bedouin-style dinner under the stars. Choose a gentle safari rather than '
+                   'a dune-bashing party, and ask for a child seat.',
+           'plan': ['Morning: beach or pool at the hotel; early lunch.',
+                    '3pm: pickup for a small-group or private family desert safari.',
+                    'Camel ride, short sandboarding for adults, falconry and sunset photos.',
+                    'Bedouin dinner and stargazing; return around 9pm.'],
+           'tip': 'Dune bashing is not suitable for every under-five — and car seats are required '
+                  'by law for young children. Ask the operator in writing for a gentle drive, a '
+                  'shaded camp and a child seat. Bring water, a light layer for the evening and '
+                  'wipes.'},
+          {'n': '04',
+           'title': 'Beach morning and Global Village',
+           'base': 'Dubai Marina',
+           'body': 'Friday is for the beach. Kite Beach has space to run, calm water and easy '
+                   'breakfast options, and the Burj Al Arab makes a good backdrop. After lunch and '
+                   'a nap, go to Global Village when it opens at 4pm: pavilions, street food and '
+                   'shopping from dozens of countries, with enough colour and noise to keep a '
+                   'small child interested for a couple of hours.',
+           'plan': ['Morning: Kite Beach — playground, shallow water and breakfast.',
+                    'Lunch near Jumeirah; return to the hotel for a nap.',
+                    '4pm: Global Village (seasonal; confirm the 2026–27 dates).',
+                    'Street-food dinner in the pavilions; leave by about 8:30pm.'],
+           'tip': 'Friday evening is the busiest time at Global Village. Arrive at opening, buy '
+                  'tickets online and leave before the crowds peak. A stroller is useful, but the '
+                  'food lanes get tight — carry the child through the worst of it.'},
+          {'n': '05',
+           'title': 'Mosque, Madinat and the Palm',
+           'base': 'Dubai Marina',
+           'body': 'Start with the 10am guided tour at Jumeirah Mosque, one of the few places in '
+                   'Dubai where non-Muslim visitors can go inside a working mosque. Walk or take a '
+                   'short taxi to Souk Madinat Jumeirah for lunch with a view of the Burj Al Arab. '
+                   'After a nap, ride the Palm Monorail and go up The View at the Palm for the '
+                   'sunset.',
+           'plan': ['9:45am: Jumeirah Mosque tour via the SMCCU (about one hour; not on Fridays).',
+                    'Lunch at Souk Madinat Jumeirah; abra ride through the resort canals.',
+                    'Afternoon nap; late afternoon Palm Monorail to The View at the Palm.',
+                    'Sunset viewing, then dinner back at the Marina.'],
+           'tip': 'The mosque tour is informal and includes questions over Arabic coffee; '
+                  'shoulders, knees and hair should be covered, and scarves are available to '
+                  'borrow. Book the last daylight or sunset slot at The View, but keep it flexible '
+                  'if the child is tired.'},
+          {'n': '06',
+           'title': 'Last morning and departure',
+           'base': 'Dubai Marina',
+           'body': 'Keep the final morning close to the hotel. A last beach walk or a short Marina '
+                   'breakfast is better than squeezing in another attraction. Check out, leave the '
+                   'bags with the hotel and take the Metro to DXB with plenty of time — the '
+                   'airport is large and the walk to the gate is longer than it looks.',
+           'plan': ['Breakfast and a final Marina or JBR walk.',
+                    'Check out by noon; store bags at the hotel.',
+                    'Optional last shopping at Dubai Mall or Mall of the Emirates.',
+                    'Metro to DXB about three hours before departure.'],
+           'tip': 'Allow three hours at DXB for a family with a young child. The Metro drops you '
+                  'at Terminal 1 and 3; check which terminal your airline uses before leaving the '
+                  'hotel. Keep a Nol card with a little credit for the return.'}],
+ 'route_logic': ['One base in Dubai Marina removes packing and unpacking, and puts the beach, tram '
+                 'and Red Line within walking distance.',
+                 'Old Dubai comes early in the trip, when energy is highest and the souks are '
+                 'liveliest before the afternoon heat.',
+                 'The desert sits in the middle, not on an arrival or departure day, so a late '
+                 'return cannot threaten a flight.',
+                 'Friday is beach and Global Village; the mosque tour is deliberately on Saturday '
+                 'because it does not run on Fridays.',
+                 'The last day stays close to the hotel and the Metro, with a generous airport '
+                 'buffer.'],
+ 'images': [['dubai-cover.jpg', 'The Dubai skyline at dusk.'],
+            ['dubai-old-dubai.jpg', 'The lanes of Al Fahidi Historical Neighbourhood.'],
+            ['dubai-souk.jpg', 'Spices stacked in the Dubai Spice Souk.'],
+            ['dubai-desert.jpg', 'Sunset over the Dubai desert.'],
+            ['dubai-marina.jpg', 'Dubai Marina, the base for the week.'],
+            ['dubai-mosque.jpg', 'Jumeirah Mosque.'],
+            ['dubai-palm.jpg', 'The Burj Al Arab and the Jumeirah coastline.']],
+ 'budget': [['Family room or apartment, 5 nights', 1500],
+            ['Food, coffee and snacks', 700],
+            ['Metro, tram, abra and taxis', 220],
+            ['Burj Khalifa, The View, Global Village, mosque', 260],
+            ['Family desert safari with camel ride', 450],
+            ['Shopping and incidentals', 300],
+            ['Buffer', 250]],
+ 'budget_note': 'Excludes international airfare. Planning estimates for two adults and one child '
+                'under five, in US dollars; December is peak season, so hotel rates move first. '
+                'Confirm every price before booking.',
+ 'book': ['Burj Khalifa At the Top, sunset slot (2–4 weeks ahead; under-fours free, four-year-olds '
+          'need a child ticket).',
+          'Family desert safari with camel ride, child seat and gentle drive (2–3 weeks ahead).',
+          'The View at the Palm, sunset slot (1–2 weeks ahead).',
+          'Jumeirah Mosque tour via the SMCCU (a few days ahead; not on Fridays).',
+          'Global Village entry online (seasonal; confirm the 2026–27 opening dates).',
+          'Arabian Tea House and Al Ustad Special Kabab (a few days ahead for dinner).'],
+ 'notes': ['Specialties to try — vegetarian: shorbat adas (lentil soup), hummus and tabbouleh with '
+           'warm bread, falafel wraps, and kunafa for dessert. Non-vegetarian: chicken or lamb '
+           'shawarma, machboos (spiced rice with fish or chicken), grilled hammour (local grouper) '
+           'and harees at a creek-side restaurant.',
+           'Nol Silver card costs AED 25 and covers Metro, tram and bus; children under five '
+           'travel free. Top up at station machines or with the RTA app.',
+           'The Metro is excellent for the airport, Old Dubai and Downtown, but the desert and '
+           'late dinners are easier by Careem or taxi.',
+           'Dress modestly for the mosque and, out of respect, in the older souk districts; '
+           'shoulders and knees covered is the safe default.',
+           'Tap water is treated but most families drink bottled water; carry refillable bottles '
+           'and buy 5-litre bottles for the room.',
+           'A child car seat is required by UAE law for young children. Confirm it in writing with '
+           'the desert operator and any private transfer.',
+           'December days are comfortable, but desert evenings are cool and the sun is still '
+           'strong at midday. Pack layers, hats and high-factor sunscreen.',
+           'Global Village is seasonal, usually open from late October to April; check the '
+           'official 2026–27 dates before building a day around it.',
+           'Prices and opening hours are planning estimates. Confirm them before booking, '
+           'especially during the December holiday peak.'],
+ 'booking': {'hotels': [['Google Hotels — Dubai Marina (5 nights, 2 adults + 1 child)',
+                         'https://www.google.com/travel/search?q=Dubai+Marina+hotels+2+adults+1+child']],
+             'flights': [['Google Flights — to Dubai (DXB), price-sorted',
+                          'https://www.google.com/travel/flights?q=Flights+to+DXB']],
+             'transport': {'metro': [['RTA — Dubai Metro, tram and bus',
+                                      'https://www.rta.ae/wps/portal/rta/ae/public-transport'],
+                                     ['Nol card — fares and top-up',
+                                      'https://www.rta.ae/wps/portal/rta/ae/public-transport/nol']],
+                           'trains': []},
+             'attractions': [['Burj Khalifa — official tickets (At the Top)',
+                              'https://www.burjkhalifa.ae/buy-tickets/'],
+                             ['The View at the Palm — official tickets',
+                              'https://www.theviewpalm.ae/'],
+                             ['Jumeirah Mosque tour — book via SMCCU (not Fridays)',
+                              'https://www.smccu.gov.ae/'],
+                             ['Global Village — official tickets & seasonal dates',
+                              'https://globalvillage.ae/']]},
+ 'cover': 'dubai-cover.jpg',
+ 'image_credits': [{'file': 'dubai-cover.jpg',
+                    'caption': 'The Dubai skyline at dusk.',
+                    'title': 'File:Dubai 2010.JPG',
+                    'artist': 'Paul Wilhelm',
+                    'license': 'Public domain',
+                    'source': 'https://commons.wikimedia.org/wiki/File:Dubai_2010.JPG'},
+                   {'file': 'dubai-old-dubai.jpg',
+                    'caption': 'The lanes of Al Fahidi Historical Neighbourhood.',
+                    'title': 'File:Camello y campamento, Al Bastakiya, Dubai, 2009-11-23, DD '
+                             '8878.jpg',
+                    'artist': 'Diego Delso',
+                    'license': 'CC BY-SA 3.0',
+                    'source': 'https://commons.wikimedia.org/wiki/File:Camello_y_campamento,_Al_Bastakiya,_Dubai,_2009-11-23,_DD_8878.jpg'},
+                   {'file': 'dubai-souk.jpg',
+                    'caption': 'Spices stacked in the Dubai Spice Souk.',
+                    'title': 'File:Dubai Spice Souk.jpg',
+                    'artist': 'Stzeman',
+                    'license': 'CC BY-SA 3.0',
+                    'source': 'https://commons.wikimedia.org/wiki/File:Dubai_Spice_Souk.jpg'},
+                   {'file': 'dubai-marina.jpg',
+                    'caption': 'Dubai Marina, the base for the week.',
+                    'title': 'File:Dubai Marina by day.jpg',
+                    'artist': 'Gfilip',
+                    'license': 'CC BY-SA 4.0',
+                    'source': 'https://commons.wikimedia.org/wiki/File:Dubai_Marina_by_day.jpg'},
+                   {'file': 'dubai-mosque.jpg',
+                    'caption': 'Jumeirah Mosque.',
+                    'title': 'File:Jumeirah Mosque Dubai.JPG',
+                    'artist': 'Rokaszil',
+                    'license': 'CC BY-SA 3.0',
+                    'source': 'https://commons.wikimedia.org/wiki/File:Jumeirah_Mosque_Dubai.JPG'},
+                   {'file': 'dubai-palm.jpg',
+                    'caption': 'The Burj Al Arab and the Jumeirah coastline.',
+                    'title': 'File:Dubai skyscrapers, coastline and Burj Al-Arab.jpg',
+                    'artist': 'Ahmad Ardity',
+                    'license': 'CC0',
+                    'source': 'https://commons.wikimedia.org/wiki/File:Dubai_skyscrapers,_coastline_and_Burj_Al-Arab.jpg'},
+                   {'file': 'dubai-desert.jpg',
+                    'caption': 'Sunset over the Dubai desert.',
+                    'title': 'File:Sunset During Dubai Desert Safari.jpg',
+                    'artist': 'Grocerbix',
+                    'license': 'CC BY-SA 4.0',
+                    'source': 'https://commons.wikimedia.org/wiki/File:Sunset_During_Dubai_Desert_Safari.jpg'}]}
+
+
+DOCS = [NYC, EUROPE, DUBAI]
 
 
 # ---------------------------------------------------------------------------
