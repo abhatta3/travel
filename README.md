@@ -5,7 +5,7 @@ Orange County, California.
 
 We help travelers plan custom trips using modern AI research tools, paired with
 firsthand travel experience. Itineraries are delivered by email as a formatted
-PDF and an editable Word document (DOCX).
+PDF with a USD budget and direct booking links.
 
 Live website: **<https://abhatta3.github.io/travel/>**
 
