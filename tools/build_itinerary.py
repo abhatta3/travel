@@ -67,6 +67,9 @@ LABELS = {
     "pace": r"Pace",
     "budget": r"Budget \(USD\)|Budget",
     "interests": r"Interests",
+    "must_see": r"Must-see|Must see|Definitely include",
+    "dietary": r"Dietary preferences|Food preferences|Dietary",
+    "avoid": r"Anything to avoid|Avoid|Limitations",
 }
 
 
@@ -200,7 +203,11 @@ def build_prompt(fields: dict, slug: str) -> str:
         "allowance, and the typical nightly range in USD. booking.hotels must include a Google Hotels "
         "search link prefilled with the area, exact travel dates and party size so the client sees live "
         "prices. Present every price as an estimate, never as a live quote.",
-        "- FOOD (only when the client's Interests include Food): weave destination specialties into the "
+        "- MUST-SEE / DIETARY / AVOID (when present): treat 'must_see' as fixed anchors that must appear "
+        "in the plan on open days; treat 'dietary' as a hard constraint for every food recommendation; "
+        "treat 'avoid' as hard constraints too (e.g. no long drives, no early starts, no heights) — "
+        "never schedule anything the client asked to avoid.",
+        "- FOOD (when the client's Interests include Food, or dietary/food preferences are mentioned): weave destination specialties into the "
         "lunch/dinner bullets — name both vegetarian and non-vegetarian specialty dishes and 1-2 "
         "well-known places to try them, and add a 'Specialties to try' set of bullets to notes. If the "
         "client's notes state dietary restrictions (vegetarian, vegan, halal, allergies), honour them "
@@ -319,7 +326,11 @@ def validate_itinerary(data: dict, images_dir: Path, fields: dict | None = None)
         elif "under" in band_text.lower() and total > band_nums[0]:
             warnings.append(f"budget line items sum to ${total:,}, above the facts band ({band_text})")
 
-    if fields and "food" in (fields.get("interests") or "").lower():
+    food_minded = bool(fields) and (
+        "food" in (fields.get("interests") or "").lower()
+        or bool((fields.get("dietary") or "").strip())
+    )
+    if food_minded:
         food_text = day_text + " " + notes_text
         if not any(word in food_text for word in ("specialt", "signature dish", "vegetarian", "non-veg", "cuisine")):
             warnings.append("Food interest selected but no specialty dishes (veg/non-veg) found — add specialties")
