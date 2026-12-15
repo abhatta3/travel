@@ -72,6 +72,8 @@ LABELS = {
 
 def parse_request(text: str) -> dict:
     """Pull the labelled fields out of a form-generated request email."""
+    # Forwarded emails often quote each line with a leading "> ".
+    text = re.sub(r"^>\s?", "", text, flags=re.MULTILINE)
     fields: dict[str, str] = {}
     for key, label in LABELS.items():
         m = re.search(rf"^(?:{label}):\s*(.+)$", text, flags=re.MULTILINE)
@@ -184,6 +186,12 @@ def build_prompt(fields: dict, slug: str) -> str:
         "- One days[] entry per calendar day of the trip. Honour the stated pace, traveller group, "
         "children's ages, interests, budget band and every note the client wrote (including transport "
         "preferences such as public transport, and specific wishes such as a camel ride).",
+        "- ROUTE FIDELITY: preserve the client's stop order and start/end points exactly as listed. "
+        "Do not reorder stops, do not invent flights or activities from other trips, and do not import "
+        "wishes that are not in the request. If the route starts and ends at the same home city, this "
+        "is a self-drive loop: nights away = days - 1 and the final day drives home (no extra hotel "
+        "night there). facts Duration must state nights (e.g. '7 days / 6 nights'), and the budget "
+        "line items must sum inside the facts Budget band — check your arithmetic before answering.",
         "- Budget amounts are planning estimates in whole USD, total inside the client's stated band "
         "when a band is given. Excludes international flights unless the client asked otherwise.",
         "- HOTELS BY BUDGET: derive a nightly hotel allowance from the budget band (roughly 35-45% of "
@@ -221,7 +229,29 @@ def build_prompt(fields: dict, slug: str) -> str:
         "RAW REQUEST EMAIL:",
         fields.get("raw", ""),
     ]
+    weekdays = weekday_map(fields)
+    if weekdays:
+        lines += [
+            "",
+            "Verified weekdays for these travel dates (use exactly these for opening-day checks):",
+            "; ".join(weekdays) + ".",
+        ]
     return "\n".join(lines)
+
+
+def weekday_map(fields: dict) -> list[str]:
+    """'2026-12-27 = Sunday' for each date in the trip (max 31 days)."""
+    try:
+        start = date.fromisoformat(fields.get("travel_start", ""))
+        end = date.fromisoformat(fields.get("travel_end", ""))
+    except ValueError:
+        return []
+    out: list[str] = []
+    current = start
+    while current <= end and len(out) <= 31:
+        out.append(f"{current.isoformat()} = {current.strftime('%A')}")
+        current = date.fromordinal(current.toordinal() + 1)
+    return out
 
 
 def extract_json(text: str) -> dict:
@@ -272,6 +302,23 @@ def validate_itinerary(data: dict, images_dir: Path, fields: dict | None = None)
         warnings.append("days mention museums/attractions but booking.attractions has no official ticket links")
     if not any(transport.values()):
         warnings.append("no local transport links (booking.transport) — add the official metro/pass site")
+    # Budget arithmetic vs the band stated in facts (catches AI drafts whose
+    # line items don't sum inside their own stated range).
+    amounts = [a for _l, a in data.get("budget", []) if isinstance(a, (int, float))]
+    band_text = str(dict(data.get("facts", [])).get("Budget", ""))
+    # Bands appear as "$5,000–$6,500", "$8,000–10,000" (second $ optional) or "Under $3,000".
+    band_nums = [
+        int(x.replace(",", ""))
+        for x in re.findall(r"[\d][\d,]*", band_text)
+        if int(x.replace(",", "")) >= 100
+    ]
+    if amounts and band_nums:
+        total = int(sum(amounts))
+        if len(band_nums) >= 2 and not min(band_nums) <= total <= max(band_nums):
+            warnings.append(f"budget line items sum to ${total:,}, outside the facts band ({band_text})")
+        elif "under" in band_text.lower() and total > band_nums[0]:
+            warnings.append(f"budget line items sum to ${total:,}, above the facts band ({band_text})")
+
     if fields and "food" in (fields.get("interests") or "").lower():
         food_text = day_text + " " + notes_text
         if not any(word in food_text for word in ("specialt", "signature dish", "vegetarian", "non-veg", "cuisine")):
@@ -397,7 +444,7 @@ def main() -> int:
         text = sys.stdin.read()
         source = None
     else:
-        source = Path(args.input)
+        source = Path(args.input).resolve()
         text = source.read_text()
 
     if not text.strip():
@@ -407,9 +454,12 @@ def main() -> int:
     fields = parse_request(text)
     slug = args.slug or slugify_destination(fields.get("destination", ""), fields.get("travel_start", ""))
 
-    # Requests already inside requests/<slug>/ keep their folder; anything else gets a fresh one.
-    if source is not None and source.parent.name == slug and source.parent.parent == REQUESTS:
+    # A request file already inside requests/<folder>/ keeps that folder (and
+    # its slug), whatever the destination text looks like — deriving a fresh
+    # slug from a typo'd destination would silently fork the request.
+    if source is not None and source.parent.parent == REQUESTS:
         folder = source.parent
+        slug = source.parent.name
     else:
         folder = REQUESTS / slug
     folder.mkdir(parents=True, exist_ok=True)

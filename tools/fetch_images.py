@@ -22,6 +22,8 @@ import argparse
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -39,9 +41,22 @@ ALLOWED_MIME = ("image/jpeg", "image/png", "image/webp")
 def api(params: dict) -> dict:
     params = {**params, "format": "json", "formatversion": "2"}
     url = API + "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.load(resp)
+    # Commons throttles burst traffic (429 / empty search results). Retry
+    # with backoff instead of treating a transient empty response as "no photo".
+    last_exc: Exception | None = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = json.load(resp)
+            if params.get("generator") == "search" and not data.get("query", {}).get("pages"):
+                raise ConnectionError("empty search result (likely throttled)")
+            return data
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as exc:
+            last_exc = exc
+            if attempt < 3:
+                time.sleep(2 * (attempt + 1) * (attempt + 1))
+    raise RuntimeError(f"Commons API failed after retries: {last_exc}")
 
 
 def search_photos(query: str, limit: int = 12) -> list[dict]:
