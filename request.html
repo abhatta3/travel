@@ -187,11 +187,29 @@
             </p>
 
             <button class="btn btn-terracotta" type="submit" style="width:100%;margin-top:1rem;">Send Request</button>
+
+            <div class="form-fallback">
+              <span class="form-fallback-label">No email app on this device?</span>
+              <button class="btn btn-ghost btn-small" type="button" data-copy-request>Copy my request</button>
+              <button class="btn btn-ghost btn-small" type="button" data-gmail>Open in Gmail</button>
+            </div>
+            <p class="form-fallback-note">
+              Some phones and webmail-only browsers cannot open an email app, so the button above can feel like it does nothing.
+              <strong>Copy my request</strong> puts the filled-in message on your clipboard &mdash; paste it into any email to
+              <a href="mailto:mmt.trvl@gmail.com">mmt.trvl@gmail.com</a> and press send there.
+              <strong>Open in Gmail</strong> starts the same pre-filled message in Gmail&rsquo;s compose window.
+              Nothing is sent by either option until you press send.
+            </p>
+
             <p class="form-status" role="status" aria-live="polite"></p>
 
             <noscript>
               <div class="support-note" style="margin-top:1.2rem;text-align:left;">
-                JavaScript is off, so your email app may open with the raw field names. You can also write to <a href="mailto:mmt.trvl@gmail.com">mmt.trvl@gmail.com</a> with your destination, dates, group, budget and a line about how you like to travel.
+                JavaScript is off here, so this page cannot tidy your answers into a nicely formatted email or copy them for you.
+                Pressing <strong>Send Request</strong> hands the fields to your email app exactly as labelled below
+                (<em>name=&hellip;, email=&hellip;, destination=&hellip;</em>), and your browser still checks the required fields first.
+                Prefer a cleaner message? Just write to <a href="mailto:mmt.trvl@gmail.com">mmt.trvl@gmail.com</a> with your
+                destination, dates, group, budget and a line about how you like to travel &mdash; that works every time.
               </div>
             </noscript>
           </form>
@@ -268,7 +286,7 @@ Anything essential:</pre>
         <article class="workflow-step">
           <span class="workflow-num" aria-hidden="true">03</span>
           <h3>It reaches our studio</h3>
-          <p>The message arrives at <a href="mailto:mmt.trvl@gmail.com">mmt.trvl@gmail.com</a>, our business inbox in California.</p>
+          <p>The message lands at <a href="mailto:mmt.trvl@gmail.com">mmt.trvl@gmail.com</a>, our studio inbox. The studio is based in Ladera Ranch, California.</p>
         </article>
         <article class="workflow-step">
           <span class="workflow-num" aria-hidden="true">04</span>

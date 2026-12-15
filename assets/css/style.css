@@ -1528,6 +1528,33 @@ textarea {
 .form-status.is-visible {
   display: block;
 }
+.form-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.form-fallback-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-right: 0.25rem;
+}
+.form-fallback-note {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+.form-fallback-note strong {
+  color: var(--ink-soft);
+}
+/* Copy / Gmail fallbacks need JavaScript; hide them (the <noscript> note covers direct email). */
+html:not(.js) .form-fallback,
+html:not(.js) .form-fallback-note {
+  display: none;
+}
 
 .form-section {
   margin: 0 0 2rem;

@@ -188,9 +188,11 @@
       if (status) {
         status.innerHTML =
           "Opening your email app with the request filled in. Nothing has been sent yet — press send there.<br><br>" +
-          "If nothing opens, <a href=\"" +
+          "If nothing opens (some phones and webmail-only browsers cannot open an email app), use " +
+          "<strong>Copy my request</strong> or <strong>Open in Gmail</strong> just above, try " +
+          "<a href=\"" +
           request.mailto +
-          "\">open the message directly</a>, or write to " +
+          "\">opening the message directly</a>, or write to " +
           "<a href=\"mailto:" +
           CONTACT.email +
           "\">" +
