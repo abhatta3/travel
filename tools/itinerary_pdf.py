@@ -148,7 +148,13 @@ def draw_cover(canvas, doc, data, images_dir: Path, sample: bool):
     canvas.drawString(x, height - box_h - 32, data["kicker"].upper())
 
     canvas.setFillColor(INK)
-    canvas.setFont("Georgia-Bold", 31)
+    # Shrink long titles to fit the page instead of clipping at the edge.
+    title_size = 31
+    while title_size > 18 and pdfmetrics.stringWidth(
+        data["title"], "Georgia-Bold", title_size
+    ) > width - 108:
+        title_size -= 1
+    canvas.setFont("Georgia-Bold", title_size)
     canvas.drawString(x, height - box_h - 76, data["title"])
 
     canvas.setFillColor(INK_SOFT)
@@ -170,7 +176,7 @@ def draw_cover(canvas, doc, data, images_dir: Path, sample: bool):
         canvas.drawString(cx, cy, label.upper())
         canvas.setFillColor(INK)
         canvas.setFont("Helvetica", 9.4)
-        for line in simpleSplit(value, "Helvetica", 9.4, 160)[:2]:
+        for line in simpleSplit(value, "Helvetica", 9.4, 160)[:3]:
             canvas.drawString(cx, cy - 13, line)
             cy -= 11
 

@@ -351,7 +351,9 @@ def optimize_images(images_dir: Path, max_px: int = 1400, quality: int = 82) -> 
 def write_reply(folder: Path, fields: dict, data: dict, pdf_name: str) -> Path:
     name = fields.get("name", "there").strip()
     first = name.split()[0] if name else "there"
-    dest = fields.get("destination", data.get("title", "your trip"))
+    # Use the itinerary title, not the raw request text (which may contain
+    # typos or a long multi-stop list).
+    dest = data.get("title") or fields.get("destination", "your trip")
     total = sum(int(a) for _l, a in data.get("budget", []) if isinstance(a, (int, float)))
     dates = ""
     if fields.get("travel_start"):
@@ -365,8 +367,8 @@ Hello {first},
 Attached is your custom itinerary for {dest}{dates}.
 
 Inside you will find a day-by-day plan, transit notes, what to book first, and a
-USD budget estimate (total ${total:,}, excluding international flights). Prices
-and opening hours are planning estimates, so please confirm them before booking.
+USD budget estimate (total ${total:,}; the budget page lists what is included).
+Prices and opening hours are planning estimates, so please confirm them before booking.
 
 One revision round is included — just reply with anything you would like changed.
 
