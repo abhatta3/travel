@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""Turn a trip-request text into a finished client itinerary PDF.
+
+Pipeline (always in a private, gitignored folder `requests/<slug>/`):
+
+    request.txt   the pasted request email (source of truth)
+    request.json  the same request, parsed into fields
+    itinerary.json  structured itinerary content (AI-drafted, then editable)
+    images/       openly licensed photos fetched from Wikimedia Commons
+    <slug>.pdf    the finished PDF to attach to the reply email
+    reply.txt     draft reply email (review, then send yourself)
+
+Usage:
+
+    # New request: paste/save the email text, then run
+    python3 tools/build_itinerary.py path/to/request-email.txt
+
+    # Or pipe it in
+    pbpaste | python3 tools/build_itinerary.py -
+
+    # Rebuild only (skip the AI step, reuse itinerary.json)
+    python3 tools/build_itinerary.py requests/dubai-2026-12-15/request.txt --no-ai
+
+    # Regenerate the AI draft from scratch
+    python3 tools/build_itinerary.py requests/dubai-2026-12-15/request.txt --regenerate
+
+Nothing is ever sent automatically. Review the PDF and reply.txt, then attach
+the PDF to your own reply email. Requires `opencode` on PATH (or use --no-ai
+and hand-write itinerary.json) and reportlab installed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from itinerary_pdf import build_pdf  # noqa: E402
+except ImportError as exc:
+    raise SystemExit(
+        f"Missing dependency ({exc}). Run inside the project venv:\n"
+        "  python3 -m venv .venv && .venv/bin/pip install reportlab pillow\n"
+        "  .venv/bin/python tools/build_itinerary.py ..."
+    ) from exc
+
+ROOT = Path(__file__).resolve().parent.parent
+TOOLS = ROOT / "tools"
+REQUESTS = ROOT / "requests"
+# Free-tier models have small quotas; flint completed a full draft in testing.
+# Override with --model (any provider you have connected works too).
+DEFAULT_MODEL = "opencode/flint-v1.1-free"
+
+LABELS = {
+    "name": r"Name",
+    "email": r"Email",
+    "destination": r"Destination\(s\)|Destination",
+    "travel_start": r"Travel start",
+    "travel_end": r"Travel end",
+    "travellers": r"Travellers|Travelers",
+    "traveller_ages": r"Children's ages|Traveller ages",
+    "pace": r"Pace",
+    "budget": r"Budget \(USD\)|Budget",
+    "interests": r"Interests",
+}
+
+
+def parse_request(text: str) -> dict:
+    """Pull the labelled fields out of a form-generated request email."""
+    fields: dict[str, str] = {}
+    for key, label in LABELS.items():
+        m = re.search(rf"^(?:{label}):\s*(.+)$", text, flags=re.MULTILINE)
+        fields[key] = m.group(1).strip() if m else ""
+
+    notes = ""
+    m = re.search(
+        r"A little more:\s*\n(.*?)(?:\nSent from the request form|\Z)",
+        text,
+        flags=re.DOTALL,
+    )
+    if m:
+        notes = m.group(1).strip()
+
+    fields["notes"] = notes
+    fields["raw"] = text.strip()
+    return fields
+
+
+def slugify_destination(destination: str, start: str) -> str:
+    words = re.findall(r"[A-Za-z0-9]+", destination.lower())[:3]
+    base = "-".join(words) or "trip"
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", start or "")
+    return f"{base}-{m.group(1)}" if m else base
+
+
+def duration_label(start: str, end: str) -> str:
+    try:
+        d1 = date.fromisoformat(start)
+        d2 = date.fromisoformat(end)
+    except ValueError:
+        return ""
+    days = (d2 - d1).days + 1
+    nights = days - 1
+    return f"{days} days / {nights} nights" if nights > 0 else f"{days} day"
+
+
+SCHEMA_EXAMPLE = {
+    "slug": "<folder slug>",
+    "kicker": "Custom itinerary  ·  <Destination>",
+    "title": "<Destination> in N Days",
+    "subtitle": "One-line promise of the trip",
+    "prepared_for": "<client full name>",
+    "email": "mmt.trvl@gmail.com",
+    "cover_note": "PREPARED  ·  <MONTH YEAR>",
+    "facts": [
+        ["Route", "<destination, country>"],
+        ["Duration", "<computed from the dates>"],
+        ["Season", "<month · typical temperatures>"],
+        ["Party", "<group as stated in the request>"],
+        ["Pace", "<pace as stated>"],
+        ["Budget", "<on-the-ground budget band>"],
+    ],
+    "intro": "2-4 sentences: who this is for, the shape of the week, key constraints honoured.",
+    "assumptions": [
+        "5 assumptions: base/stays, arrival airport & transfers, meals, pacing for the group, what to book ahead.",
+    ],
+    "days": [
+        {
+            "n": "01",
+            "title": "Day title",
+            "base": "Where they sleep that night",
+            "body": "Short narrative paragraph (3-5 sentences).",
+            "plan": ["3-5 practical bullets: route, transit, anchors, meals.", "..."],
+            "tip": "One honest, specific warning or trick for this day.",
+        }
+    ],
+    "route_logic": ["4-5 bullets explaining why the days run in this order."],
+    "cover": "cover.jpg",
+    "images": [["cover.jpg", "Caption shown under the photo."]],
+    "image_queries": [
+        {
+            "file": "cover.jpg",
+            "query": "Search words for Wikimedia Commons",
+            "title": "File:Exact Commons file title.jpg (optional, preferred when known)",
+            "caption": "Same caption as in images.",
+        }
+    ],
+    "budget": [["Label, e.g. Family room, 5 nights", 1500], ["...all amounts are integers in USD..."]],
+    "budget_note": "What the total excludes and a reminder to confirm prices.",
+    "book": ["What to book first, with how far ahead, one per line."],
+    "booking": {
+        "hotels": [["Google Hotels — <city, dates, party>", "https://www.google.com/travel/search?q=..."]],
+        "flights": [["Google Flights — <route, dates>", "https://www.google.com/travel/flights?q=..."]],
+        "transport": {
+            "metro": [["Official transit name", "https://official-site.example"]],
+            "trains": [],
+        },
+    },
+    "notes": ["6-8 practical notes: transit passes, dress codes, child logistics, weather, safety."],
+}
+
+
+def build_prompt(fields: dict, slug: str) -> str:
+    lines = [
+        "You are drafting a custom travel itinerary for a small consultancy.",
+        "Do NOT read any files or use any tools. Do NOT explore the folder. "
+        "Using only the request text included below, return ONE JSON object — "
+        "no markdown, no commentary, no code fences. Valid JSON only, starting "
+        "with { and ending with }.",
+        "",
+        "Use exactly this shape (same keys, same nesting):",
+        json.dumps(SCHEMA_EXAMPLE, indent=2),
+        "",
+        "Rules:",
+        "- slug must be: " + slug,
+        "- facts must be exactly 6 pairs, in the order shown. Duration must match the travel dates.",
+        "- One days[] entry per calendar day of the trip. Honour the stated pace, traveller group, "
+        "children's ages, interests, budget band and every note the client wrote (including transport "
+        "preferences such as public transport, and specific wishes such as a camel ride).",
+        "- Budget amounts are planning estimates in whole USD, total inside the client's stated band "
+        "when a band is given. Excludes international flights unless the client asked otherwise.",
+        "- Be specific and practical: real neighbourhoods, real transit lines/pass names, realistic times. "
+        "Never invent prices as quotes — estimates only. Booking links must be real search/official URLs "
+        "(Google Hotels search, Google Flights, official transit/tourism sites); never fabricate deep links.",
+        "- images: 6-8 entries. First file is the cover photo. image_queries must mirror images "
+        "(same files and captions); prefer an exact Wikimedia Commons \"title\" (File:...) when you are "
+        "confident it exists, otherwise give a short search \"query\".",
+        "- Write in a warm, plain, professional voice. No superlatives, no invented credentials.",
+        "",
+        "CLIENT REQUEST FIELDS:",
+        json.dumps({k: v for k, v in fields.items() if k != "raw"}, indent=2),
+        "",
+        "RAW REQUEST EMAIL:",
+        fields.get("raw", ""),
+    ]
+    return "\n".join(lines)
+
+
+def extract_json(text: str) -> dict:
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end == -1 or end <= start:
+        raise ValueError("No JSON object found in model output.")
+    return json.loads(text[start : end + 1])
+
+
+def validate_itinerary(data: dict, images_dir: Path) -> list[str]:
+    errors: list[str] = []
+    required = [
+        "slug", "kicker", "title", "subtitle", "prepared_for", "facts", "intro",
+        "assumptions", "days", "images", "budget", "budget_note", "book", "notes", "cover",
+    ]
+    for key in required:
+        if key not in data:
+            errors.append(f"missing key: {key}")
+    for label, value in data.get("facts", []):
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"empty fact value: {label}")
+    for day in data.get("days", []):
+        for key in ("n", "title", "base", "body", "plan", "tip"):
+            if key not in day:
+                errors.append(f"day {day.get('n', '?')} missing: {key}")
+    for label, amount in data.get("budget", []):
+        if not isinstance(amount, (int, float)):
+            errors.append(f"budget amount not numeric: {label} = {amount!r}")
+    for filename, _caption in data.get("images", []):
+        if not (images_dir / filename).exists():
+            errors.append(f"image not downloaded yet: {filename}")
+    return errors
+
+
+def generate_itinerary(fields: dict, slug: str, folder: Path, model: str) -> dict:
+    prompt = build_prompt(fields, slug)
+    print(f"Drafting with {model} … (this can take a minute)")
+    try:
+        proc = subprocess.run(
+            ["opencode", "run", "--archived", "--auto", "-m", model, prompt],
+            cwd=folder, capture_output=True, text=True, timeout=900,
+        )
+    except FileNotFoundError:
+        raise SystemExit("opencode not found on PATH. Install it, or hand-write "
+                         "itinerary.json and rerun with --no-ai.")
+    except subprocess.TimeoutExpired:
+        raise SystemExit("AI draft timed out. Rerun, or hand-write itinerary.json with --no-ai.")
+
+    output = proc.stdout or ""
+    try:
+        data = extract_json(output)
+    except (ValueError, json.JSONDecodeError) as exc:
+        raw_path = folder / "itinerary.raw.txt"
+        raw_path.write_text(output + "\n\nSTDERR:\n" + (proc.stderr or ""))
+        raise SystemExit(f"Could not parse AI output ({exc}). Raw output saved to {raw_path}. "
+                         "Edit/fix it, save as itinerary.json, rerun with --no-ai.")
+
+    data["slug"] = slug
+    if not data.get("cover") and data.get("images"):
+        data["cover"] = data["images"][0][0]
+    data.setdefault("email", "mmt.trvl@gmail.com")
+    if not data.get("image_credits"):
+        data["image_credits"] = []
+    out = folder / "itinerary.json"
+    out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    print(f"Wrote {out.relative_to(ROOT)}")
+    return data
+
+
+def fetch_images(itinerary_path: Path, force: bool) -> None:
+    cmd = [sys.executable, str(TOOLS / "fetch_images.py")]
+    if force:
+        cmd.append("--force")
+    cmd.append(str(itinerary_path))
+    print("Fetching photos …")
+    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=600)
+    print(proc.stdout.strip())
+    if proc.returncode != 0:
+        print(proc.stderr.strip(), file=sys.stderr)
+
+
+def optimize_images(images_dir: Path, max_px: int = 1400, quality: int = 82) -> None:
+    """Downscale fetched photos so the PDF stays email-friendly (< ~2 MB)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("Pillow not installed — skipping image optimization (PDF may be large).")
+        return
+    for path in sorted(images_dir.iterdir()):
+        if path.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
+            continue
+        with Image.open(path) as img:
+            img = img.convert("RGB")
+            img.thumbnail((max_px, max_px))
+            tmp = path.with_suffix(".tmp.jpg")
+            img.save(tmp, "JPEG", quality=quality, optimize=True)
+        tmp.replace(path.with_suffix(".jpg"))
+        if path.suffix.lower() != ".jpg":
+            path.unlink(missing_ok=True)
+    print("Optimized images.")
+
+
+def write_reply(folder: Path, fields: dict, data: dict, pdf_name: str) -> Path:
+    name = fields.get("name", "there").strip()
+    first = name.split()[0] if name else "there"
+    dest = fields.get("destination", data.get("title", "your trip"))
+    total = sum(int(a) for _l, a in data.get("budget", []) if isinstance(a, (int, float)))
+    dates = ""
+    if fields.get("travel_start"):
+        dates = f" ({fields['travel_start']} to {fields.get('travel_end', '—')})"
+    body = f"""To: {fields.get('email', '')}
+Subject: Your {dest} itinerary — Bhattacharya – Custom Travel Itineraries
+Attachment: {pdf_name}
+
+Hello {first},
+
+Attached is your custom itinerary for {dest}{dates}.
+
+Inside you will find a day-by-day plan, transit notes, what to book first, and a
+USD budget estimate (total ${total:,}, excluding international flights). Prices
+and opening hours are planning estimates, so please confirm them before booking.
+
+One revision round is included — just reply with anything you would like changed.
+
+Safe travels,
+Bhattacharya – Custom Travel Itineraries
+mmt.trvl@gmail.com
+"""
+    path = folder / "reply.txt"
+    path.write_text(body)
+    return path
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("input", nargs="?", default="-",
+                        help="Request email .txt file, or - (default) to read stdin.")
+    parser.add_argument("--slug", help="Folder slug (default: derived from destination + start date).")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help=f"AI model (default: {DEFAULT_MODEL}).")
+    parser.add_argument("--no-ai", action="store_true", help="Skip AI drafting; use existing itinerary.json.")
+    parser.add_argument("--regenerate", action="store_true", help="Regenerate itinerary.json even if it exists.")
+    parser.add_argument("--force-images", action="store_true", help="Re-download photos.")
+    parser.add_argument("--skip-images", action="store_true", help="Do not fetch photos.")
+    args = parser.parse_args()
+
+    if args.input == "-":
+        text = sys.stdin.read()
+        source = None
+    else:
+        source = Path(args.input)
+        text = source.read_text()
+
+    if not text.strip():
+        print("Empty request text. Paste the request email or pass a .txt file.", file=sys.stderr)
+        return 1
+
+    fields = parse_request(text)
+    slug = args.slug or slugify_destination(fields.get("destination", ""), fields.get("travel_start", ""))
+
+    # Requests already inside requests/<slug>/ keep their folder; anything else gets a fresh one.
+    if source is not None and source.parent.name == slug and source.parent.parent == REQUESTS:
+        folder = source.parent
+    else:
+        folder = REQUESTS / slug
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "request.txt").write_text(text.strip() + "\n")
+    (folder / "request.json").write_text(
+        json.dumps({k: v for k, v in fields.items() if k != "raw"}, indent=2, ensure_ascii=False) + "\n"
+    )
+    print(f"Request: {folder.relative_to(ROOT)}  (destination: {fields.get('destination') or '?'})")
+
+    itinerary_path = folder / "itinerary.json"
+    if not args.no_ai and (args.regenerate or not itinerary_path.exists()):
+        data = generate_itinerary(fields, slug, folder, args.model)
+    elif itinerary_path.exists():
+        data = json.loads(itinerary_path.read_text())
+        if not data.get("cover") and data.get("images"):
+            data["cover"] = data["images"][0][0]
+            itinerary_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        print("Using existing itinerary.json (add --regenerate to redraft).")
+    else:
+        print("No itinerary.json yet. Hand-write one in that folder (see tools/build_samples.py "
+              "for the shape), then rerun with --no-ai.", file=sys.stderr)
+        return 1
+
+    folder.joinpath("images").mkdir(exist_ok=True)
+    if not args.skip_images:
+        fetch_images(itinerary_path, args.force_images)
+        data = json.loads(itinerary_path.read_text())  # credits may have been written back
+        if not data.get("cover") and data.get("images"):
+            data["cover"] = data["images"][0][0]
+    optimize_images(folder / "images")
+
+    errors = validate_itinerary(data, folder / "images")
+    if errors:
+        print("Itinerary needs fixes before rendering:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 2
+
+    pdf_path = build_pdf(data, out_dir=folder, images_dir=folder / "images", sample=False)
+    reply_path = write_reply(folder, fields, data, pdf_path.name)
+
+    total = sum(int(a) for _l, a in data.get("budget", []))
+    print(f"\nDone.")
+    print(f"  PDF:   {pdf_path.relative_to(ROOT)}  ({pdf_path.stat().st_size // 1024} KB, budget total ${total:,})")
+    print(f"  Reply: {reply_path.relative_to(ROOT)}")
+    print("Review the PDF, then attach it to the reply and send from your own email.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

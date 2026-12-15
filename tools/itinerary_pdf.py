@@ -456,6 +456,19 @@ def build_pdf(data, out_dir, images_dir, sample=False):
     for item in data["notes"]:
         add_pdf_paragraph(story, item, styles["bullet"], bullet=True)
 
+    credits = data.get("image_credits") or []
+    if credits:
+        story.append(Paragraph("Image credits", styles["h2"]))
+        for credit in credits:
+            title = str(credit.get("title", "")).replace("File:", "").replace("_", " ")
+            artist = credit.get("artist") or "Wikimedia Commons contributor"
+            licence = credit.get("license") or "see source"
+            add_pdf_paragraph(
+                story,
+                f"{title} — {artist} ({licence}), via Wikimedia Commons.",
+                styles["small"],
+            )
+
     story.append(Spacer(1, 12))
     made = Table([[Paragraph(
         "<b>How this document was made.</b> Drafted with AI assistance from the request "

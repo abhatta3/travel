@@ -37,7 +37,7 @@ The public site is intentionally lightweight, static, and dependency-free:
   - `new-york-six-days.pdf` (US family week example)
   - `paris-swiss-alps-dublin-9-nights.pdf` (multi-city international family example)
 - `assets/` — CSS and vanilla JavaScript.
-- `tools/` — Python scripts to generate sample documents.
+- `tools/` — Python scripts to generate sample documents and private client itineraries.
 
 ---
 
@@ -50,6 +50,31 @@ python3 tools/build_samples.py
 ```
 
 Requires `reportlab`.
+
+---
+
+## Client Requests (private)
+
+Real requests live in `requests/<slug>/` — gitignored and never published.
+Everything needed to reproduce a finished PDF stays in that folder:
+`request.txt`, parsed `request.json`, `itinerary.json`, `images/`, the PDF,
+and a drafted `reply.txt`.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install reportlab pillow
+
+# Save or paste the client's request email as a .txt, then:
+.venv/bin/python tools/build_itinerary.py path/to/request.txt
+
+# Review/edit requests/<slug>/itinerary.json, then rebuild without re-drafting:
+.venv/bin/python tools/build_itinerary.py requests/<slug>/request.txt --no-ai
+```
+
+The pipeline parses the request fields, drafts `itinerary.json` with AI
+(`opencode run`, override with `--model`), fetches openly licensed photos
+from Wikimedia Commons, and renders the PDF with the same layout as the
+samples. Nothing is sent automatically — review the PDF, adjust `reply.txt`,
+attach the PDF, and send from Gmail.
 
 ---
 
