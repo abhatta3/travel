@@ -129,10 +129,18 @@ def draw_cover(canvas, doc, data, images_dir: Path, sample: bool):
     box_w, box_h = width, 340
     scale = max(box_w / img_w, box_h / img_h)
     draw_w, draw_h = img_w * scale, img_h * scale
+    # Clip to the cover band: photos whose aspect ratio differs from the band
+    # are scaled to cover it, and the overflow must be cropped — otherwise it
+    # spills over the kicker/title below (seen with a 4:3 Dubai cover photo).
+    canvas.saveState()
+    clip = canvas.beginPath()
+    clip.rect(0, height - box_h, box_w, box_h)
+    canvas.clipPath(clip, stroke=0, fill=0)
     canvas.drawImage(
         str(cover_path), (box_w - draw_w) / 2, height - box_h + (box_h - draw_h) / 2,
         width=draw_w, height=draw_h, mask="auto",
     )
+    canvas.restoreState()
 
     x = 54
     canvas.setFillColor(TERRACOTTA)
