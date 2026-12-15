@@ -421,36 +421,34 @@ def build_pdf(data, out_dir, images_dir, sample=False):
     booking = data.get("booking")
     if booking:
         story.append(Paragraph("How to book travel", styles["h2"]))
+
+        def add_links(heading, links):
+            story.append(Paragraph(heading, styles["h3"]))
+            for label, url in links:
+                story.append(Paragraph(
+                    f'<a href="{url}" color="#20291f">{label}</a>',
+                    styles["bullet"], bulletText="•"
+                ))
+
         if booking.get("hotels"):
-            story.append(Paragraph("Hotels", styles["h3"]))
-            for label, url in booking["hotels"]:
-                story.append(Paragraph(
-                    f'<a href="{url}" color="#20291f">{label}</a>',
-                    styles["bullet"], bulletText="•"
-                ))
+            add_links("Hotels", booking["hotels"])
         if booking.get("flights"):
-            story.append(Paragraph("Flights", styles["h3"]))
-            for label, url in booking["flights"]:
-                story.append(Paragraph(
-                    f'<a href="{url}" color="#20291f">{label}</a>',
-                    styles["bullet"], bulletText="•"
-                ))
-        if booking.get("transport"):
-            transport = booking["transport"]
+            add_links("Flights", booking["flights"])
+        if booking.get("attractions"):
+            add_links("Attractions & tickets", booking["attractions"])
+        # Transport links live under booking.transport in client drafts, but
+        # the original samples keep them at the top level — support both.
+        transport = booking.get("transport") or data.get("transport") or {}
+        if transport:
             if transport.get("metro"):
-                story.append(Paragraph("Metro & buses", styles["h3"]))
-                for label, url in transport["metro"]:
-                    story.append(Paragraph(
-                        f'<a href="{url}" color="#20291f">{label}</a>',
-                        styles["bullet"], bulletText="•"
-                    ))
+                add_links("Metro & buses", transport["metro"])
             if transport.get("trains"):
-                story.append(Paragraph("Trains", styles["h3"]))
-                for label, url in transport["trains"]:
-                    story.append(Paragraph(
-                        f'<a href="{url}" color="#20291f">{label}</a>',
-                        styles["bullet"], bulletText="•"
-                    ))
+                add_links("Trains", transport["trains"])
+            # Any extra transport groups (e.g. "passes") render the same way.
+            for key, links in transport.items():
+                if key in ("metro", "trains") or not links:
+                    continue
+                add_links(key.replace("_", " ").title(), links)
 
     story.append(Paragraph("Good to know", styles["h2"]))
     for item in data["notes"]:

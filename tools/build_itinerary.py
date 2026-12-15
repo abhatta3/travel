@@ -154,11 +154,13 @@ SCHEMA_EXAMPLE = {
     "budget_note": "What the total excludes and a reminder to confirm prices.",
     "book": ["What to book first, with how far ahead, one per line."],
     "booking": {
-        "hotels": [["Google Hotels — <city, dates, party>", "https://www.google.com/travel/search?q=..."]],
+        "hotels": [["Google Hotels — <area, dates, party>", "https://www.google.com/travel/search?q=..."]],
         "flights": [["Google Flights — <route, dates>", "https://www.google.com/travel/flights?q=..."]],
+        "attractions": [["<Attraction> — official tickets", "https://official-venue.example/tickets"]],
         "transport": {
             "metro": [["Official transit name", "https://official-site.example"]],
             "trains": [],
+            "passes": [["<City pass / travel card name>", "https://official-pass.example"]],
         },
     },
     "notes": ["6-8 practical notes: transit passes, dress codes, child logistics, weather, safety."],
@@ -184,9 +186,30 @@ def build_prompt(fields: dict, slug: str) -> str:
         "preferences such as public transport, and specific wishes such as a camel ride).",
         "- Budget amounts are planning estimates in whole USD, total inside the client's stated band "
         "when a band is given. Excludes international flights unless the client asked otherwise.",
+        "- HOTELS BY BUDGET: derive a nightly hotel allowance from the budget band (roughly 35-45% of "
+        "the total budget divided by nights, adjusted for party size and season). In assumptions, name "
+        "one primary neighbourhood to stay in plus one backup, the hotel tier/room type that fits that "
+        "allowance, and the typical nightly range in USD. booking.hotels must include a Google Hotels "
+        "search link prefilled with the area, exact travel dates and party size so the client sees live "
+        "prices. Present every price as an estimate, never as a live quote.",
+        "- FOOD (only when the client's Interests include Food): weave destination specialties into the "
+        "lunch/dinner bullets — name both vegetarian and non-vegetarian specialty dishes and 1-2 "
+        "well-known places to try them, and add a 'Specialties to try' set of bullets to notes. If the "
+        "client's notes state dietary restrictions (vegetarian, vegan, halal, allergies), honour them "
+        "strictly and only name compliant specialties.",
+        "- MUSEUMS & ATTRACTIONS OPENING DAYS: work out the weekday of every travel date. Check regular "
+        "weekly closing days for every museum/attraction in the plan (many close Mondays, some "
+        "Tuesdays) plus major holiday closures, and NEVER schedule a sight on its closed day — move it "
+        "to an open day and explain the swap in that day's tip. booking.attractions must carry the "
+        "official ticket/booking link for each major timed-entry attraction; omit a link rather than "
+        "invent one. Also state in 'book' how far ahead tickets should be bought.",
+        "- TRANSPORT: booking.transport must always include the official local transport authority "
+        "and/or city pass site (use the 'metro' and/or 'passes' keys), and the arrival-day plan must "
+        "name the airport-to-city route. If the client asked for public transport, build the day plans "
+        "around named metro/tram/bus lines and the specific pass/card to buy.",
         "- Be specific and practical: real neighbourhoods, real transit lines/pass names, realistic times. "
         "Never invent prices as quotes — estimates only. Booking links must be real search/official URLs "
-        "(Google Hotels search, Google Flights, official transit/tourism sites); never fabricate deep links.",
+        "(Google Hotels search, Google Flights, official transit/tourism/venue sites); never fabricate deep links.",
         "- images: 6-8 entries. First file is the cover photo. image_queries must mirror images "
         "(same files and captions); prefer an exact Wikimedia Commons \"title\" (File:...) when you are "
         "confident it exists, otherwise give a short search \"query\".",
@@ -208,8 +231,10 @@ def extract_json(text: str) -> dict:
     return json.loads(text[start : end + 1])
 
 
-def validate_itinerary(data: dict, images_dir: Path) -> list[str]:
+def validate_itinerary(data: dict, images_dir: Path, fields: dict | None = None) -> tuple[list[str], list[str]]:
+    """Return (errors that block rendering, warnings worth a human look)."""
     errors: list[str] = []
+    warnings: list[str] = []
     required = [
         "slug", "kicker", "title", "subtitle", "prepared_for", "facts", "intro",
         "assumptions", "days", "images", "budget", "budget_note", "book", "notes", "cover",
@@ -230,7 +255,29 @@ def validate_itinerary(data: dict, images_dir: Path) -> list[str]:
     for filename, _caption in data.get("images", []):
         if not (images_dir / filename).exists():
             errors.append(f"image not downloaded yet: {filename}")
-    return errors
+
+    # --- Soft warnings: the draft renders, but a human should check these. ---
+    booking = data.get("booking") or {}
+    transport = booking.get("transport") or {}
+    day_text = " ".join(
+        f"{day.get('body', '')} {' '.join(day.get('plan', []))} {day.get('tip', '')}"
+        for day in data.get("days", [])
+    ).lower()
+    notes_text = " ".join(data.get("notes", [])).lower()
+
+    if not booking.get("hotels"):
+        warnings.append("no hotel search link (booking.hotels) — add a Google Hotels link for the stay area/dates")
+    if any(word in day_text for word in ("museum", "palace", "cathedral", "mosque", "tower", "gallery")) \
+            and not booking.get("attractions"):
+        warnings.append("days mention museums/attractions but booking.attractions has no official ticket links")
+    if not any(transport.values()):
+        warnings.append("no local transport links (booking.transport) — add the official metro/pass site")
+    if fields and "food" in (fields.get("interests") or "").lower():
+        food_text = day_text + " " + notes_text
+        if not any(word in food_text for word in ("specialt", "signature dish", "vegetarian", "non-veg", "cuisine")):
+            warnings.append("Food interest selected but no specialty dishes (veg/non-veg) found — add specialties")
+
+    return errors, warnings
 
 
 def generate_itinerary(fields: dict, slug: str, folder: Path, model: str) -> dict:
@@ -392,7 +439,11 @@ def main() -> int:
             data["cover"] = data["images"][0][0]
     optimize_images(folder / "images")
 
-    errors = validate_itinerary(data, folder / "images")
+    errors, warnings = validate_itinerary(data, folder / "images", fields)
+    if warnings:
+        print("Draft warnings (review before sending):")
+        for warn in warnings:
+            print(f"  ! {warn}")
     if errors:
         print("Itinerary needs fixes before rendering:", file=sys.stderr)
         for err in errors:

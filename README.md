@@ -119,6 +119,29 @@ Open `requests/<slug>/<slug>.pdf` and skim every page. Adjust wording in
 Attach the PDF to `reply.txt` in Gmail and press send. Nothing is ever sent
 automatically by the script.
 
+### What the draft includes
+
+The AI prompt instructs the draft to cover four things automatically
+(verified on a Rome test request):
+
+- **Where to stay, sized to the budget** — a nightly hotel allowance is
+  derived from the client's budget range; the draft names a primary stay
+  area plus a backup, the hotel tier that fits, and a Google Hotels search
+  link prefilled with dates and party size for live prices.
+- **Specialty foods (when Food is selected)** — vegetarian *and*
+  non-vegetarian local specialties are woven into the day plans, respecting
+  any dietary restrictions in the client's notes.
+- **Museums/attractions on open days** — the weekday of every travel date is
+  worked out and regular closing days (e.g. Monday museum closures) are
+  avoided, with the swap explained; official ticket links are collected
+  under “Attractions & tickets” in the PDF.
+- **Official local transport** — the city's transport authority/pass site
+  (metro, tram, travel card) is always included, plus the
+  airport-to-city route in the arrival-day plan.
+
+If a draft forgets any of these, the script prints a warning (it still
+renders) so the human review in Step 3 can catch and fix it.
+
 ### Useful options
 
 | Flag | Effect |
