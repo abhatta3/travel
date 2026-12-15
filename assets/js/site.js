@@ -189,7 +189,7 @@
         status.innerHTML =
           "Opening your email app with the request filled in. Nothing has been sent yet — press send there.<br><br>" +
           "If nothing opens (some phones and webmail-only browsers cannot open an email app), use " +
-          "<strong>Copy my request</strong> or <strong>Open in Gmail</strong> just above, try " +
+          "<strong>Copy my request</strong> just above, try " +
           "<a href=\"" +
           request.mailto +
           "\">opening the message directly</a>, or write to " +
@@ -216,43 +216,5 @@
       });
     }
 
-    var gmailButton = form.querySelector("[data-gmail]");
-    if (gmailButton) {
-      gmailButton.addEventListener("click", function () {
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          return;
-        }
-        var request = buildRequest();
-        var gmailWeb =
-          "https://mail.google.com/mail/?view=compose&to=" +
-          encodeURIComponent(CONTACT.email) +
-          "&su=" +
-          encodeURIComponent(request.subject) +
-          "&body=" +
-          encodeURIComponent(request.body);
-
-        // Always open in a new tab, including on mobile. Navigating the whole
-        // page away loses the form when Gmail web asks for sign-in (common on
-        // phones) and drops the pre-filled text with it.
-        var win = window.open(gmailWeb, "_blank", "noopener");
-
-        if (status) {
-          status.innerHTML = win
-            ? "Opening Gmail in a new tab with your request filled in. " +
-              "If Gmail asks you to sign in and the text does not come with you, " +
-              "come back here and use <strong>Copy my request</strong> instead, " +
-              "then paste it into Gmail yourself. Nothing is sent until you press send in Gmail."
-            : "Your browser blocked the Gmail tab. Use <strong>Copy my request</strong> above " +
-              "and paste it into Gmail, or write directly to " +
-              "<a href=\"mailto:" +
-              CONTACT.email +
-              "\">" +
-              CONTACT.email +
-              "</a>.";
-          status.classList.add("is-visible");
-        }
-      });
-    }
   }
 })();
