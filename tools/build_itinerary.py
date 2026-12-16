@@ -41,7 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
-    from itinerary_pdf import build_pdf  # noqa: E402
+    from itinerary_pdf import VENMO_URL, build_pdf  # noqa: E402
 except ImportError as exc:
     raise SystemExit(
         f"Missing dependency ({exc}). Run inside the project venv:\n"
