@@ -41,7 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
-    from itinerary_pdf import build_pdf  # noqa: E402
+    from itinerary_pdf import VENMO_URL, build_pdf  # noqa: E402
 except ImportError as exc:
     raise SystemExit(
         f"Missing dependency ({exc}). Run inside the project venv:\n"
@@ -539,6 +539,9 @@ Attachment: {pdf_name}
 Hi {first},
 
 It was a pleasure putting together your custom travel plan and hotel/booking options for {dest}{dates}. If anything needs a tweak before you book, just reply directly to this email.
+
+If you found the plan useful, an optional tip via Venmo is always appreciated (never required): {VENMO_URL}
+The PDF includes a scannable QR code for the same link.
 
 Warmly,
 Bhattacharya – Custom Travel Itineraries

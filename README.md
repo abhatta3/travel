@@ -67,7 +67,7 @@ published, and enough to reproduce that client's PDF exactly:
 | `itinerary.json` | Structured itinerary content — AI-drafted, then hand-edited by you |
 | `images/` | Openly licensed photos fetched from Wikimedia Commons |
 | `<slug>.pdf` | Finished PDF, including the optional Venmo tip block with QR code |
-| `reply.txt` | Draft reply email from the reusable `write_reply` template — review, then send yourself |
+| `reply.txt` | Draft reply email from the reusable `write_reply` template (includes the Venmo tip link) — review, then send yourself |
 
 ### One-time setup
 
