@@ -197,8 +197,8 @@ def draw_cover(canvas, doc, data, images_dir: Path, sample: bool):
     canvas.setFont("Georgia-Bold", 11)
     canvas.drawString(54, 82, "Bhattacharya – Custom Travel Itineraries")
     canvas.setFillColor(INK_FAINT)
-    canvas.setFont("Helvetica", 7.8)
-    canvas.drawString(54, 66, "Prepared with AI assistance  ·  Reviewed by a human travel planner")
+    canvas.setFont("Georgia-Italic", 7.8)
+    canvas.drawString(54, 66, "AI-assisted draft  ·  Reviewed by a human travel planner")
     canvas.drawRightString(width - 54, 82, data.get("email", "mmt@bhattacharyatravel.com"))
     canvas.drawRightString(width - 54, 66, right_note)
     canvas.restoreState()
@@ -223,7 +223,9 @@ def draw_body(canvas, doc, data, sample: bool):
     canvas.setFillColor(INK_FAINT)
     canvas.setFont("Helvetica", 7.6)
     canvas.drawString(54, 29, data.get("email", "mmt@bhattacharyatravel.com"))
+    canvas.setFont("Georgia-Italic", 7.8)
     canvas.drawCentredString(width / 2, 29, "AI-assisted draft  ·  human-reviewed")
+    canvas.setFont("Helvetica", 7.6)
     canvas.drawRightString(width - 54, 29, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -541,7 +543,7 @@ def build_pdf(data, out_dir, images_dir, sample=False):
 
     story.append(Spacer(1, 12))
     made = Table([[Paragraph(
-        "<b>How this document was made.</b> Drafted with AI assistance from the request "
+        "<b>How this document was made.</b> Drafted with <font name=\"Georgia-Bold\">AI</font> assistance from the request "
         "brief, then reviewed line by line by a human travel planner with firsthand travel "
         "experience. Prices and opening hours are planning estimates; confirm them before "
         "booking.",

@@ -291,7 +291,8 @@ def build_prompt(fields: dict, slug: str) -> str:
         "Rules:",
         "- slug must be: " + slug,
         "- facts must be exactly 6 pairs, in the order shown. Duration must match the travel dates.",
-        "- One days[] entry per calendar day of the trip. Honour the stated pace, traveller group, "
+        "- One days[] entry per calendar day of the trip. Days must be in chronological order "
+        "and numbered '01', '02', '03' ... sequentially. Honour the stated pace, traveller group, "
         "children's ages, interests, budget band and every note the client wrote (including transport "
         "preferences such as public transport, and specific wishes such as a camel ride).",
         "- ROUTE FIDELITY: preserve the client's stop order and start/end points exactly as listed. "
@@ -302,6 +303,9 @@ def build_prompt(fields: dict, slug: str) -> str:
         "line items must sum inside the facts Budget band — check your arithmetic before answering.",
         "- Budget amounts are planning estimates in whole USD, total inside the client's stated band "
         "when a band is given. Excludes international flights unless the client asked otherwise.",
+        "- VEGETARIAN ACCURACY: never label a seafood, meat or meat-broth dish as vegetarian. "
+        "For example, risotto al nero di seppia is squid-ink seafood risotto, not vegetarian; "
+        "use a genuinely vegetarian dish such as risi e bisi, pasta e fagioli or vegetable cicchetti instead.",
         "- HOTELS BY BUDGET: derive a nightly hotel allowance from the budget band (roughly 35-45% of "
         "the total budget divided by nights, adjusted for party size and season). In assumptions, name "
         "one primary neighbourhood to stay in plus one backup, the hotel tier/room type that fits that "
@@ -348,7 +352,41 @@ def build_prompt(fields: dict, slug: str) -> str:
             "Verified weekdays for these travel dates (use exactly these for opening-day checks):",
             "; ".join(weekdays) + ".",
         ]
+    guests = party_size(fields)
+    if guests:
+        lines += [
+            "",
+            f"PARTY SIZE: {guests} travellers. Use exactly {guests} in every Google Hotels link label "
+            f"and URL (e.g. 'party of {guests}' and '...{guests}+travellers'). Never invent a different party size.",
+        ]
     return "\n".join(lines)
+
+
+def party_size(fields: dict) -> int:
+    """Infer the number of travellers from the brief for booking links."""
+    text = (fields.get("travellers") or "").lower()
+    ages = (fields.get("traveller_ages") or "").lower()
+    if "just me" in text or "solo" in text:
+        return 1
+    if "two adults" in text or "couple" in text:
+        return 2
+    if "family" in text:
+        # Two adults + two children is the standard family brief; mixed-age
+        # notes (3–18 years) still point to a family of four.
+        return 4
+    if "3–4" in text or "3-4" in text:
+        return 4
+    if "5 or more" in text:
+        return 5
+    if "multigenerational" in text:
+        return 6
+    m = re.search(r"(\d+)\s*(?:adults|people|travell?ers|guests)", text)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"(\d+)\s*[–-]\s*(\d+)\s*years", ages)
+    if m:
+        return 4
+    return 0
 
 
 def weekday_map(fields: dict) -> list[str]:
@@ -430,6 +468,18 @@ def validate_itinerary(data: dict, images_dir: Path, fields: dict | None = None)
             warnings.append(f"budget line items sum to ${total:,}, outside the facts band ({band_text})")
         elif "under" in band_text.lower() and total > band_nums[0]:
             warnings.append(f"budget line items sum to ${total:,}, above the facts band ({band_text})")
+
+    # Catch hotel links prefilled with a party size that differs from the brief.
+    guests = party_size(fields or {})
+    if guests and booking.get("hotels"):
+        for label, url in booking["hotels"]:
+            m = re.search(r"(\d+)\s*\+?\s*travell?ers|\bparty of\s*(\d+)", f"{label} {url}", flags=re.I)
+            if m:
+                stated = int(m.group(1) or m.group(2))
+                if stated != guests:
+                    warnings.append(
+                        f"hotel link says party of {stated}, but the brief implies {guests} travellers"
+                    )
 
     food_minded = bool(fields) and (
         "food" in (fields.get("interests") or "").lower()
@@ -606,6 +656,11 @@ def main() -> int:
         print("No itinerary.json yet. Hand-write one in that folder (see tools/build_samples.py "
               "for the shape), then rerun with --no-ai.", file=sys.stderr)
         return 1
+
+    # Day labels always follow chronological list order.
+    for i, day in enumerate(data.get("days", []), 1):
+        day["n"] = f"{i:02d}"
+    itinerary_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
     folder.joinpath("images").mkdir(exist_ok=True)
     if not args.skip_images:
