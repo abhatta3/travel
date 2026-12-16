@@ -197,8 +197,8 @@ def draw_cover(canvas, doc, data, images_dir: Path, sample: bool):
     canvas.setFont("Georgia-Bold", 11)
     canvas.drawString(54, 82, "Bhattacharya – Custom Travel Itineraries")
     canvas.setFillColor(INK_FAINT)
-    canvas.setFont("Georgia-Italic", 7.8)
-    canvas.drawString(54, 66, "AI-assisted draft  ·  Reviewed by a human travel planner")
+    canvas.setFont("Helvetica-Bold", 7.2)
+    canvas.drawString(54, 66, "AI-ASSISTED DRAFT  ·  REVIEWED BY A HUMAN TRAVEL PLANNER")
     canvas.drawRightString(width - 54, 82, data.get("email", "mmt@bhattacharyatravel.com"))
     canvas.drawRightString(width - 54, 66, right_note)
     canvas.restoreState()
@@ -223,8 +223,8 @@ def draw_body(canvas, doc, data, sample: bool):
     canvas.setFillColor(INK_FAINT)
     canvas.setFont("Helvetica", 7.6)
     canvas.drawString(54, 29, data.get("email", "mmt@bhattacharyatravel.com"))
-    canvas.setFont("Georgia-Italic", 7.8)
-    canvas.drawCentredString(width / 2, 29, "AI-assisted draft  ·  human-reviewed")
+    canvas.setFont("Helvetica-Bold", 7.2)
+    canvas.drawCentredString(width / 2, 29, "AI-ASSISTED DRAFT  ·  HUMAN-REVIEWED")
     canvas.setFont("Helvetica", 7.6)
     canvas.drawRightString(width - 54, 29, f"Page {doc.page}")
     canvas.restoreState()
@@ -359,9 +359,7 @@ def build_pdf(data, out_dir, images_dir, sample=False):
             Paragraph(escape(caption), styles["caption"]),
         ])
     if len(img_cells) == 2:
-        img_table = Table([[img_cells[0][0], img_cells[1][0]],
-                           [img_cells[0][1], img_cells[1][1]]],
-                          colWidths=[252, 252])
+        img_table = Table([[img_cells[0], img_cells[1]]], colWidths=[252, 252])
         img_table.setStyle(TableStyle([
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 0),
@@ -439,12 +437,13 @@ def build_pdf(data, out_dir, images_dir, sample=False):
                 iw, ih = ImageReader(str(img_path)).getSize()
                 w = 246
                 h = w * ih / iw
-                cells.append([Image(str(img_path), width=w, height=h),
-                               Paragraph(escape(caption), styles["caption"])])
+                cells.append([
+                    Image(str(img_path), width=w, height=h),
+                    Paragraph(escape(caption), styles["caption"]),
+                ])
             if len(cells) == 1:
                 cells.append([Spacer(1, 1), Paragraph("", styles["caption"])])
-            rows.append([cells[0][0], cells[1][0]])
-            rows.append([cells[0][1], cells[1][1]])
+            rows.append([cells[0], cells[1]])
         visual = Table(rows, colWidths=[252, 252])
         visual.setStyle(TableStyle([
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
