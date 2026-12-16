@@ -535,6 +535,11 @@ Prices and opening hours are planning estimates, so please confirm them before b
 
 One revision round is included — just reply with anything you would like changed.
 
+If this plan made your trip easier, an optional tip via Venmo is always
+appreciated (never required): {VENMO_URL}
+The PDF includes a scannable QR code for the same link, and our tips page is
+https://bhattacharyatravel.com/tips.html.
+
 Safe travels,
 Bhattacharya – Custom Travel Itineraries
 mmt@bhattacharyatravel.com

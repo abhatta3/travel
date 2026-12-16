@@ -43,6 +43,12 @@ pdfmetrics.registerFont(TTFont("Georgia", str(FONT_DIR / "Georgia.ttf")))
 pdfmetrics.registerFont(TTFont("Georgia-Bold", str(FONT_DIR / "Georgia Bold.ttf")))
 pdfmetrics.registerFont(TTFont("Georgia-Italic", str(FONT_DIR / "Georgia Italic.ttf")))
 
+VENMO_URL = (
+    "https://venmo.com/code?user_id=4754314761340858405"
+    "&created=1797526530.517099&printed=1"
+)
+VENMO_QR = Path(__file__).resolve().parent.parent / "assets" / "img" / "qr-venmo-first.png"
+
 
 def usd(value: int) -> str:
     return f"${value:,}"
@@ -224,6 +230,58 @@ def draw_body(canvas, doc, data, sample: bool):
 
 def add_pdf_paragraph(story, text, style, bullet=False):
     story.append(Paragraph(escape(text), style, bulletText="•" if bullet else None))
+
+
+def add_tip_invitation(story, styles):
+    """Closing, optional Venmo tip invitation with a scannable QR code.
+
+    Client itineraries only — public sample documents stay sales collateral.
+    """
+    story.append(Paragraph("SUPPORT THIS WORK", styles["kicker"]))
+    story.append(Paragraph("If this plan helped, you can leave a tip", styles["h2"]))
+    body = [
+        Paragraph(
+            "Custom itinerary planning is promotional free during launch. If this "
+            "document made your trip easier, an optional tip via Venmo supports "
+            "ongoing destination research and planning tools. It is never required, "
+            "and nothing about your itinerary depends on it.",
+            styles["body"],
+        ),
+        Spacer(1, 4),
+        Paragraph(
+            f'<a href="{escape(VENMO_URL)}" color="#a8441f"><b>Tip via Venmo — '
+            "Bhattacharya – Custom Travel Itineraries</b></a>",
+            styles["body_dark"],
+        ),
+    ]
+    if VENMO_QR.exists():
+        iw, ih = ImageReader(str(VENMO_QR)).getSize()
+        qr_w = 96
+        qr_h = qr_w * ih / iw
+        qr_cell = [
+            Image(str(VENMO_QR), width=qr_w, height=qr_h),
+            Paragraph("Scan with your phone camera", styles["caption"]),
+        ]
+        content = Table([[body, qr_cell]], colWidths=[362, 132])
+        content.setStyle(TableStyle([
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 0),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 0),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+        ]))
+    else:
+        content = body
+    box = Table([[content]], colWidths=[504])
+    box.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), PAPER_DEEP),
+        ("BOX", (0, 0), (-1, -1), 0.5, LINE),
+        ("LEFTPADDING", (0, 0), (-1, -1), 10),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+        ("TOPPADDING", (0, 0), (-1, -1), 9),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
+    ]))
+    story.append(box)
 
 
 def build_pdf(data, out_dir, images_dir, sample=False):
@@ -498,6 +556,9 @@ def build_pdf(data, out_dir, images_dir, sample=False):
         ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
     ]))
     story.append(made)
+    if not sample:
+        story.append(Spacer(1, 12))
+        add_tip_invitation(story, styles)
 
     doc.build(story)
     print(f"wrote {path} ({path.stat().st_size // 1024} KB)")
