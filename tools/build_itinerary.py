@@ -59,22 +59,89 @@ DEFAULT_MODEL = "opencode/flint-v1.1-free"
 LABELS = {
     "name": r"Name",
     "email": r"Email",
-    "destination": r"Destination\(s\)|Destination",
+    "destination": r"Destination\(s\)|Destination|Where do you want to go",
     "travel_start": r"Travel start",
     "travel_end": r"Travel end",
-    "travellers": r"Travellers|Travelers",
-    "traveller_ages": r"Children's ages|Traveller ages",
+    "travellers": r"Travellers|Travelers|Who is coming",
+    "traveller_ages": r"Children's age|Traveller ages",
     "pace": r"Pace",
     "budget": r"Budget \(USD\)|Budget",
     "interests": r"Interests",
     "must_see": r"Must-see|Must see|Definitely include",
     "dietary": r"Dietary preferences|Food preferences|Dietary",
     "avoid": r"Anything to avoid|Avoid|Limitations",
+    "notes": r"The details that matter|A little more|Anything else",
+}
+
+# Question text (normalised) -> field key, for Google-Form Responses copies
+# and Sheet header rows, where headers don't always match LABELS exactly.
+QUESTION_KEYS = {
+    "your name": "name",
+    "name": "name",
+    "email": "email",
+    "email address": "email",
+    "where do you want to go": "destination",
+    "destination(s)": "destination",
+    "destination": "destination",
+    "who is coming": "travellers",
+    "travellers": "travellers",
+    "travelers": "travellers",
+    "children's age range": "traveller_ages",
+    "children's ages": "traveller_ages",
+    "travel start date": "travel_start",
+    "travel start": "travel_start",
+    "travel end date / return": "travel_end",
+    "travel end date": "travel_end",
+    "travel end": "travel_end",
+    "preferred pace": "pace",
+    "pace": "pace",
+    "interests": "interests",
+    "must-see — definitely include": "must_see",
+    "must-see": "must_see",
+    "must see": "must_see",
+    "food preferences": "dietary",
+    "dietary preferences": "dietary",
+    "dietary": "dietary",
+    "anything to avoid": "avoid",
+    "the details that matter": "notes",
 }
 
 
+def _norm_question(text: str) -> str:
+    return re.sub(r"\s+", " ", text.strip().lower().rstrip(":?").strip())
+
+
+def _key_for_header(header: str) -> str | None:
+    norm = _norm_question(header)
+    if norm.startswith("budget"):
+        return "budget"
+    if norm in QUESTION_KEYS:
+        return QUESTION_KEYS[norm]
+    for key, label in LABELS.items():
+        if re.search(label, header, flags=re.IGNORECASE):
+            return key
+    return None
+
+
+def _normalise_date(value: str) -> str:
+    value = value.strip()
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%d/%m/%Y"):
+        try:
+            from datetime import datetime
+
+            return datetime.strptime(value, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return value
+
+
 def parse_request(text: str) -> dict:
-    """Pull the labelled fields out of a form-generated request email."""
+    """Pull the trip fields out of a request in any common format.
+
+    Handles: (1) website-form emails ("Label: value" lines), (2) copied
+    Google Sheet rows (header row + data row, tab-separated), and
+    (3) Google Form Responses-tab copies (question line, answer line, ...).
+    """
     # Forwarded emails often quote each line with a leading "> ".
     text = re.sub(r"^>\s?", "", text, flags=re.MULTILINE)
     fields: dict[str, str] = {}
@@ -82,18 +149,56 @@ def parse_request(text: str) -> dict:
         m = re.search(rf"^(?:{label}):\s*(.+)$", text, flags=re.MULTILINE)
         fields[key] = m.group(1).strip() if m else ""
 
-    notes = ""
+    # "A little more:" free-text block (website form) takes precedence for notes.
     m = re.search(
         r"A little more:\s*\n(.*?)(?:\nSent from the request form|\Z)",
         text,
         flags=re.DOTALL,
     )
-    if m:
-        notes = m.group(1).strip()
+    if m and m.group(1).strip():
+        fields["notes"] = m.group(1).strip()
 
-    fields["notes"] = notes
+    if not fields.get("destination"):
+        fields.update(_parse_tabular(text))
+    if not fields.get("destination"):
+        fields.update(_parse_question_answers(text))
+
+    for key in ("travel_start", "travel_end"):
+        if fields.get(key):
+            fields[key] = _normalise_date(fields[key])
+
     fields["raw"] = text.strip()
     return fields
+
+
+def _parse_tabular(text: str) -> dict:
+    """Parse a copied Sheet block: header row + one data row (tab-separated)."""
+    lines = [line for line in text.splitlines() if line.strip()]
+    if len(lines) < 2 or lines[0].count("\t") < 3:
+        return {}
+    headers = lines[0].split("\t")
+    values = lines[1].split("\t")
+    out: dict[str, str] = {}
+    for header, value in zip(headers, values):
+        key = _key_for_header(header)
+        if key and value.strip():
+            out[key] = value.strip()
+    return out
+
+
+def _parse_question_answers(text: str) -> dict:
+    """Parse alternating question/answer lines (Responses-tab copy)."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    out: dict[str, str] = {}
+    i = 0
+    while i < len(lines) - 1:
+        key = QUESTION_KEYS.get(_norm_question(lines[i]))
+        if key:
+            out[key] = lines[i + 1]
+            i += 2
+        else:
+            i += 1
+    return out
 
 
 def slugify_destination(destination: str, start: str) -> str:
