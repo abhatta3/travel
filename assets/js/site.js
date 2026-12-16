@@ -154,7 +154,7 @@
       "Destination(s): " + get("destination"),
       "Travel start: " + (get("travel_start") || "—"),
       "Travel end: " + (get("travel_end") || "—"),
-      "Travellers: " + get("travellers"),
+      "Travelers: " + get("travellers"),
       "Children's ages: " + (get("traveller_ages") || "—"),
       "Pace: " + get("pace"),
       "Budget (USD): " + get("budget"),
