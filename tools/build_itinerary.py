@@ -321,6 +321,12 @@ def build_prompt(fields: dict, slug: str) -> str:
         "well-known places to try them, and add a 'Specialties to try' set of bullets to notes. If the "
         "client's notes state dietary restrictions (vegetarian, vegan, halal, allergies), honour them "
         "strictly and only name compliant specialties.",
+        "- PUBLIC HOLIDAY CLOSURES: check national and religious public holidays on each exact date, not "
+        "only weekly closing days. Italy: 25 and 26 December, 1 and 6 January, Easter Monday, 25 April, "
+        "1 May, 2 June, 15 August, 1 November, 8 December. Vatican Museums: closed 25 and 26 December, "
+        "1 and 6 January and most Sundays — open free on the last Sunday of the month, 09:00–14:00 "
+        "(last entry about 12:30). US: 25 December, 1 January, Thanksgiving, 4 July, Labor Day. "
+        "Never schedule a closed museum or attraction; when the only open day is a free or crowded day, say so honestly.",
         "- MUSEUMS & ATTRACTIONS OPENING DAYS: work out the weekday of every travel date. Check regular "
         "weekly closing days for every museum/attraction in the plan (many close Mondays, some "
         "Tuesdays) plus major holiday closures, and NEVER schedule a sight on its closed day — move it "
