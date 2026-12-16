@@ -41,7 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
-    from itinerary_pdf import VENMO_URL, build_pdf  # noqa: E402
+    from itinerary_pdf import build_pdf  # noqa: E402
 except ImportError as exc:
     raise SystemExit(
         f"Missing dependency ({exc}). Run inside the project venv:\n"
@@ -511,36 +511,36 @@ def optimize_images(images_dir: Path, max_px: int = 1400, quality: int = 82) -> 
     print("Optimized images.")
 
 
+def _friendly_date(value: str) -> str:
+    try:
+        d = date.fromisoformat(value)
+    except ValueError:
+        return value
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+
 def write_reply(folder: Path, fields: dict, data: dict, pdf_name: str) -> Path:
     name = fields.get("name", "there").strip()
     first = name.split()[0] if name else "there"
     # Use the itinerary title, not the raw request text (which may contain
     # typos or a long multi-stop list).
     dest = data.get("title") or fields.get("destination", "your trip")
-    total = sum(int(a) for _l, a in data.get("budget", []) if isinstance(a, (int, float)))
+    start = fields.get("travel_start", "")
+    end = fields.get("travel_end", "")
     dates = ""
-    if fields.get("travel_start"):
-        dates = f" ({fields['travel_start']} to {fields.get('travel_end', '—')})"
+    if start and end:
+        dates = f" ({_friendly_date(start)} – {_friendly_date(end)})"
+    elif start:
+        dates = f" ({_friendly_date(start)})"
     body = f"""To: {fields.get('email', '')}
-Subject: Your {dest} itinerary — Bhattacharya – Custom Travel Itineraries
+Subject: Your custom itinerary + quick feedback note
 Attachment: {pdf_name}
 
-Hello {first},
+Hi {first},
 
-Attached is your custom itinerary for {dest}{dates}.
+It was a pleasure putting together your custom travel plan and hotel/booking options for {dest}{dates}. If anything needs a tweak before you book, just reply directly to this email.
 
-Inside you will find a day-by-day plan, transit notes, what to book first, and a
-USD budget estimate (total ${total:,}; the budget page lists what is included).
-Prices and opening hours are planning estimates, so please confirm them before booking.
-
-One revision round is included — just reply with anything you would like changed.
-
-If this plan made your trip easier, an optional tip via Venmo is always
-appreciated (never required): {VENMO_URL}
-The PDF includes a scannable QR code for the same link, and our tips page is
-https://bhattacharyatravel.com/tips.html.
-
-Safe travels,
+Warmly,
 Bhattacharya – Custom Travel Itineraries
 mmt@bhattacharyatravel.com
 """
