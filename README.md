@@ -35,8 +35,8 @@ The public site is intentionally lightweight, static, and dependency-free:
 - `404.html` — Custom error page matching the design language.
 - `samples/` — Publicly downloadable sample deliverables:
   - `new-york-six-days.pdf` (US family week example)
-  - `paris-swiss-alps-dublin-9-nights.pdf` (multi-city international family example)
-  - `dubai-six-days.pdf` (family with young child, public-transport-first example)
+  - `paris-swiss-alps-dublin-11-nights.pdf` (multi-city international family example, including Mt Titlis and Zermatt/Gornergrat)
+  - `dubai-six-days.pdf` (family with young child, public-transport-first example, with a kunafa stop at Feras Sweets)
 - `assets/` — CSS and vanilla JavaScript.
 - `tools/` — Python scripts to generate sample documents and private client itineraries.
 

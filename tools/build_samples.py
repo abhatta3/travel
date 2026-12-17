@@ -271,47 +271,48 @@ NYC = {
 }
 
 EUROPE = {
-    "slug": "paris-swiss-alps-dublin-9-nights",
+    "slug": "paris-swiss-alps-dublin-11-nights",
     "kicker": "Sample itinerary  ·  France  ·  Switzerland  ·  Ireland",
     "title": "Paris, the Swiss Alps & Dublin",
-    "subtitle": "Nine nights from Los Angeles, with three bases and one big loop",
+    "subtitle": "Eleven nights from Los Angeles, with three bases and one big loop",
     "prepared_for": "The Sample Family (illustrative)",
     "facts": [
         ("Route", "LAX → CDG → ZRH → DUB → LAX"),
-        ("Duration", "9 nights / 10 days"),
+        ("Duration", "11 nights / 12 days"),
         ("Season", "Peak summer"),
         ("Party", "Family of four"),
-        ("Pace", "Balanced, 3 day trips"),
-        ("Budget", "$11,850 including airfare"),
+        ("Pace", "Balanced, 5 day trips"),
+        ("Budget", "$13,200 including airfare"),
     ],
     "request": {
         "name": "The Sample Family (illustrative)",
         "email": "sample@example.com",
         "destination": "Paris, the Swiss Alps and Dublin",
         "travel_start": "2027-07-10",
-        "travel_end": "2027-07-19",
+        "travel_end": "2027-07-21",
         "travellers": "Family of four",
         "traveller_ages": "2 adults, 2 children (ages 12 and 15)",
-        "pace": "Balanced — three day trips",
-        "budget": "$10,000–$13,000 including airfare",
+        "pace": "Balanced — five Swiss day trips",
+        "budget": "$12,000–$15,000 including airfare",
         "interests": "Art and museums, History and architecture, Nature and hiking, Scenic rail",
-        "must_see": "Eiffel Tower, Louvre, Versailles, the Swiss Alps by rail, Book of Kells",
+        "must_see": "Eiffel Tower, Louvre, Versailles, Mt Titlis (Top of the Mountain), Zermatt Gornergrat for the Matterhorn, Book of Kells",
         "dietary": "No restrictions",
         "avoid": "One-night stops and too many hotel changes",
-        "notes": "First visit to Paris and Switzerland. Prefer three bases with day trips, scenic trains, and a mix of museums and outdoors.",
+        "notes": "First visit to Paris and Switzerland. Prefer three bases with day trips, scenic trains, boulangeries in Paris, and a mix of museums and outdoors.",
     },
     "intro": (
         "A worked example of a multi-city family itinerary built around three very different "
-        "landscapes: Paris on foot, the Swiss Alps by rail, and Dublin at an easy pace. The "
-        "routing is deliberately linear — Los Angeles to Paris, a short hop to Zurich, a short "
-        "hop to Dublin, then home — so no day is wasted doubling back."
+        "landscapes: Paris on foot (with a boulangerie stop built into the days), the Swiss Alps "
+        "by rail — including Mt Titlis and the Matterhorn from Gornergrat — and Dublin at an easy "
+        "pace. The routing is deliberately linear: Los Angeles to Paris, a short hop to Zurich, "
+        "a short hop to Dublin, then home, so no day is wasted doubling back."
     ),
     "assumptions": [
         "Peak summer travel, when both airfare and hotel rates are at their highest.",
-        "Average $200 per night for accommodation: 9 nights = $1,800.",
+        "Average $200 per night for accommodation: 11 nights = $2,200.",
         "A/C family rooms or suites with a kitchen, sleeping four, near each city centre.",
         "Paris metro day pass that includes the Versailles RER trip.",
-        "Swiss Family Pass for trains, boats and mountain railways.",
+        "Swiss Family Pass for trains, boats and mountain railways; Titlis and Gornergrat cableways are discounted, not fully covered.",
         "Three meals a day for four, with one restaurant meal and two simpler meals most days.",
         "Economy airfare for four, booked 4–6 months ahead.",
     ],
@@ -341,12 +342,14 @@ EUROPE = {
             "title": "Paris: the classic axis",
             "base": "Paris",
             "body": (
-                "Eiffel Tower timed entry in the morning, then a Seine walk to the Tuileries. "
-                "Afternoon: Louvre highlights, Place de la Concorde and the Champs-Élysées. "
-                "Sunset at the Arc de Triomphe; Montmartre is the alternative if the family wants "
-                "a neighbourhood instead."
+                "Start at a neighbourhood boulangerie for breakfast — croissants, pain au chocolat "
+                "and a baguette — then head to the Eiffel Tower timed entry in the morning and walk "
+                "along the Seine to the Tuileries. Afternoon: Louvre highlights, Place de la "
+                "Concorde and the Champs-Élysées. Sunset at the Arc de Triomphe; Montmartre is the "
+                "alternative if the family wants a neighbourhood instead."
             ),
             "plan": [
+                "Breakfast: a local boulangerie for croissants, pain au chocolat and a baguette to share.",
                 "Eiffel Tower: book the summit or second floor 60 days ahead; allow 2 hours.",
                 "Louvre: pick three highlights; do not attempt the whole museum.",
                 "Walk: Tuileries → Concorde → Champs-Élysées → Arc de Triomphe.",
@@ -354,7 +357,8 @@ EUROPE = {
             ],
             "tip": (
                 "The Louvre is closed on some weekdays and busiest mid-morning. Check the current "
-                "schedule and book the first slot."
+                "schedule and book the first slot. For the best boulangerie pick, go early in the "
+                "morning or around 5pm when the next batch comes out of the oven."
             ),
         },
         {
@@ -414,12 +418,58 @@ EUROPE = {
                 "Return: via Arth-Goldau; dinner in Zurich.",
             ],
             "tip": (
-                "This is the gentlest of the three mountain days and a good first Alpine outing. "
+                "This is the gentlest of the Alpine days and a good first outing. "
                 "Check the summit webcam before leaving Zurich."
             ),
         },
         {
             "n": "06",
+            "title": "Day trip: Mt Titlis — Top of the Mountain",
+            "base": "Zurich",
+            "body": (
+                "Early train to Lucerne and on to Engelberg, then the cable car climbs to Mt Titlis "
+                "(3,020 m) for the Top of the Mountain day: snow, the Titlis Cliff Walk and the "
+                "rotating Rotair gondola. Ride the Ice Flyer or visit the Glacier Cave if the "
+                "weather is clear, then head back down through Lucerne for an early dinner before "
+                "returning to Zurich."
+            ),
+            "plan": [
+                "Train: Zurich–Lucerne (45 min), then Lucerne–Engelberg (45 min) and the cable car to Klein Titlis (about 30–40 min).",
+                "At the top: Titlis Cliff Walk, Ice Flyer chairlift and Glacier Cave; bring warm layers and sunglasses.",
+                "Tickets: book online and check the summit webcam before leaving Zurich; the Swiss Travel Pass discounts the cableway rather than covering it in full.",
+                "Return: descend to Engelberg and Lucerne; dinner in Lucerne or back in Zurich.",
+            ],
+            "tip": (
+                "At 3,020 m the air is thinner and the weather changes fast — check the Titlis "
+                "webcam before buying tickets. The Rotair gondola rotates as it climbs, so everyone "
+                "gets a mountain view."
+            ),
+        },
+        {
+            "n": "07",
+            "title": "Day trip: Zermatt and Gornergrat for the Matterhorn",
+            "base": "Zurich",
+            "body": (
+                "This is the longest day, and the one everyone remembers: train from Zurich to "
+                "Zermatt, then the Gornergrat Bahn cogwheel railway climbs above the village to "
+                "Gornergrat (3,089 m) for the classic Matterhorn view. Take the earliest practical "
+                "departure, spend the middle of the day on the mountain, and walk one stop down if "
+                "the family wants a short trail."
+            ),
+            "plan": [
+                "Train: Zurich–Zermatt via Visp, about 3h 15m each way; leave on the first train and pack breakfast and snacks.",
+                "Gornergrat Bahn: cogwheel train from Zermatt to Gornergrat, 33 minutes; watch the Matterhorn come into view.",
+                "On the mountain: viewpoint, easy walk toward Rotenboden or Riffelberg if time and energy allow.",
+                "Tickets: buy Gornergrat Bahn online; the Swiss Travel Pass gives a discount rather than full cover. Return to Zurich in the evening.",
+            ],
+            "tip": (
+                "Zermatt is a full-day outing from Zurich. Put it on the clearest forecast day and "
+                "keep the evening after it free. The mountain railway is weather-dependent; if the "
+                "Matterhorn is in cloud, swap it with the Rhine Falls day."
+            ),
+        },
+        {
+            "n": "08",
             "title": "Day trip: Interlaken and Lauterbrunnen",
             "base": "Zurich",
             "body": (
@@ -439,7 +489,7 @@ EUROPE = {
             ),
         },
         {
-            "n": "07",
+            "n": "09",
             "title": "Day trip: Rhine Falls and Stein am Rhein",
             "base": "Zurich",
             "body": (
@@ -459,7 +509,7 @@ EUROPE = {
             ),
         },
         {
-            "n": "08",
+            "n": "10",
             "title": "Zurich → Dublin",
             "base": "Dublin",
             "body": (
@@ -479,7 +529,7 @@ EUROPE = {
             ),
         },
         {
-            "n": "09",
+            "n": "11",
             "title": "Dublin: history, coast and music",
             "base": "Dublin",
             "body": (
@@ -499,7 +549,7 @@ EUROPE = {
             ),
         },
         {
-            "n": "10",
+            "n": "12",
             "title": "Dublin → Los Angeles",
             "base": "In transit",
             "body": (
@@ -527,12 +577,12 @@ EUROPE = {
         ("alps.jpg", "The Swiss Alps, between mountain railway stops."),
     ],
     "budget": [
-        ("Accommodation, 9 nights at avg $200", 1800),
+        ("Accommodation, 11 nights at avg $200", 2200),
         ("Airfare for four (LAX–CDG, CDG–ZRH, ZRH–DUB, DUB–LAX)", 6200),
-        ("Trains, metro passes, Swiss Family Pass, transfers", 950),
-        ("Food and groceries for four", 1600),
-        ("Attractions and excursions", 900),
-        ("Buffer and incidentals", 400),
+        ("Trains, metro passes, Swiss Family Pass, Titlis and Gornergrat tickets, transfers", 1350),
+        ("Food and groceries for four", 1900),
+        ("Attractions and excursions", 1050),
+        ("Buffer and incidentals", 500),
     ],
     "budget_note": (
         "Peak-summer airfare is the biggest variable. Booking 4–6 months ahead and being flexible "
@@ -541,37 +591,40 @@ EUROPE = {
     "book": [
         "International flights and intra-Europe hops (4–6 months ahead).",
         "Paris: Eiffel Tower summit, Louvre timed entry, Versailles palace and gardens.",
-        "Zurich: Swiss Family Pass; no seat reservations needed on most regional trains.",
+        "Switzerland: Swiss Family Pass, then book Mt Titlis and Gornergrat tickets a few days ahead; both are weather-dependent.",
         "Dublin: Book of Kells and Kilmainham Gaol.",
         "Family rooms or suites with A/C and a kitchen (especially Paris and Zurich in summer).",
     ],
     "route_logic": [
         "Los Angeles to Paris first: take the longest flight while everyone is fresh, then recover in one place for three nights.",
         "Paris to Zurich by air: 1h 15m instead of a six-hour rail day with bags and children.",
+        "Zurich gets six nights and five full Swiss days — Lucerne/Rigi, Mt Titlis, Zermatt/Gornergrat, Interlaken/Lauterbrunnen and Rhine Falls — without changing hotels.",
         "Zurich to Dublin by air: 2h 15m, then a short ride home from Los Angeles.",
         "No city is visited twice. Every transfer moves the trip forward, and the final flight is the only long one.",
     ],
     "notes": [
-        "Specialties to try — Paris: croissants and crêpes (vegetarian), duck confit and steak frites (non-vegetarian). Switzerland: cheese fondue and rösti (vegetarian), bratwurst with rösti (non-vegetarian). Dublin: Irish stew and smoked salmon (non-vegetarian), vegetarian potato dishes and soda bread.",
+        "Specialties to try — Paris: croissants and baguettes from a boulangerie, crêpes (vegetarian), duck confit and steak frites (non-vegetarian). Switzerland: cheese fondue and rösti (vegetarian), bratwurst with rösti (non-vegetarian). Dublin: Irish stew and smoked salmon (non-vegetarian), vegetarian potato dishes and soda bread.",
+        "Paris boulangeries: buy breakfast fresh each morning — croissants, pain au chocolat and a baguette — and look for the 'Boulangerie Artisanale' sign; the best batches go early and again around 5pm.",
         "Museum days: the Louvre is closed on Tuesdays and Versailles is closed on Mondays — check the weekday of your own dates and swap sights rather than arriving at a closed door. The Eiffel Tower and the Book of Kells are open daily; Kilmainham Gaol sells timed slots weeks ahead at this budget.",
+        "Swiss summits: Mt Titlis and Gornergrat are both weather-dependent. Check the summit webcams the night before and again at breakfast, and swap mountain days rather than riding up into cloud.",
         "Luggage: one carry-on each plus one shared checked bag keeps the three-city move manageable.",
         "Heat: Paris and Zurich can both reach the 90s°F in summer. Book A/C explicitly; it is not universal in Europe.",
-        "Swiss Family Pass: covers children under 16 travelling with parents on most trains, boats and mountain railways; check current inclusions.",
-        "Food budget: breakfast at the apartment, a picnic lunch and one restaurant meal a day is realistic at this budget.",
-        "Pacing: three full-day excursions in four Zurich nights is the maximum we would recommend for a family. If the weather turns, swap the order rather than cramming.",
+        "Swiss Family Pass: covers children under 16 travelling with parents on most trains, boats and mountain railways; Titlis and Gornergrat are discounted, not fully covered — check current inclusions.",
+        "Food budget: breakfast at the apartment or a boulangerie, a picnic lunch and one restaurant meal a day is realistic at this budget.",
+        "Pacing: five full-day Swiss excursions in six nights is ambitious. Keep the evening after Zermatt free, and use the Rhine Falls day as the easy recovery day if energy runs low.",
     ],
     "booking": {
         "hotels": [
             ("Google Hotels — Paris (3 nights)",
              "https://www.google.com/travel/search?q=Paris+hotels+July+10-13+4+guests"),
-            ("Google Hotels — Zurich (4 nights)",
-             "https://www.google.com/travel/search?q=Zurich+hotels+July+13-17+4+guests"),
+            ("Google Hotels — Zurich (6 nights)",
+             "https://www.google.com/travel/search?q=Zurich+hotels+July+13-19+4+guests"),
             ("Google Hotels — Dublin (2 nights)",
-             "https://www.google.com/travel/search?q=Dublin+hotels+July+17-19+4+guests"),
+             "https://www.google.com/travel/search?q=Dublin+hotels+July+19-21+4+guests"),
         ],
         "flights": [
             ("Google Flights — LAX → CDG → ZRH → DUB → LAX (price-sorted, stops filtered)",
-             "https://www.google.com/flights?hl=en#flt=LAX.CDG.2027-07-10*CDG.ZRH.2027-07-13*ZRH.DUB.2027-07-17*DUB.LAX.2027-07-19;c:USD;e:1;sd:1;stops:0,1"),
+             "https://www.google.com/flights?hl=en#flt=LAX.CDG.2027-07-10*CDG.ZRH.2027-07-13*ZRH.DUB.2027-07-19*DUB.LAX.2027-07-21;c:USD;e:1;sd:1;stops:0,1"),
         ],
         "attractions": [
             ("Eiffel Tower — official tickets (open daily)",
@@ -580,6 +633,10 @@ EUROPE = {
              "https://www.louvre.fr/en"),
             ("Versailles — official tickets (closed Mondays)",
              "https://www.chateauversailles.fr/en"),
+            ("Mt Titlis — Top of the Mountain tickets & summit webcam",
+             "https://www.titlis.ch/en"),
+            ("Gornergrat Bahn — Matterhorn views, tickets & webcam",
+             "https://www.gornergrat.ch/en"),
             ("Book of Kells — Trinity College Dublin tickets",
              "https://www.tcd.ie/visitors/book-of-kells/"),
             ("Kilmainham Gaol — official tickets (book early)",
@@ -633,10 +690,10 @@ DUBAI = {'slug': 'dubai-six-days',
              'pace': 'Balanced — a mix of busy and quiet days',
              'budget': '$3,000–$6,000',
              'interests': 'Food and markets, History and architecture, Beaches and water, Public transport',
-             'must_see': 'Old Dubai souks, Burj Khalifa, desert safari with camels',
+             'must_see': 'Old Dubai souks, Burj Khalifa, desert safari with camels, kunafa at Feras Sweets',
              'dietary': 'No restrictions',
              'avoid': 'Packed days with no afternoon break for our child',
-             'notes': 'First visit. Want to see the city using the Metro, tram and abra, and take a camel ride in the desert.'},
+             'notes': 'First visit. Want to see the city using the Metro, tram and abra, take a camel ride in the desert, and try kunafa at Feras Sweets.'},
  'intro': 'This is a first visit built around the two things first-time visitors most often ask '
           'for: seeing the city by public transport, and a proper desert evening with camels. The '
           'plan keeps one base in Dubai Marina, uses the Metro, tram and abra wherever they are '
@@ -673,17 +730,22 @@ DUBAI = {'slug': 'dubai-six-days',
            'body': 'Go early to Al Fahidi, before the tour buses. Walk the shaded lanes of the '
                    'historical neighbourhood, stop at the Coffee Museum and Arabian Tea House, '
                    'then cross Dubai Creek by abra for the Spice and Gold Souks. It is the most '
-                   'atmospheric half-day in the city. Return for a nap, then head to Downtown for '
-                   'the Burj Khalifa at sunset.',
+                   'atmospheric half-day in the city. Before heading back, detour to Feras Sweets '
+                   'in Al Hudaiba for a hot cheese kunafa to share, then return for a nap and head '
+                   'to Downtown for the Burj Khalifa at sunset.',
            'plan': ['Metro: Red Line to BurJuman, change to Green Line for Al Fahidi.',
                     'Walk Al Fahidi Historical Neighbourhood; Coffee Museum and XVA Gallery.',
                     'Abra across the creek (AED 1), then Spice Souk and Gold Souk.',
                     'Lunch at Arabian Tea House or Al Ustad Special Kabab; afternoon nap.',
+                    'Kunafa stop: Feras Sweets, Al Hudaiba (2nd of December Street) — share a '
+                    'hot cheese kunafa before the nap.',
                     'Evening: Burj Khalifa At the Top (book 5:30–6pm) and the Dubai Fountain.'],
            'tip': 'The abra is a one-dirham crossing, not a tour — have small change ready. Souk '
                   'vendors are friendly but persistent; agree the price before anything is weighed '
                   'or wrapped. A stroller works in Al Fahidi but is awkward in the narrow souk '
-                  'lanes.'},
+                  'lanes. At Feras Sweets, ask which kunafa tray has just come out of the oven and '
+                  "eat it warm — na'ameh is fine and creamy, kheshneh is crispier, and one tray is "
+                  'plenty for a family.'},
           {'n': '03',
            'title': 'A gentle desert day with camels',
            'base': 'Dubai Marina',
@@ -780,7 +842,8 @@ DUBAI = {'slug': 'dubai-six-days',
           'Global Village entry online (seasonal; confirm the 2026–27 opening dates).',
           'Arabian Tea House and Al Ustad Special Kabab (a few days ahead for dinner).'],
  'notes': ['Specialties to try — vegetarian: shorbat adas (lentil soup), hummus and tabbouleh with '
-           'warm bread, falafel wraps, and kunafa for dessert. Non-vegetarian: chicken or lamb '
+           'warm bread, falafel wraps, and kunafa for dessert — our pick is Feras Sweets in Al '
+           'Hudaiba for hot cheese kunafa. Non-vegetarian: chicken or lamb '
            'shawarma, machboos (spiced rice with fish or chicken), grilled hammour (local grouper) '
            'and harees at a creek-side restaurant.',
            'Nol Silver card costs AED 25 and covers Metro, tram and bus; children under five '
