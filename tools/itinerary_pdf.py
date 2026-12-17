@@ -47,7 +47,7 @@ VENMO_URL = (
     "https://venmo.com/code?user_id=4754314761340858405"
     "&created=1797526530.517099&printed=1"
 )
-VENMO_QR = Path(__file__).resolve().parent.parent / "assets" / "img" / "qr-venmo-first.png"
+VENMO_QR = Path(__file__).resolve().parent.parent / "assets" / "img" / "qr-venmo-business.png"
 
 
 def usd(value: int) -> str:
