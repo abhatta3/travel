@@ -125,6 +125,10 @@ automatically by the script.
 The AI prompt instructs the draft to cover four things automatically
 (verified on a Rome test request):
 
+- **The client's request, up front** — the brief page shows a table of every
+  detail submitted in the request form (dates, travellers, ages, pace,
+  budget, interests, must-see, dietary, avoid, notes) before the day-by-day
+  plan. The public samples carry the same table with illustrative details.
 - **Where to stay, sized to the budget** — a nightly hotel allowance is
   derived from the client's budget range; the draft names a primary stay
   area plus a backup, the hotel tier that fits, and a Google Hotels search

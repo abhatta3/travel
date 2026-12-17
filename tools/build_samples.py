@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the two public sample itineraries as PDF.
+"""Build the public sample itineraries as PDF.
 
 Run from the repository root with a Python environment that has reportlab
 installed:
@@ -39,6 +39,24 @@ NYC = {
         ("Pace", "Balanced"),
         ("Budget", "$5,230 on the ground"),
     ],
+    # Illustrative request shown up front in the PDF, in the same shape the
+    # client request pipeline produces (see build_itinerary.parse_request).
+    "request": {
+        "name": "The Sample Family (illustrative)",
+        "email": "sample@example.com",
+        "destination": "New York City",
+        "travel_start": "2027-04-10",
+        "travel_end": "2027-04-15",
+        "travellers": "Family with two children",
+        "traveller_ages": "9 and 12",
+        "pace": "Balanced — busy days with quiet afternoons",
+        "budget": "$5,000–$6,000 on the ground",
+        "interests": "Food and markets, History and architecture, Parks and walking",
+        "must_see": "Statue of Liberty, Central Park, American Museum of Natural History, one Broadway show",
+        "dietary": "No restrictions",
+        "avoid": "Long museum days without breaks",
+        "notes": "First visit for the whole family. Want to use the subway, stay in Midtown, and keep a relaxed evening pace.",
+    },
     "intro": (
         "This is a worked example of the kind of document we send after a request. "
         "It is built for a family of four on a first visit: the headline sights, enough "
@@ -216,12 +234,12 @@ NYC = {
     ],
     "booking": {
         "hotels": [
-            ("Google Hotels — New York (Dec 15–20, 4 guests)",
-             "https://www.google.com/travel/search?q=New+York+hotels+Dec+15-20+4+guests"),
+            ("Google Hotels — New York (Apr 10–15, 4 guests)",
+             "https://www.google.com/travel/search?q=New+York+hotels+Apr+10-15+4+guests"),
         ],
         "flights": [
-            ("Google Flights — LAX ↔ NYC (Dec 15–20, price-sorted)",
-             "https://www.google.com/flights?hl=en#flt=LAX.NYC.2026-12-15*NYC.LAX.2026-12-20;c:USD;e:1;sd:1;stops:0,1"),
+            ("Google Flights — LAX ↔ NYC (Apr 10–15, price-sorted)",
+             "https://www.google.com/flights?hl=en#flt=LAX.NYC.2027-04-10*NYC.LAX.2027-04-15;c:USD;e:1;sd:1;stops:0,1"),
         ],
         "attractions": [
             ("Statue of Liberty & Ellis Island — official tickets (NPS)",
@@ -266,6 +284,22 @@ EUROPE = {
         ("Pace", "Balanced, 3 day trips"),
         ("Budget", "$11,850 including airfare"),
     ],
+    "request": {
+        "name": "The Sample Family (illustrative)",
+        "email": "sample@example.com",
+        "destination": "Paris, the Swiss Alps and Dublin",
+        "travel_start": "2027-07-10",
+        "travel_end": "2027-07-19",
+        "travellers": "Family of four",
+        "traveller_ages": "2 adults, 2 children (ages 12 and 15)",
+        "pace": "Balanced — three day trips",
+        "budget": "$10,000–$13,000 including airfare",
+        "interests": "Art and museums, History and architecture, Nature and hiking, Scenic rail",
+        "must_see": "Eiffel Tower, Louvre, Versailles, the Swiss Alps by rail, Book of Kells",
+        "dietary": "No restrictions",
+        "avoid": "One-night stops and too many hotel changes",
+        "notes": "First visit to Paris and Switzerland. Prefer three bases with day trips, scenic trains, and a mix of museums and outdoors.",
+    },
     "intro": (
         "A worked example of a multi-city family itinerary built around three very different "
         "landscapes: Paris on foot, the Swiss Alps by rail, and Dublin at an easy pace. The "
@@ -537,7 +571,7 @@ EUROPE = {
         ],
         "flights": [
             ("Google Flights — LAX → CDG → ZRH → DUB → LAX (price-sorted, stops filtered)",
-             "https://www.google.com/flights?hl=en#flt=LAX.CDG.2026-07-10*CDG.ZRH.2026-07-13*ZRH.DUB.2026-07-17*DUB.LAX.2026-07-19;c:USD;e:1;sd:1;stops:0,1"),
+             "https://www.google.com/flights?hl=en#flt=LAX.CDG.2027-07-10*CDG.ZRH.2027-07-13*ZRH.DUB.2027-07-17*DUB.LAX.2027-07-19;c:USD;e:1;sd:1;stops:0,1"),
         ],
         "attractions": [
             ("Eiffel Tower — official tickets (open daily)",
@@ -589,6 +623,20 @@ DUBAI = {'slug': 'dubai-six-days',
            ['Party', '2 adults, 1 child under 5'],
            ['Pace', 'Balanced'],
            ['Budget', '$3,000–$6,000 on the ground']],
+ 'request': {'name': 'The Sample Family (illustrative)',
+             'email': 'sample@example.com',
+             'destination': 'Dubai',
+             'travel_start': '2027-12-15',
+             'travel_end': '2027-12-20',
+             'travellers': '2 adults, 1 child under 5',
+             'traveller_ages': 'Under 5',
+             'pace': 'Balanced — a mix of busy and quiet days',
+             'budget': '$3,000–$6,000',
+             'interests': 'Food and markets, History and architecture, Beaches and water, Public transport',
+             'must_see': 'Old Dubai souks, Burj Khalifa, desert safari with camels',
+             'dietary': 'No restrictions',
+             'avoid': 'Packed days with no afternoon break for our child',
+             'notes': 'First visit. Want to see the city using the Metro, tram and abra, and take a camel ride in the desert.'},
  'intro': 'This is a first visit built around the two things first-time visitors most often ask '
           'for: seeing the city by public transport, and a proper desert evening with camels. The '
           'plan keeps one base in Dubai Marina, uses the Metro, tram and abra wherever they are '

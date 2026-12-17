@@ -6,9 +6,12 @@ requests) use this module so every document has the same layout and typography.
 
 from __future__ import annotations
 
+from datetime import date
+from io import BytesIO
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from PIL import Image as PILImage, ImageOps
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import LETTER
 from reportlab.lib.styles import ParagraphStyle
@@ -17,6 +20,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
     BaseDocTemplate,
+    CondPageBreak,
     Frame,
     Image,
     KeepTogether,
@@ -52,6 +56,100 @@ VENMO_QR = Path(__file__).resolve().parent.parent / "assets" / "img" / "qr-venmo
 
 def usd(value: int) -> str:
     return f"${value:,}"
+
+
+# Request fields exactly as the client submitted them (keys match
+# build_itinerary.parse_request). Every non-empty field is printed so the
+# document shows the brief it was built from.
+REQUEST_FIELDS = [
+    ("name", "Name"),
+    ("email", "Email"),
+    ("destination", "Destination(s)"),
+    ("travellers", "Travellers"),
+    ("traveller_ages", "Traveller ages"),
+    ("pace", "Pace"),
+    ("budget", "Budget (USD)"),
+    ("interests", "Interests"),
+    ("must_see", "Must-see"),
+    ("dietary", "Dietary preferences"),
+    ("avoid", "Anything to avoid"),
+    ("notes", "Anything else"),
+]
+
+
+def _display_date(value: str) -> str:
+    value = (value or "").strip()
+    try:
+        d = date.fromisoformat(value)
+    except ValueError:
+        return value
+    return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
+def _display_value(value) -> str:
+    if isinstance(value, (list, tuple)):
+        value = ", ".join(str(v) for v in value)
+    return " ".join(str(value or "").split())
+
+
+def request_rows(request: dict) -> list[tuple[str, str]]:
+    """Turn a parsed request (or sample request) into display table rows."""
+    rows: list[tuple[str, str]] = []
+    start = _display_date(str(request.get("travel_start") or ""))
+    end = _display_date(str(request.get("travel_end") or ""))
+    if start or end:
+        rows.append(("Travel dates", " – ".join(x for x in (start, end) if x)))
+    for key, label in REQUEST_FIELDS:
+        value = _display_value(request.get(key))
+        if value:
+            rows.append((label, value))
+    return rows
+
+
+def add_request_details(story, request: dict, styles, sample: bool = False):
+    """Front-of-document table with every detail the traveller submitted."""
+    rows = request_rows(request)
+    if not rows:
+        return
+    story.append(Spacer(1, 6))
+    story.append(Paragraph("SAMPLE REQUEST" if sample else "YOUR REQUEST", styles["kicker"]))
+    request_h2 = ParagraphStyle(
+        "request_h2", parent=styles["h2"], spaceBefore=6, spaceAfter=3,
+    )
+    story.append(Paragraph(
+        "The brief behind this sample" if sample else "The details you sent us",
+        request_h2,
+    ))
+    note = (
+        "Illustrative sample request. Every client itinerary starts with the details "
+        "submitted in the request form; those details appear here."
+        if sample else
+        "These are the details you submitted with your request."
+    )
+    story.append(Paragraph(escape(note), styles["small"]))
+    story.append(Spacer(1, 2))
+    request_label = ParagraphStyle(
+        "request_label", parent=styles["table_label"], fontSize=9, leading=11.8,
+    )
+    request_value = ParagraphStyle(
+        "request_value", parent=styles["table_text"], fontSize=9, leading=11.8,
+    )
+    table = Table(
+        [[Paragraph(escape(label), request_label),
+          Paragraph(escape(value), request_value)] for label, value in rows],
+        colWidths=[120, 384],
+    )
+    table.setStyle(TableStyle([
+        ("ROWBACKGROUNDS", (0, 0), (-1, -1), [WHITE, PAPER]),
+        ("BOX", (0, 0), (-1, -1), 0.6, LINE),
+        ("INNERGRID", (0, 0), (-1, -1), 0.4, LINE),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 9),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 9),
+        ("TOPPADDING", (0, 0), (-1, -1), 3),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+    ]))
+    story.append(table)
 
 
 def pdf_styles():
@@ -114,6 +212,10 @@ def pdf_styles():
         ),
         "table_value": ParagraphStyle(
             "table_value", fontName="Helvetica-Bold", fontSize=9.5, leading=12.5,
+            textColor=INK,
+        ),
+        "table_text": ParagraphStyle(
+            "table_text", fontName="Helvetica", fontSize=9.5, leading=12.5,
             textColor=INK,
         ),
         "caption": ParagraphStyle(
@@ -286,10 +388,16 @@ def add_tip_invitation(story, styles):
     story.append(box)
 
 
-def build_pdf(data, out_dir, images_dir, sample=False):
-    """Render one itinerary dict to `<out_dir>/<slug>.pdf`."""
+def build_pdf(data, out_dir, images_dir, sample=False, request=None):
+    """Render one itinerary dict to `<out_dir>/<slug>.pdf`.
+
+    `request` is the parsed form submission (see build_itinerary.parse_request)
+    or, for samples, an illustrative request stored in data["request"].
+    """
     out_dir = Path(out_dir)
     images_dir = Path(images_dir)
+    if request is None:
+        request = data.get("request") or {}
     out_dir.mkdir(parents=True, exist_ok=True)
 
     styles = pdf_styles()
@@ -321,55 +429,26 @@ def build_pdf(data, out_dir, images_dir, sample=False):
     story.append(Paragraph(escape("What this trip is for"), styles["h1"]))
     add_pdf_paragraph(story, data["intro"], styles["body"])
 
-    # Trip at a glance
-    glance_rows = [[Paragraph(escape("Prepared for"), styles["table_label"]),
-                    Paragraph(escape(data["prepared_for"]), styles["table_value"])]]
-    for label, value in data["facts"]:
-        glance_rows.append([Paragraph(escape(label), styles["table_label"]),
-                            Paragraph(escape(value), styles["table_value"])])
-    glance = Table(glance_rows, colWidths=[88, 416])
-    glance.setStyle(TableStyle([
-        ("ROWBACKGROUNDS", (0, 0), (-1, -1), [WHITE, PAPER]),
-        ("BOX", (0, 0), (-1, -1), 0.6, LINE),
-        ("INNERGRID", (0, 0), (-1, -1), 0.4, LINE),
-        ("LEFTPADDING", (0, 0), (-1, -1), 9),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 9),
-        ("TOPPADDING", (0, 0), (-1, -1), 5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-    ]))
-    story.append(Spacer(1, 4))
-    story.append(glance)
-    story.append(Spacer(1, 6))
+    # Every detail the traveller submitted, up front before the plan.
+    add_request_details(story, request, styles, sample=sample)
 
-    # Assumptions
-    story.append(Paragraph("Planning assumptions", styles["h2"]))
+    # Assumptions. Keep the block together so one stray bullet never lands
+    # alone on an otherwise empty page when a request has long free-text notes.
+    assumptions_h2 = ParagraphStyle(
+        "assumptions_h2", parent=styles["h2"], spaceBefore=10, spaceAfter=5,
+    )
+    assumption_bullet = ParagraphStyle(
+        "assumption_bullet", parent=styles["bullet"], spaceAfter=2,
+    )
+    assumptions = [Paragraph("Planning assumptions", assumptions_h2)]
     for item in data["assumptions"]:
-        add_pdf_paragraph(story, item, styles["bullet"], bullet=True)
+        assumptions.append(
+            Paragraph(escape(item), assumption_bullet, bulletText="•")
+        )
+    story.append(KeepTogether(assumptions))
 
-    # Images on the overview page if there is room; otherwise they flow.
-    story.append(Spacer(1, 10))
-    img_cells = []
-    for filename, caption in data["images"][:2]:
-        img_path = images_dir / filename
-        iw, ih = ImageReader(str(img_path)).getSize()
-        w = 246
-        h = w * ih / iw
-        img_cells.append([
-            Image(str(img_path), width=w, height=h),
-            Paragraph(escape(caption), styles["caption"]),
-        ])
-    if len(img_cells) == 2:
-        img_table = Table([[img_cells[0], img_cells[1]]], colWidths=[252, 252])
-        img_table.setStyle(TableStyle([
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 0),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-            ("TOPPADDING", (0, 0), (-1, -1), 0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-        ]))
-        story.append(img_table)
-
-    # Days
+    # Days. Photos live in the visual index after the day-by-day plan so the
+    # brief page never strands a photo-only page between the table and Day 1.
     story.append(PageBreak())
     story.append(Paragraph("DAY BY DAY", styles["kicker"]))
     story.append(Paragraph(escape("The plan, in order"), styles["h1"]))
@@ -417,45 +496,60 @@ def build_pdf(data, out_dir, images_dir, sample=False):
         block.append(Spacer(1, 12))
         story.append(KeepTogether(block))
 
-    # More images
-    if len(data["images"]) > 2:
+    # Route logic and visual index of every photo in the plan. With route
+    # logic this starts a fresh page; without it, the gallery follows the last
+    # day when there is room (or moves to a new page if there is not).
+    if data.get("route_logic"):
         story.append(PageBreak())
+    else:
+        story.append(CondPageBreak(190))
+    if data.get("route_logic"):
         story.append(Paragraph("ROUTE LOGIC", styles["kicker"]))
         story.append(Paragraph(escape("Why the trip runs in this order"), styles["h1"]))
-        for item in data.get("route_logic", []):
+        for item in data["route_logic"]:
             add_pdf_paragraph(story, item, styles["bullet"], bullet=True)
         story.append(Spacer(1, 14))
+    if data.get("images"):
         story.append(Paragraph("PLACES IN THIS PLAN", styles["kicker"]))
         story.append(Paragraph(escape("A visual index"), styles["h1"]))
         story.append(Spacer(1, 4))
+        # Uniform 3:2 thumbnails in a three-column grid. Cropping to a common
+        # shape keeps rows aligned (a tall market photo no longer pushes one
+        # lonely image onto a nearly empty final page).
+        cols = 3
+        cell_w, cell_h, gutter = 168, 107, 8
         rows = []
-        for i in range(2, len(data["images"]), 2):
-            pair = data["images"][i:i + 2]
-            cells = []
+        images = data["images"]
+        for i in range(0, len(images), cols):
+            pair = images[i:i + cols]
+            row = []
             for filename, caption in pair:
                 img_path = images_dir / filename
-                iw, ih = ImageReader(str(img_path)).getSize()
-                w = 246
-                h = w * ih / iw
-                cells.append([
-                    Image(str(img_path), width=w, height=h),
+                with PILImage.open(img_path) as src:
+                    src = ImageOps.exif_transpose(src).convert("RGB")
+                    fitted = ImageOps.fit(
+                        src, (cell_w * 4, cell_h * 4), method=PILImage.LANCZOS
+                    )
+                buf = BytesIO()
+                fitted.save(buf, format="JPEG", quality=88)
+                buf.seek(0)
+                row.append([
+                    Image(buf, width=cell_w, height=cell_h),
                     Paragraph(escape(caption), styles["caption"]),
                 ])
-            if len(cells) == 1:
-                cells.append([Spacer(1, 1), Paragraph("", styles["caption"])])
-            rows.append([cells[0], cells[1]])
-        visual = Table(rows, colWidths=[252, 252])
+            while len(row) < cols:
+                row.append([Spacer(1, 1), Paragraph("", styles["caption"])])
+            rows.append(row)
+        visual = Table(rows, colWidths=[cell_w + gutter] * cols)
         visual.setStyle(TableStyle([
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 0),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+            ("RIGHTPADDING", (0, 0), (-1, -1), gutter),
             ("TOPPADDING", (0, 0), (-1, -1), 2),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
         ]))
         story.append(visual)
-        story.append(PageBreak())
-    else:
-        story.append(PageBreak())
+    story.append(PageBreak())
 
     # Budget
     story.append(Paragraph("THE BUDGET", styles["kicker"]))

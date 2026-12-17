@@ -687,7 +687,9 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 2
 
-    pdf_path = build_pdf(data, out_dir=folder, images_dir=folder / "images", sample=False)
+    pdf_path = build_pdf(
+        data, out_dir=folder, images_dir=folder / "images", sample=False, request=fields
+    )
     reply_path = write_reply(folder, fields, data, pdf_path.name)
 
     total = sum(int(a) for _l, a in data.get("budget", []))
