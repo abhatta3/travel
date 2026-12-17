@@ -36,7 +36,7 @@ The public site is intentionally lightweight, static, and dependency-free:
 - `samples/` — Publicly downloadable sample deliverables:
   - `new-york-six-days.pdf` (US family week example)
   - `paris-swiss-alps-dublin-11-nights.pdf` (multi-city international family example, including Mt Titlis and Zermatt/Gornergrat)
-  - `dubai-six-days.pdf` (family with young child, public-transport-first example, with a kunafa stop at Feras Sweets)
+  - `dubai-six-days.pdf` (family with young child, public-transport-first example, with a kunafa stop at Al Hallab in The Dubai Mall)
 - `assets/` — CSS and vanilla JavaScript.
 - `tools/` — Python scripts to generate sample documents and private client itineraries.
 

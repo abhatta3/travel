@@ -690,10 +690,10 @@ DUBAI = {'slug': 'dubai-six-days',
              'pace': 'Balanced — a mix of busy and quiet days',
              'budget': '$3,000–$6,000',
              'interests': 'Food and markets, History and architecture, Beaches and water, Public transport',
-             'must_see': 'Old Dubai souks, Burj Khalifa, desert safari with camels, kunafa at Feras Sweets',
+             'must_see': 'Old Dubai souks, Burj Khalifa, desert safari with camels, kunafa at Al Hallab in Dubai Mall',
              'dietary': 'No restrictions',
              'avoid': 'Packed days with no afternoon break for our child',
-             'notes': 'First visit. Want to see the city using the Metro, tram and abra, take a camel ride in the desert, and try kunafa at Feras Sweets.'},
+             'notes': 'First visit. Want to see the city using the Metro, tram and abra, take a camel ride in the desert, and try kunafa at Al Hallab in Dubai Mall next to the Burj Khalifa.'},
  'intro': 'This is a first visit built around the two things first-time visitors most often ask '
           'for: seeing the city by public transport, and a proper desert evening with camels. The '
           'plan keeps one base in Dubai Marina, uses the Metro, tram and abra wherever they are '
@@ -730,22 +730,23 @@ DUBAI = {'slug': 'dubai-six-days',
            'body': 'Go early to Al Fahidi, before the tour buses. Walk the shaded lanes of the '
                    'historical neighbourhood, stop at the Coffee Museum and Arabian Tea House, '
                    'then cross Dubai Creek by abra for the Spice and Gold Souks. It is the most '
-                   'atmospheric half-day in the city. Before heading back, detour to Feras Sweets '
-                   'in Al Hudaiba for a hot cheese kunafa to share, then return for a nap and head '
-                   'to Downtown for the Burj Khalifa at sunset.',
+                   'atmospheric half-day in the city. Return for a nap, then head to Downtown for '
+                   'the Burj Khalifa at sunset and finish with a hot kunafa at Al Hallab in The '
+                   'Dubai Mall, right beside the tower.',
            'plan': ['Metro: Red Line to BurJuman, change to Green Line for Al Fahidi.',
                     'Walk Al Fahidi Historical Neighbourhood; Coffee Museum and XVA Gallery.',
                     'Abra across the creek (AED 1), then Spice Souk and Gold Souk.',
                     'Lunch at Arabian Tea House or Al Ustad Special Kabab; afternoon nap.',
-                    'Kunafa stop: Feras Sweets, Al Hudaiba (2nd of December Street) — share a '
-                    'hot cheese kunafa before the nap.',
-                    'Evening: Burj Khalifa At the Top (book 5:30–6pm) and the Dubai Fountain.'],
+                    'Evening: Burj Khalifa At the Top (book 5:30–6pm) and the Dubai Fountain.',
+                    'Kunafa stop: Al Hallab in The Dubai Mall (Level 2) — share a hot Lebanese '
+                    'cheese kunafa after the tower, before or after the fountain show.'],
            'tip': 'The abra is a one-dirham crossing, not a tour — have small change ready. Souk '
                   'vendors are friendly but persistent; agree the price before anything is weighed '
                   'or wrapped. A stroller works in Al Fahidi but is awkward in the narrow souk '
-                  'lanes. At Feras Sweets, ask which kunafa tray has just come out of the oven and '
-                  "eat it warm — na'ameh is fine and creamy, kheshneh is crispier, and one tray is "
-                  'plenty for a family.'},
+                  'lanes. At Al Hallab, the kunafa comes out of the oven in trays through the '
+                  "evening — ask for a fresh piece with pistachio; one share plate is plenty after "
+                  'dinner, and the Dubai Mall branch is the easiest to reach because it sits in the '
+                  'same complex as the Burj Khalifa.'},
           {'n': '03',
            'title': 'A gentle desert day with camels',
            'base': 'Dubai Marina',
@@ -840,10 +841,12 @@ DUBAI = {'slug': 'dubai-six-days',
           'The View at the Palm, sunset slot (1–2 weeks ahead).',
           'Jumeirah Mosque tour via the SMCCU (a few days ahead; not on Fridays).',
           'Global Village entry online (seasonal; confirm the 2026–27 opening dates).',
-          'Arabian Tea House and Al Ustad Special Kabab (a few days ahead for dinner).'],
+          'Arabian Tea House and Al Ustad Special Kabab (a few days ahead for dinner).',
+          'Al Hallab, The Dubai Mall — walk-in for kunafa after the Burj Khalifa; no booking needed, '
+          'but it is busiest right after sunset.'],
  'notes': ['Specialties to try — vegetarian: shorbat adas (lentil soup), hummus and tabbouleh with '
-           'warm bread, falafel wraps, and kunafa for dessert — our pick is Feras Sweets in Al '
-           'Hudaiba for hot cheese kunafa. Non-vegetarian: chicken or lamb '
+           'warm bread, falafel wraps, and kunafa for dessert — our pick is Al Hallab in The '
+           'Dubai Mall, beside the Burj Khalifa, for hot Lebanese cheese kunafa. Non-vegetarian: chicken or lamb '
            'shawarma, machboos (spiced rice with fish or chicken), grilled hammour (local grouper) '
            'and harees at a creek-side restaurant.',
            'Nol Silver card costs AED 25 and covers Metro, tram and bus; children under five '
@@ -877,7 +880,9 @@ DUBAI = {'slug': 'dubai-six-days',
                               'https://www.theviewpalm.ae/'],
                              ['Jumeirah Mosque tour — book via SMCCU (not Fridays)',
                               'https://www.smccu.gov.ae/'],
-                             ['Global Village — official tickets & seasonal dates',
+                             ['Al Hallab — Dubai Mall branch (Level 2, next to Burj Khalifa)',
+                             'https://alhallabrestaurant.com/'],
+                            ['Global Village — official tickets & seasonal dates',
                               'https://globalvillage.ae/']]},
  'cover': 'dubai-cover.jpg',
  'image_credits': [{'file': 'dubai-cover.jpg',
