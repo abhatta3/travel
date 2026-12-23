@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bhattacharyatravel.com/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
-  <url><loc>https://bhattacharyatravel.com/request.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
-  <url><loc>https://bhattacharyatravel.com/privacy.html</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
-  <url><loc>https://bhattacharyatravel.com/tips.html</loc><lastmod>2026-12-14</lastmod><priority>0.2</priority></url>
+  <url><loc>https://bhattacharyatravel.com/</loc><lastmod>2026-12-22</lastmod><priority>1.0</priority></url>
+  <url><loc>https://bhattacharyatravel.com/request.html</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://bhattacharyatravel.com/new-york-six-days.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://bhattacharyatravel.com/paris-swiss-alps-dublin-itinerary.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://bhattacharyatravel.com/dubai-six-days.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://bhattacharyatravel.com/samples/new-york-six-days.pdf</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bhattacharyatravel.com/samples/paris-swiss-alps-dublin-11-nights.pdf</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bhattacharyatravel.com/samples/dubai-six-days.pdf</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bhattacharyatravel.com/privacy.html</loc><lastmod>2026-12-22</lastmod><priority>0.3</priority></url>
+  <url><loc>https://bhattacharyatravel.com/tips.html</loc><lastmod>2026-12-22</lastmod><priority>0.1</priority></url>
 </urlset>
