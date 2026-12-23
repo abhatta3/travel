@@ -68,8 +68,8 @@
                assets/js/site.js. Until then the email form below stays live. -->
           <div id="google-form-panel" hidden>
             <p class="form-note" style="margin-bottom: 1rem;">
-              The brief opens in a short Google Form. Your answers are emailed straight
-              to our inbox, and we reply within two to seven business days with your trip plan.
+              The brief opens in a short hosted form. It submits automatically, you receive an
+              auto-reply, and we reply within two to seven business days with your trip plan.
             </p>
             <a class="btn btn-terracotta" id="google-form-open" href="#" target="_blank" rel="noopener" style="width:100%;">Open the trip brief form</a>
             <iframe id="google-form-embed" title="Trip brief form" loading="lazy" style="width:100%;border:0;margin-top:1.2rem;min-height:1150px;"></iframe>
@@ -202,30 +202,8 @@
             </p>
 
             <button class="btn btn-terracotta" type="submit" style="width:100%;margin-top:1rem;">Send Request</button>
-
-            <div class="form-fallback">
-              <span class="form-fallback-label">No email app on this device?</span>
-              <button class="btn btn-ghost btn-small" type="button" data-copy-request>Copy my request</button>
-            </div>
-            <p class="form-fallback-note">
-              Some phones and webmail-only browsers cannot open an email app, so Send Request can feel like it does nothing.
-              <strong>Copy my request</strong> puts the filled-in message on your clipboard &mdash; paste it into any email
-              (Gmail, Apple Mail, Outlook&hellip;) addressed to
-              <a href="mailto:mmt@bhattacharyatravel.com">mmt@bhattacharyatravel.com</a> and press send there.
-              Nothing is sent until you press send in that email.
-            </p>
-
+            <p class="form-note" style="margin-top:0.8rem;">Pressing Send Request submits the hosted form automatically &mdash; no email app needed. You will receive an auto-reply confirming we have your brief.</p>
             <p class="form-status" role="status" aria-live="polite"></p>
-
-            <noscript>
-              <div class="support-note" style="margin-top:1.2rem;text-align:left;">
-                JavaScript is off here, so this page cannot tidy your answers into a nicely formatted email or copy them for you.
-                Pressing <strong>Send Request</strong> hands the fields to your email app exactly as labelled below
-                (<em>name=&hellip;, email=&hellip;, destination=&hellip;</em>), and your browser still checks the required fields first.
-                Prefer a cleaner message? Just write to <a href="mailto:mmt@bhattacharyatravel.com">mmt@bhattacharyatravel.com</a> with your
-                destination, dates, group, budget and a line about how you like to travel &mdash; that works every time.
-              </div>
-            </noscript>
           </form>
         </div>
 
